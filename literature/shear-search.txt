@@ -1,0 +1,8 @@
+controlled addition/operator entanglement 0 []
+qudit/operator entanglement/sum gate 1 [('0211185v1', 'Quantum gates on hybrid qudits')]
+operator entanglement/quantum gates/qudits 2 [('0210156v3', 'Entangling power and operator entanglement in qudit systems'), ('0211185v1', 'Quantum gates on hybrid qudits')]
+quantum cat maps/operator entanglement 0 []
+operator entanglement/Clifford circuits/revivals 0 []
+graph states/qudit/Schmidt rank 1 [('2510.16623v2', 'Generalized Fusion of Qudit Graph States')]
+p-adic/quantum circuits/entanglement 1 [('1911.03819v2', 'Complexity and Emergence of Warped $\\text{AdS}_3$ Space-time from Chiral Liouville Action')]
+quantum information scrambling/p-adic 0 []

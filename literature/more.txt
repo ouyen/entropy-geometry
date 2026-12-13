@@ -1,0 +1,8 @@
+hypergraph sparsification/clique expansion 0 []
+hypergraph cuts/graph approximation 0 []
+hypergraph cut functions/graph cuts 2 [('2110.14859v1', 'Approximate Decomposable Submodular Function Minimization for Cardinality-Based Components'), ('2007.08075v2', 'Augmented Sparsifiers for Generalized Hypergraph Cuts with Applications to Decomposable Su')]
+holographic entropy cone/distance 1 [('2610.00670v1', 'Monogamous quantum corrections to holographic mutual information')]
+entropy inequalities/bit threads/GHZ 0 []
+tripartite information/lower bound/measurement 0 []
+approximation/hypergraph cut functions 4 [('2110.14859v1', 'Approximate Decomposable Submodular Function Minimization for Cardinality-Based Components'), ('2409.16195v1', 'On the tractability and approximability of non-submodular cardinality-based $s$-$t$ cut pr'), ('2301.12274v1', 'Cut-matching Games for Generalized Hypergraph Ratio Cuts'), ('2007.08075v2', 'Augmented Sparsifiers for Generalized Hypergraph Cuts with Applications to Decomposable Su')]
+hypergraph/graph reducibility 4 [('2208.07457v2', 'Hypergraphs with Edge-Dependent Vertex Weights: p-Laplacians and Spectral Clustering'), ('2602.10781v2', 'Data Reductions for the Strong Maximum Independent Set Problem in Hypergraphs'), ('2605.02594v2', 'A Quadratic Vertex Threshold for Isolated Cliques in the Minimum Degree Kruskal-Katona Pro'), ('2607.06177v1', 'Using Tanner Spectral Reduction to Improve Multi-Layer Optical Lattice Routing for Hypergr')]

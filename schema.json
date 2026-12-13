@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ghz-benchmark:schema:ghz_result_v1",
+  "title": "GHZ Benchmark Result",
+  "description": "Self-contained result of a GHZ fidelity benchmarking run on quantum hardware",
+  "type": "object",
+  "required": ["schema_version", "benchmark", "run_id", "metadata", "protocol", "results", "calibration"],
+  "properties": {
+    "schema_version": {
+      "const": "1.3",
+      "description": "Schema version for forward compatibility"
+    },
+    "benchmark": {
+      "const": "GHZ",
+      "description": "Benchmark type identifier"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Unique identifier: <backend>_<YYYYMMDD_HHMMSS>. The backend part may contain digits, as in aqt_ibex_q1.",
+      "pattern": "^[a-z0-9_]+_\\d{8}_\\d{6}$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["backend_name", "provider", "technology", "total_qubits_backend", "timestamp", "source_format", "original_files"],
+      "properties": {
+        "backend_name": {
+          "type": "string",
+          "description": "Name of the quantum backend (e.g. ibm_torino)"
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["IBM", "CESGA", "AWS_Rigetti", "AWS_IQM", "AWS_AQT"],
+          "description": "Operator of the machine the run executed on. AWS_* means the device was reached through Amazon Braket."
+        },
+        "technology": {
+          "type": "string",
+          "enum": ["superconducting", "trapped_ions"],
+          "description": "Qubit technology"
+        },
+        "total_qubits_backend": {
+          "type": "integer",
+          "description": "Total number of qubits on the backend"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO8601 timestamp of experiment execution"
+        },
+        "source_format": {
+          "type": "string",
+          "enum": ["ibm_witnesses", "ibm_pop_coh", "aws"],
+          "description": "Layout of the original raw files before normalization. Named after the measurement method, NOT chronological: ibm_witnesses files appear both in the earliest (2025) and the latest (2026) runs, while ibm_pop_coh was only used between 2026-03 and 2026-07."
+        },
+        "original_files": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "List of original filenames that were merged into this normalized result"
+        },
+        "device_arn": {
+          "type": "string",
+          "description": "Amazon Braket device ARN. Only present for runs executed through Braket."
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": ["method", "epsilon", "delta", "qubit_range"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["witnesses", "population_coherence"],
+          "description": "witnesses = fidelity from Pauli observables, population_coherence = fidelity as (P+C)/2. Both methods coexist across the dataset; neither supersedes the other."
+        },
+        "fidelity_formula": {
+          "type": "string",
+          "description": "Human-readable formula used to compute fidelity"
+        },
+        "epsilon": {
+          "type": "number",
+          "description": "Accuracy parameter for statistical estimation"
+        },
+        "delta": {
+          "type": "number",
+          "description": "Confidence parameter for statistical estimation"
+        },
+        "binary_search": {
+          "type": "boolean",
+          "description": "Whether binary search was used over qubit count"
+        },
+        "qubit_range": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[min_qubits, max_qubits] tested in this run"
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["n_qubits", "fidelity"],
+        "properties": {
+          "n_qubits": {
+            "type": "integer",
+            "minimum": 2,
+            "description": "Number of qubits in the GHZ state"
+          },
+          "fidelity": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Value exactly as reported by the experiment. For witnesses runs this is mu_hat, the QuSquare estimator averaged over the 2^N-1 non-identity stabilizers, which goes negative under heavy noise and is NOT the state fidelity. For population_coherence runs it is already (P+C)/2. Use ghz_fidelity for the state fidelity in both cases."
+          },
+          "ghz_fidelity": {
+            "type": ["number", "null"],
+            "description": "GHZ state fidelity. Derived from witnesses runs as (1 + (2^N - 1) · mu_hat) / 2^N (Eq. 5 of the manuscript); identical to fidelity for population_coherence runs. This is the quantity the paper figures plot."
+          },
+          "P": {
+            "type": ["number", "null"],
+            "description": "Population term (new method): probability of |00...0> + |11...1>"
+          },
+          "C": {
+            "type": ["number", "null"],
+            "description": "Coherence term (new method): off-diagonal elements"
+          },
+          "measurement_counts": {
+            "type": ["array", "null"],
+            "items": {"type": "object"},
+            "description": "Raw measurement counts per circuit repetition (bitstring → count). Only for the population_coherence method."
+          },
+          "observables": {
+            "type": ["array", "null"],
+            "items": {"type": "string"},
+            "description": "Pauli strings measured. Only for the witnesses method."
+          },
+          "expected_values": {
+            "type": ["array", "null"],
+            "items": {"type": "number"},
+            "description": "Measured expectation values. Usually aligned by index with observables, but check limitations.observables_alignment before pairing them: a few early runs store the full sampling pool in observables and only the measured subset here."
+          },
+          "n_observables": {
+            "type": ["integer", "null"],
+            "description": "Number of Pauli observables measured (witnesses method)"
+          },
+          "circuit_qasm": {
+            "type": ["string", "null"],
+            "description": "Ideal (untranspiled) GHZ circuit as OpenQASM 3.0, using logical qubits"
+          },
+          "circuit_mode": {
+            "type": ["string", "null"],
+            "description": "How the ideal circuit was built. center_out = H on the middle qubit then CNOTs alternating outwards (two-qubit depth N/2), used on every line-connectivity device. binary_tree = log-depth construction, used on AQT's all-to-all hardware."
+          },
+          "physical_qubits": {
+            "type": ["array", "null"],
+            "items": {"type": "integer"},
+            "description": "Ordered logical-to-physical mapping: physical_qubits[i] is the physical qubit hosting logical qubit i. Indices follow each vendor's own numbering, which is NOT uniform: IQM numbers qubits from 1, while IBM, CESGA, Rigetti and AQT number from 0. Join against calibration.qubit_properties[].number of the same run rather than assuming a base. Null when no compiled circuit was available."
+          },
+          "transpiled_circuit_qasm": {
+            "type": ["string", "null"],
+            "description": "Transpiled circuit as executed on hardware, in OpenQASM 3.0 with physical qubit syntax ($n) and the backend ISA gate set"
+          },
+          "task_ids": {
+            "type": ["array", "null"],
+            "items": {"type": "string"},
+            "description": "Amazon Braket quantum task ARNs backing this measurement, for tracing back to the original job. Only for Braket runs."
+          }
+        }
+      },
+      "description": "Array of results ordered by n_qubits"
+    },
+    "calibration": {
+      "type": ["object", "null"],
+      "required": ["timestamp", "backend_name", "num_qubits", "qubit_properties"],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "description": "Calibration capture timestamp (from filename)"
+        },
+        "backend_name": {
+          "type": "string"
+        },
+        "num_qubits": {
+          "type": "integer",
+          "description": "Total qubits calibrated"
+        },
+        "qubit_properties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["number", "T1", "T2", "readout_error"],
+            "properties": {
+              "number": {"type": "integer"},
+              "T1": {"type": ["number", "null"]},
+              "T2": {"type": ["number", "null"]},
+              "frequency": {"type": ["number", "null"]},
+              "anharmonicity": {"type": ["number", "null"]},
+              "readout_error": {"type": ["number", "null"]},
+              "prob_meas0_prep1": {"type": ["number", "null"]},
+              "prob_meas1_prep0": {"type": ["number", "null"]},
+              "readout_length": {"type": ["number", "null"]}
+            }
+          }
+        },
+        "device_properties": {
+          "type": "object",
+          "description": "Vendor calibration block kept verbatim (Braket 'standardized'). Holds values that do not fit the per-qubit shape, such as AQT's device-wide T1/T2."
+        }
+      },
+      "description": "Backend calibration snapshot at experiment time. Null if no calibration available."
+    },
+    "limitations": {
+      "type": "object",
+      "properties": {
+        "physical_qubits_used": {
+          "type": "string",
+          "description": "Human-readable status of the physical qubit records: RECOVERED for N/M sizes, or UNKNOWN when no transpiled circuit was saved for this run"
+        },
+        "transpilation_layout": {
+          "type": "string",
+          "description": "Human-readable status of the logical-to-physical mapping. The machine-readable value lives in results[].physical_qubits."
+        },
+        "transpiled_circuits_available": {
+          "type": "boolean",
+          "description": "Whether transpiled circuits were saved for this run and are embedded in results[].transpiled_circuit_qasm"
+        },
+        "ideal_circuits_available": {
+          "type": "boolean",
+          "description": "Whether ideal circuits are embedded in results[].circuit_qasm"
+        },
+        "observables_alignment": {
+          "type": "string",
+          "description": "Whether observables[i] and expected_values[i] refer to the same measurement: OK, MISMATCH (with the affected sizes), or N/A for population_coherence runs"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free-text provenance notes about what is and is not recoverable for this run"
+        }
+      },
+      "description": "Known limitations and missing data, documented for transparency"
+    }
+  }
+}

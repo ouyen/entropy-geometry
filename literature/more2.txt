@@ -1,0 +1,7 @@
+hypergraph cut/clique expansion 0 []
+splitting functions/graph cuts 3 [('2001.02817v1', 'Hypergraph Cuts with General Splitting Functions'), ('2007.08075v2', 'Augmented Sparsifiers for Generalized Hypergraph Cuts with Applications to Decomposable Su'), ('2404.06327v2', 'Efficient Algorithms and New Characterizations for CSP Sparsification')]
+hypergraph/undirected graphs/approximation/cut 2 [('1908.06541v2', 'The Landscape of Minimum Label Cut (Hedge Connectivity) Problem'), ('0902.0353v1', 'Non-monotone submodular maximization under matroid and knapsack constraints')]
+GHZ/hypergraph states/entanglement 2 [('2608.07806v1', 'A Universal Entanglement Witness Generator'), ('2208.07772v1', 'Achieving Heisenberg limit in the phase measurement through three-qubit graph states')]
+GHZ/entropy cone/hypergraph 0 []
+approximation/hypergraph/terminal cuts 0 []
+mimicking networks/hypergraphs 2 [('2409.12548v2', 'Mimicking Networks for Constrained Multicuts in Hypergraphs'), ('2611.07880v1', 'Quasi-polynomial-sized vertex multicut-mimicking networks and kernelization for Vertex Mul')]

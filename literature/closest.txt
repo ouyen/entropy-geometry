@@ -1,0 +1,8 @@
+holographic entropy/average entropies 1 [('2112.00763v2', 'Holographic Cone of Average Entropies')]
+holographic cone of average entropies/proof 0 []
+hypergraph cut/undirected graph/approximate 0 []
+hypergraph cut functions/approximation/clique 1 [('2007.08075v2', 'Augmented Sparsifiers for Generalized Hypergraph Cuts with Applications to Decomposable Su')]
+clique expansion/distortion 1 [('1910.09040v2', 'Landing Probabilities of Random Walks for Seed-Set Expansion in Hypergraphs')]
+hypergraph/graph distortion/cut 0 []
+symmetrized holographic entropy cone 1 [('2112.03862v2', 'The Symmetrized Holographic Entropy Cone')]
+terminal cut/undirected/hypergraph 0 []

@@ -1,0 +1,8 @@
+p-adic holography/tensor networks 0 []
+scattering amplitudes/multiple zeta values/open superstring 2 [('1412.5535v3', 'Elliptic multiple zeta values and one-loop superstring amplitudes'), ('1711.05821v1', 'SV-map between Type I and Heterotic Sigma Models')]
+holography/graph states/stabilizer 0 []
+arithmetic tensor geometry 0 []
+stabilizer states/composite dimensions 0 []
+multipartite entanglement/asymptotic spectrum of tensors 0 []
+GHZ/entanglement/LOCC/asymptotic spectrum 0 []
+GHZ/entanglement/holographic states 3 [('2509.03621v3', 'Purely GHZ-like entanglement is forbidden in holography'), ('2510.08520v1', 'Tripartite entanglement in the HaPPY code is not holographic'), ('2605.26617v3', 'Mixed-state extension of the holographic signal inequality')]
