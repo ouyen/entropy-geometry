@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{ALL-LEVEL POSITIVITY}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries All-level partial-wave positivity for a periodic deformation of the Virasoro--Shapiro product\par}
+\vspace{3mm}
+{\color{sea} Four dimensions \quad / \quad Scalar and graviton residues \quad / \quad Computer-assisted proof draft}
+
+\section*{Statement}
+Set $u=-s-t$ and measure squared masses in units of the lowest positive squared mass. For a real parameter $H\in[2,4]$ define the ordered spectrum and scalar tree function
+\begin{equation}
+ S_H=\{1,H,1+H,2H,1+2H,\ldots\},\qquad
+ A_H=\frac{1}{stu}\prod_{p\in S_H}\prod_{q=s,t,u}\frac{p+q}{p-q}.
+\end{equation}
+\textbf{Theorem.} At every $m\in S_H$, write $z=1+2t/m$ and
+\[
+ R_m(z)=m^2\lim_{s\to m}(m-s)A_H(s,t)=\sum_{J\ge0} a_{mJ}P_J(z).
+\]
+Then $a_{mJ}\ge0$ for every $J$ and $\sum_J a_{mJ}=1$. The odd coefficients vanish. At $H>2$, the levels $nH$ have finite spin support and the levels $1+nH$ have infinite spin support. At $H=2$ the result reduces to the usual closed-string product. Section 8 extends this test to the matrix of all external graviton helicities.
+
+This theorem addresses a positivity problem for the product class in [1--3]. It allows infinitely many spins at a fixed mass, including at the first level. It does not evade uniqueness results that require finite spin there. It makes no assertion of consistent interactions among all these states, a local action, higher-point factorization or full quantum unitarity.
+
+\textbf{Analytic properties.} Each grouped factor is $1+O(p^{-3})$ on compact sets away from poles since $\sum q=0$. With $\alpha=1/H$,
+\[
+ stu A_H=\prod_{q=s,t,u}\frac{\Gamma(1-q/H)\Gamma(\alpha-q/H)}
+ {\Gamma(1+q/H)\Gamma(\alpha+q/H)} .
+\]
+The identity follows by telescoping finite Gamma products and taking the cutoff to infinity. At fixed real $t<0$ away from special divisors, the $s,u$ ratios give $O(|s|^{4t/H})$ for the form factor in closed angular sectors away from the real axis by Stirling's formula. The same upper bound holds away from fixed neighborhoods of poles near the real axis by reflection. In particular $s^4 A_H=O(|s|^{2+4t/H})$ in this sense. This estimate is not a proof of causality.
+
+\textbf{Strategy.} We separate a positive analytic tail, expand the polynomial core in central factorials and bound a signed sum of double residues by a one-variable majorant. Only bounded rational checks remain. The previous finite-level scan is unnecessary.
+\newpage
+\section{Residues and two polynomial families}
+At the pole $s=m$, first take the residue and then let $t\to0$. The $p=m$ factor contributes $2m(-t)/(2m+t)$ times $(m+t)/(m-t)$ to $(m-s)stu A_H$. All other factors tend to one. Thus $R_m(1)=1$ with the stated sign convention.
+
+Call a function positive here if its Legendre coefficients are nonnegative. Products of positive polynomials are positive by the nonnegative Legendre linearization coefficients (squares of Wigner $3j$ symbols times a positive factor). Uniform limits preserve coefficient signs. For $m\in S_H$ put
+\[
+ D_m(z)=\prod_{p<m,\ p\in S_H}
+ \frac{m^2 z^2-(m-2p)^2}{m^2-(m-2p)^2},\qquad x(v)=1+2v/m.
+\]
+The factors from $p<m$ in the residue numerator give $D_m$. The remaining positive-transfer zeros are at $p-m$ for $p>m$, the poles at $p\in S_H$, with reflected partners. Regrouping is valid since the normalized paired quadratic factors differ from one by $O(p^{-2})$. At $m=nH$ all exterior divisors cancel, giving $R_m=D_m$. At $m=1+nH$ we obtain
+\[
+ \frac{R_m}{D_m}=\prod_{i\ge0}
+ \frac{1-z^2/x(H-1+iH)^2}{1-z^2/x(1+iH)^2}
+ \frac{1-1/x(1+iH)^2}{1-1/x(H-1+iH)^2}.
+\]
+Each ratio has nonnegative power coefficients in $z^2$ since $H\ge2$. The product converges uniformly on $[-1,1]$. For $H>2$ the first exterior pole survives, so the expansion cannot terminate. It suffices to prove positivity of $D_m$.
+
+Write $f\doteq g$ for equality up to a positive constant. Introduce
+\[
+ Q_n(X,c)=\prod_{i=0}^{n-1}\left[(X+4i-2n+2)^2-c^2\right],\qquad
+ C_N(A,z)=\frac{1}{N!}\prod_{i=0}^{N-1}\left(\frac{Az}{2}+i-\frac{N-1}{2}\right).
+\]
+Grouping the roots of the core according to the two progressions gives
+\begin{align}
+ D_{nH}&\doteq C_{n-1}(n,z)^2 Q_n(2nz,2-4\alpha),\quad n\ge1,\\
+ D_{1+nH}&\doteq Q_n(2(n+\alpha)z,2-2\alpha)^2,\quad n\ge0.
+\end{align}
+In (2) the first progression of integer multiples below $nH$ gives the square. In (3) reflection interchanges the two sets of interior roots. The even-degree $C_N$ result below extends to the ordinary open-string $C_{n-1}(n,z)$ of either parity by [4, Sec.~4.1].
+\newpage
+\section{A central-factorial identity}
+Put $B_k(X)=\prod_{i=1}^k(X^2-(2i-1)^2)$, so $B_k(Az)=4^k(2k)!\, C_{2k}(A,z)$. We use
+\begin{equation}
+ Q_n(X,c)=\sum_{k=0}^n \binom{n}{k} B_k(X)
+ \prod_{i=1}^{n-k}\big((2i-1)^2-c^2\big).
+\end{equation}
+To prove it apply $f(X)\mapsto f(X+2)-f(X-2)$. The left becomes $8nX Q_{n-1}(X,c)$ by cancelling the common factors. Likewise $B_k$ maps to $8kX B_{k-1}$, as follows by pairing the two end factors of the consecutive odd roots. Induction leaves a constant difference, zero at $X=1$.
+
+\section{Angular projection with a free scale}
+We give the scale-dependent version of the double-contour argument of [4, Eqs.~(3.11)--(3.14), (4.2)]. For even $N$ and even $0\le J\le N$, let $A>0$, $r=N+1-J$, $\beta=(1+A-N)/2$ and
+\begin{align*}
+ L(x)&=-\log(1-x),\qquad H_b(x)=\frac{x}{L(x)(1-x)^b}
+ =\sum_{i\ge0}h_b(i)x^i,\\
+ U(x,y)&=xy\,\frac{1/L(y)-1/L(x)}{x-y}.
+\end{align*}
+Then the coefficient of $P_J$ in $C_N(A,z)$ equals
+\begin{equation}
+ \frac{2(2J+1)J!}{A^{J+1}}
+ [x^{N+1}y^J]\,
+ H_\beta(x) H_\beta(y) U(x,y)^J (1-y/x)^{-r}.
+\end{equation}
+Expand first in $y$. The total degree selected is $N+1+J$. Both the total degree and the prefactor matter.
+
+\textbf{Derivation.} By $w=\log(1+\xi)$ in the binomial coefficient formula,
+\[
+ C_N(A,z)=\res_{w=0}\frac{\exp(Azw/2)\,dw}{(2\sinh(w/2))^{N+1}} .
+\]
+Rodrigues' formula and integration by parts in $z$ give the angular integral of the exponential against $P_J$ as
+\[
+ \frac{a^J}{2^J J!}(1-\partial_a^2)^J\frac{e^a-e^{-a}}a,\qquad a=Aw/2 .
+\]
+The two endpoint terms contribute equally by parity. For the positive exponential use
+$(1-\partial_a^2)^J(e^a/a)=J!e^{-a}\partial_a^J(e^{2a}/a^{J+1})$, obtained by Leibniz expansion.
+\newpage
+Transfer the $J$ derivatives onto the remaining factor by integration by parts in $w$ and use the Cauchy derivative formula with shift $w-v$, $|v|\ll |w|$. After removing the prefactor of (5), the result is the iterated residue of
+\[
+ \frac{e^{A(w+v)/2}(w-v)^J\,dw\,dv}
+ {(wv)^{J+1}(2\sinh((w-v)/2))^{N+1}} .
+\]
+Set $w=L(x)$ and $v=L(y)$. The hyperbolic sine factor is $(x-y)/\sqrt{(1-x)(1-y)}$, giving (5) immediately.
+
+\textbf{Positivity of the kernels.} Since $x/L(x)=\int_0^1(1-x)^a\,da$ has negative coefficients in every positive degree, $U$ has constant term one and all other coefficients nonnegative by the divided difference. Also
+\begin{equation}
+ h_b(i)=\frac1{i!}\int_{b-1}^b (a)_i\,da ,
+ \qquad (a)_i=a(a+1)\cdots(a+i-1).
+\end{equation}
+For $b=1/2$ pair $a$ and $-a$, using $|( -a)_i|\le(a)_i$ for $0\le a\le1/2$. For larger $b$, multiply $H_{1/2}$ by $(1-x)^{-(b-1/2)}$. Hence (5) is nonnegative for $A\ge N$. In (2) one has $0\le c\le1$ and every term in (4) is therefore positive in the Legendre sense, completing that row.
+
+\section{Controlling the signed expansion}
+For (3) set $A=2(n+\alpha)$, $N=2n$, $d=1/2-\alpha\in[0,1/4]$, $c=1+2d$, $b=1-d$. After dividing (4) by $4^n(2n)!$, we obtain
+\[
+ C_N(A,z)-\sum_{\ell=1}^n w_\ell(d) C_{N-2\ell}(A,z),\qquad
+ w_\ell(d)=\frac{|(-d)_\ell(1+d)_\ell|}
+ {4^\ell\ell!\,(n-1/2)^{\underline{\ell}}}.
+\]
+Here the underline denotes falling factorial. All $w_\ell$ increase with $d$ on this interval. Indeed the numerator equals $d(1+d)\prod_{i=1}^{\ell-1}(i-d)(i+1+d)$. Its log derivative for $d>0$ is
+\[
+ \frac1d+\frac1{1+d}-(1+2d)\sum_{i=1}^{\ell-1}\frac1{(i-d)(i+1+d)}>0,
+\]
+since $(i-d)(i+1+d)\ge(3/4)i(i+1)$. We will use the worst case $d=1/4$.
+\newpage
+\section{Reducing every spin to one inequality}
+Fix even $J\le N$ and $r=N+1-J$. Discard terms $2\ell>N-J$ as their degree is too small. All other prefactors in (5) are identical. Remove the common nonnegative series
+\[
+ U(x,y)^J H_b(y)(1-x)^{-(b-3/4)}
+\]
+by considering one monomial $x^p y^q$ of it at a time. Put $a=J-q$, $D=N+1-p+a$. Negative $a$ or $D$ contributes nothing. The top term for this monomial is
+\[
+ \binom{r+a-1}{a} h_{3/4}(D).
+\]
+The term of index $\ell\ge1$ before multiplication by $w_\ell$ contributes
+\[
+ \sum_{i=0}^a \binom{r-2\ell+a-i-1}{a-i}
+ \binom{\ell+i-1}{i} h_{3/4+\ell}(D-2\ell-i),
+\]
+where coefficients at negative indices vanish. Since $H_{3/4+\ell}=H_{3/4}(1-x)^{-\ell}$, its coefficients are nondecreasing. Replacing the last argument by $D-2\ell$ and convolving the two binomial series bounds this by
+\[
+ \binom{r-\ell+a-1}{a}h_{3/4+\ell}(D-2\ell).
+\]
+The ratio of binomials to the leading one increases with $r$, and $r\le N+1-a$. Hence it is bounded by $\binom{N-\ell}{a}/\binom{N}{a}$.
+
+\textbf{Two elementary estimates.} Write $h(i)=h_{3/4}(i)$ and $g(i)=(1/2)_i/i!$. Then $h(i)$ is nonincreasing and $h(i)/g(i)$ is nondecreasing for $i\ge1$. To check this by (6), on $[-1/4,3/4]$ we need
+\[
+ \int(1-a)(a)_i\,da\ge0,\qquad \int(a-1/2)(a)_i\,da\ge0\quad(i\ge1)
+\]
+respectively. Expand $(a)_i$ into nonnegative powers $a^j$, $j\ge1$. For the first integral odd $j$ give a negative part bounded by $(5/4)(1/4)^{j+1}/(j+1)$ and a positive part at least $(1/4)(3/4)^{j+1}/(j+1)$. For the second integral the positive-half contribution equals
+$(3/4)^{j+1}j/[4(j+1)(j+2)]$.
+For even $j\ge2$ this dominates the negative part bounded by $(3/4)(1/4)^{j+1}/(j+1)$. Odd $j$ have no negative contribution on the negative half. Finally $h(0)=1$, $h(1)=1/4$.
+\newpage
+Thus the worst ratio occurs at $D=N+1+a$. With this choice it suffices for $n\ge2$ and $0\le a\le2n$ to verify
+\begin{equation}
+ E_{n,a}=\sum_{1\le\ell\le n-a/2} w_\ell(1/4)
+ \frac{\binom{2n-\ell}{a}}{\binom{2n}{a}}
+ \frac{h_{3/4+\ell}(D-2\ell)}{h(D)} <1.
+\end{equation}
+The loss in replacing the $y$ convolution by its bound is offset in part by the binomial ratio. Dropping that ratio would weaken the estimate for large spin.
+
+\section{Uniform bound and finite certificate}
+For $2\le n<32$, (7) is checked with fractions in \texttt{bounds.py}. The smallest margin $1-E_{n,a}$ is $56/1881$ at $(2,0)$. The recurrence is $h(i)=(3/4)_i/i!-\sum_{k=1}^i h(i-k)/(k+1)$ from the logarithm series. Higher $h_{3/4+\ell}$ are successive prefix sums.
+
+For $n\ge32$, monotonicity of $h/g$ starting at one and $h(1)/g(1)=1/2$ imply $h(i)\le2h(D)g(i)/g(D)$ for all $0\le i\le D$, including zero. Convolving with $(1-x)^{-\ell}$ gives
+\[
+ \frac{h_{3/4+\ell}(D-2\ell)}{h(D)}
+ \le 2\frac{D^{\underline{2\ell}}}{(1/2)_\ell (D-1/2)^{\underline\ell}} .
+\]
+After inserting this and the binomial ratio into (7), the $\ell$th summand is bounded by
+\[
+ 2\frac{|(-1/4)_\ell(5/4)_\ell|}{\ell!(1/2)_\ell}
+ \prod_{k=n-\ell+1}^{n} W(n,k,a),
+\quad
+ W=\frac{(2k+1+a)(2k+a)(n+k-a)}
+ {4(k-1/2)(n+k+1/2+a)(n+k)} .
+\]
+Here $1\le k\le n$ and $0\le a\le2k-2$.
+
+\textbf{Claim.} $W\le13/25$. For $k\ge26$, dropping the $+1$ in the first numerator, the $-1/2$ and $+1/2$ in the denominator gives at most $1/2$. Indeed with $v=n-k\ge0$ the required difference is
+\[
+ 2k(n+k)(n+k+a)-(2k+a)^2(n+k-a)
+ =a^3+2k(a-v)^2+av(2k-a)+4vk^2\ge0 .
+\]
+Restoring the shifts costs at most $(2k+1)/(2k-1)\le53/51$. For $k\le25$ and $n\ge191$ use $W\le(4k-1)/n\le99/191$. For $32\le n\le190$, $k\le25$, the script checks the 99,375 integer triples by cross multiplication.
+\newpage
+Set $\rho=13/25$ and $t_\ell=|(-1/4)_\ell(5/4)_\ell|\rho^\ell/(\ell!(1/2)_\ell)$. For $\ell\ge1$,
+\[
+ \frac{t_{\ell+1}}{t_\ell}
+ =\rho\frac{(\ell-1/4)(\ell+5/4)}{(\ell+1)(\ell+1/2)}<\rho .
+\]
+Consequently
+\begin{equation}
+ E_{n,a}\le2\left(t_1+t_2+\frac{t_3}{1-\rho}\right)
+ =\frac{1275287}{1280000}<1 .
+\end{equation}
+This proves positivity of the unsquared shifted polynomial for $n\ge2$ and hence its square. For $n=0$ the core is one. For $n=1$ the unsquared claim can fail. Its square is proportional to $(z^2-\lambda^2)^2$, with $\lambda=(1-\alpha)/(1+\alpha)\le3/5$. The scalar coefficient is positive by integration, the spin-four coefficient by its leading term, and the spin-two coefficient is $4/7-4\lambda^2/3>0$. This completes the proof for all levels. \hfill$\square$
+
+\section{Checks and interpretation}
+\textbf{Independent computational paths.} The script \texttt{audit.py} compares (5) to direct polynomial integration for 112 scale, degree and spin combinations with rational arithmetic. It verifies (4) symbolically through $n=11$. These checks diagnose indexing or sign mistakes. The all-level inference uses (7)--(8) and the finite certificate.
+
+\textbf{Scope of the deformation.} At $m=H$ the scalar coefficient of the core has the sign of $1/3-(1-2/H)^2$, excluding $H>3+\sqrt3$. The range $4<H\le3+\sqrt3$ is not decided by this theorem. For $H=3$ the low-energy log moments are
+\[
+ Z_j=\sum_{p\in S_3}p^{-j}=\tfrac12\big[(1+3^{-j})\zeta(j)+L(j,\chi_3)\big]
+\]
+for odd $j\ge3$, where $\chi_3$ is the real nonprincipal character modulo three. This is an elementary progression identity. No transcendence claim enters the theorem.
+
+\textbf{A physical limitation.} For $H>2$ the first row has a genuine pole at $t=1$, so the amplitude contains a simultaneous $s=t=1$ pole. Ordinary local finite-spin tree diagrams would give polynomial residues. The result cannot be used to claim an ordinary local gravitational completion. Explicitly,
+\[
+ \lim_{s,t\to1}(1-s)(1-t)A_H=
+ \frac23\prod_{p\in S_H,\ p>1}
+ \left(\frac{p+1}{p-1}\right)^2\frac{p-2}{p+2}>0
+ \qquad (H>2).
+\]
+The product converges by cancellation of the terms of orders $p^{-1}$ and $p^{-2}$.
+
+\newpage
+\section{Four external gravitons}
+The scalar result also gives a matrix positivity test for pure four-graviton external states. Specify the amplitude: in all-outgoing notation take
+\[
+ {\cal M}(i^-,j^-,k^+,l^+)=
+ \kappa^2\langle ij\rangle^4[kl]^4 A_H(s,t,u)
+\]
+and its permutations, with all other helicity configurations zero. The massless normalization is fixed by $stu A_H=1$ when one invariant vanishes away from poles. We discuss only the residues of this ansatz in four dimensions.
+
+Cross the two incoming particles, reversing their helicities in all-outgoing notation. In the scattering plane choose real spinor representatives for the four null directions, with outgoing directions rotated by $\theta$ relative to the incoming ones. A same-direction spinor bracket between incoming and rotated spinors has magnitude $\sqrt{s}\sin(\theta/2)$, and an opposite-direction one $\sqrt{s}\cos(\theta/2)$. Crossed spinors acquire factors of $i$ removed by fourth powers. Consequently after stripping the common positive $\kappa^2 m^2$ from $(m-s){\cal M}$, the ordered two-particle basis $(++,--,+-,-+)$ has angular matrix
+\[
+ R_m(\cos\theta)
+ \begin{pmatrix}
+ 1&0&0&0\\0&1&0&0\\
+ 0&0&\cos^8(\theta/2)&\sin^8(\theta/2)\\
+ 0&0&\sin^8(\theta/2)&\cos^8(\theta/2)
+ \end{pmatrix}.
+\]
+Changes of external helicity phases act by unitary basis changes. For the equal-helicity states the partial waves are already diagonal. The lower block has helicity differences $\lambda,\lambda'=\pm4$ and is $R_m d^4_{\lambda\lambda'}(\theta)$ in the standard real rotation convention. Since $P_j=d^j_{00}$, the rotation product rule gives, at total spin $J$, up to the common positive partial-wave normalization,
+\[
+ M^J_{\lambda\lambda'}=\sum_j a_{mj}\,
+ \langle j0,4\lambda\mid J\lambda\rangle
+ \langle j0,4\lambda'\mid J\lambda'\rangle .
+\]
+This is a sum of positive semidefinite outer products. At fixed $J$ the sum has at most nine terms. The relative sign of the two Clebsch--Gordan components is $(-1)^J$ since $j$ is even, as required by exchange of identical gravitons. Restricting to the Bose subspace preserves positivity.
+
+This corollary checks all helicity combinations of the specified external gravitons at the massive poles. It does not supply amplitudes with massive external particles, mixed channels of a larger multiplet, or a positive-norm interacting Hilbert space at arbitrary multiplicity. No nonlinear optical theorem has been checked.
+\textbf{Reproducibility.} A second script integrates the rising factorials in (6) directly for 1,020 finite cases of (7) and minimizes a quadratic for the small-$k$ estimate. See \texttt{second\_check.py}. The script \texttt{helicity.py} compares 196 Jacobi polynomial projections with the rotation product rule. These are internal checks. Priority and the proof have not been independently refereed.
+
+\small
+[1] Berman et al., \ar{2607.14230}, Eqs.~(6.13)--(6.17).\\
+{[2]} Huang, Wan, Wang and Zhou, \ar{2610.02124}, Sec.~4.5.\\
+{[3]} Shao and Vichi, \ar{2607.27300}, fully crossing case and App.~D.\\
+{[4]} Arkani-Hamed, Eberhardt, Huang and Mizera, \ar{2201.11575}, Secs.~3--4.\\
+{[5]} Mansfield, \ar{2502.20372}, related higher-dimensional bounds.
+\end{document}

@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{FACTORIZATION AT FIVE AND SIX POINTS}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries A missing pole in four-graviton data and a five-point obstruction to a sphere-integral completion\par}
+\vspace{3mm}
+{\color{sea} Research draft \quad / \quad Conditional no-go theorem \quad / \quad Four dimensions}
+\section*{Abstract}
+An interlaced spectrum can pass all four-point partial-wave residue tests and the known six-point collinear master equation. We find an obstruction at real five-point kinematics for a specified class of higher-point completions. The class uses the same normalized sphere-integral generators at every multiplicity. On a symmetric physical ray the five-graviton MHV ratio is fixed by three evaluations of the four-point form factor. For a nontrivial deformation it develops a pole where the two-graviton elastic amplitude has no massive state. The residue matrix on two- and three-particle states cannot be positive semidefinite for any finite six-point entry. The argument does not classify arbitrary independent higher-point contact terms.
+
+\section{Data and result}
+Write $s+t+u=0$ and use positive squared masses, with the first one set to 1. Our four-point scalar factor, with the usual gravitational helicity numerator understood, is
+\begin{equation}
+ A_H=\frac{B(s,t)}{stu},\quad B(s,t)=\frac{R(s)R(t)}{R(s+t)},\quad
+ R(v)=\frac{\Gamma(1-v/H)\Gamma((1-v)/H)}
+ {\Gamma(1+v/H)\Gamma((1+v)/H)} .
+\end{equation}
+The positive poles of $R$ are $S_H=\{1,H,1+H,2H,\ldots\}$, with reflected zeros. $H=2$ gives the ordinary Virasoro--Shapiro form factor by duplication. The companion paper treats four-point positivity for $2\le H\le4$. Our exclusion for $H>2$ does not rely on that proof.
+
+\textbf{Theorem.} Assume the five-point MHV amplitude has the analytic germ of the common sphere-matrix construction in Sec.~3, with four-point data (1). Assume continuation to the interior of the real tree scattering region, with singularities there allowed only on physical factorization channels, and ordinary factorization through a positive-norm space of intermediate states. For $2\le H\le4$ the only possible value is $H=2$. The undeformed closed-string tree supplies existence there. This specifies the parameter, not uniqueness of all higher amplitudes.
+
+Three inputs are logically distinct: the common action on the four- and five-point germs, their analytic continuation, and physical pole factorization. Infinite spin at a fixed mass is allowed if the physical state pairings exist. Neither a formal derivative expansion alone nor the six-point collinear equation by itself implies the theorem.
+\newpage
+\section{What the six-point infrared constraint permits}
+Huang et al.~[1, Eqs.~(4.11)--(4.16)] derive, under maximal supersymmetry, a discrete symmetry and a specified scalar parity projection, the following condition from six massless channels in a collinear limit:
+\begin{align*}
+0={}&(x-y)B(x,y)B(x+y,z)+(y+z)B(y,z)B(x,y+z)\\
+   &-(x+z)B(x,z)B(y,x+z).
+\end{align*}
+All three products equal $R(x)R(y)R(z)/R(x+y+z)$. The remaining coefficients sum to zero. In particular $H=3$ satisfies the condition identically. This verifies a necessary projection and makes no assumption that supersymmetry follows from four-graviton positivity.
+
+\textbf{A constructive distinction.} Pure-graviton massless tree factorization can also be achieved order by order without the sphere restriction. In the formal low-energy expansion,
+\[
+ \log B=2\sum_{j\ge3,\ {\rm odd}}\frac{Z_j}{j}(s^j+t^j+u^j),\qquad
+ Z_j=\sum_{p\in S_H}p^{-j}.
+\]
+Every odd power sum vanishes at $s=0,t=0$ or $u=0$ on the Mandelstam plane. Hence $(B-1)/(stu)$ is a symmetric polynomial at each homogeneous order. Multiply by $\langle12\rangle^4[34]^4$ for the $--++$ component and include its permutations. Such contacts can be implemented with two Weyl tensors of each chirality and contracted derivatives. Indeed the four-linear part of the chiral contractions supplies the bracket factors, and contractions of derivatives on the four labeled slots give arbitrary products of $p_i\cdot p_j$, with factors of $-2$ absorbed into the coefficients. Symmetrize like slots and take the real combination. Covariantizing the derivatives, contractions and volume form preserves the required linearized four-leg terms. Differences of derivative orderings begin at higher multiplicity. There are no new quadratic or cubic terms.
+
+Together with Einstein gravity these local vertices give a formal pure-gravity EFT with the specified four-point coefficients. At each finite order its six-point diagrams include the exchanges of two four-leg vertices and all terms from the covariant completion. Cutting a massless propagator gives the product of the corresponding lower trees, summed over physical helicities by gauge invariance. Thus even imposing the unprojected pure-graviton massless cuts order by order does not select $H$. This argument imposes neither extended supersymmetry nor convergence at a massive pole. It does not construct a UV theory.
+\newpage
+\section{Precisely which completion is being tested?}
+Use the complementary ordering bases of Sung [2, Sec.~3]. Let $m_n$ be the biadjoint tree matrix, $S_n=m_n^{-1}$ the field KLT kernel, $J_n$ the normalized sphere integral matrix, and
+\[
+ D_n(\epsilon)=J_n(\epsilon)S_n,\qquad
+ \log D_n(\epsilon)=\sum_{k\ge1}\epsilon^k L_{n,k}.
+\]
+Here $\epsilon$ rescales all invariants. $D_n(0)=I$. Define a family $G_n$ by exponentiating a completed Lie series in the $\epsilon^k L_{n,k}$ with the same real coefficients at every multiplicity. Equivalently, one may use products of such exponentials, with the series well-defined degree by degree. This includes scale products, real powers about the identity, inverses and commutators. No kinematic coefficients, independent five-point generators or separate reweighting at five points are admitted.
+
+The gravitational family tested is
+\[
+ {\cal M}_n=A_R^T S_n G_n A_L ,
+\]
+where the vectors refer to two Yang--Mills copies in complementary orderings and overall couplings are suppressed. $G=I$ gives the Einstein tree for external gravitons. Taking $G=D$ gives the ordinary closed-string correction [2--5]. We use the sphere sector of [2] in a gravity bilinear. Its planar gauge construction also uses a disk factor and is a different amplitude.
+
+At four points the matrices are scalars. Since
+\[
+ \log D_4=2\sum_{j\ge3,\ {\rm odd}}\frac{\zeta(j)}j
+ \epsilon^j(s^j+t^j+u^j),
+\]
+the required linear coefficients in $\log G$ are $Z_j/\zeta(j)$ for every odd $j\ge3$. They exist as formal parameters. The massless factorization property of these operations is explained by [2, Eqs.~(3.15)--(3.21) and Sec.~4]: the field kernel cancels the double pole of two factors being composed, leaving the lower kernels on the residue. Powers and homogeneous log operations extend polynomial identities at finite derivative order. The obstruction below only needs the four- and five-point restrictions of $G$.
+
+At five points, fix $s_{12}=s_{13}$ and $s_{24}=s_{34}$. Then exchange of labels 2 and 3 fixes the data and interchanges the two orderings in each basis. Consequently $D_5$ at every scale commutes with the swap matrix $X$. All these matrices are simultaneously diagonal in $P_\pm=(I\pm X)/2$. Every Lie bracket vanishes here, including those invisible at four points. It remains to compute the two eigenvalues of the undeformed family.
+\newpage
+\section{Exchange-symmetric sphere integrals}
+Take particles 2 and 3 incoming. Put $b=s_{23}>0$, let $(a_1,a_2,a_3)=(s_{45},s_{15},s_{14})$ and $x_i=(a_i-b)/2$. For $a_i>0$ with $\sum_i a_i=b$ these are physical massless data. The outgoing momenta form a nondegenerate triangle perpendicular to the beams. Each mixed invariant with a given outgoing leg equals the corresponding $x_i$.
+
+Use the disk sign $\nu_{ij}=-s_{ij}$ of [2, App.~A]. Write $x=-x_1$, $y=-x_2$, $\beta=-b$, $t_0=\beta/2$. On $0<u<v<1$ the common disk measure is
+$(uv)^x[(1-u)(1-v)]^y(v-u)^\beta\,du\,dv$. The rational factors in the first row of the open matrix [3] are
+\[
+ \frac{x}{u}\left(\frac{x}{v}+\frac{\beta}{v-u}\right),\qquad
+ \frac{x}{v}\left(\frac{x}{u}-\frac{\beta}{v-u}\right).
+\]
+Their sum and difference are $x(2x+\beta)/(uv)$ and $\beta x(u+v)/(uv(v-u))$. Symmetrize on the square using absolute separation. For the Selberg weight $(uv)^{x-1}[(1-u)(1-v)]^y |v-u|^{2g}$ its integral and mean of $u+v$ are
+\[
+ S(g)=\frac{\Gamma(x)\Gamma(1+y)\Gamma(x+g)\Gamma(1+y+g)\Gamma(1+2g)}
+ {\Gamma(x+1+y+g)\Gamma(x+1+y+2g)\Gamma(1+g)},\quad
+ \frac{2(x+g)}{x+y+1+2g}.
+\]
+The mean follows by integrating the divergence of the weight times $(u(1-u),v(1-v))$. Work initially at $x,y>0,\ \beta>1$, then analytically continue. The two disk eigenvalues are
+\[
+ F_+=x(x+t_0) S(t_0),\qquad
+ F_-=\frac{\beta x(x+g)}{x+y+1+2g}S(g),\quad g=t_0-\tfrac12 .
+\]
+The reflected right basis replaces $y$ by $y'=-x-y-\beta$. The sine kernel divided by the field kernel [4] gives the two ordinary closed correction factors
+\[
+ F_\pm(x,y,\beta)F_\pm(x,y',\beta)
+ \frac{f(x)[f(x)\pm f(x+\beta)]}{x[x\pm(x+\beta)]},\qquad
+ f(x)=\sin(\pi x)/\pi .
+\]
+Exchanging the right rows changes both kernels by the same sign in the odd channel. The ratios also apply to scalar sphere matrices sandwiched between the two field kernels. This follows by the sphere KLT relation on the independent Parke--Taylor bases before choosing external polarizations.
+\newpage
+\section{A transfer identity on a real five-point ray}
+Let $R_*(v)=\Gamma(1-v)/\Gamma(1+v)$. Substituting the disk factors and applying reflection and duplication gives
+\begin{align}
+ C_-&=R(b/2)\prod_{i=1}^3 R(x_i)\frac{R(a_i)}{R(a_i/2)},\nonumber\\
+ C_+&=\frac{R(b)}{R(b/2)}\prod_{i=1}^3 R(x_i)R(a_i/2).
+\end{align}
+First take $R=R_*$. A useful intermediate step is that $\Gamma(1/2-v)/\Gamma(1/2+v)$ equals $2^{4v}R_*(2v)/R_*(v)$. Linear exponentials drop out in both products. Each logarithm has only odd powers of degree at least three, proportional to the corresponding $\zeta(j)$. By Sec.~3 every common sphere deformation with four-point data (1) therefore has exactly (2) with $R$ of (1). This is an identity of germs. The right side furnishes their meromorphic continuation. No conjecture on numerical independence of periods is required.
+
+\textbf{Equal energies.} Set $a_i=b/3$, $x_i=-b/3$, $w=b/6$. The outgoing directions are separated by $120^\circ$. The determinant of the first four rows and columns of $(s_{ij})$ is $-b^4/27$. The two eigenvalues have a direct expression in terms of four-point data:
+\begin{equation}
+ \boxed{\displaystyle
+ C_-=\frac{1}{B(w,w) B(w,2w)},\qquad
+ C_+=\frac{B(w,w)^2}{B(w,2w) B(3w,3w)} .}
+\end{equation}
+Indeed $C_-=R(3w)/R(w)^3$ and $C_+=R(6w)R(w)^3/[R(3w)R(2w)^3]$.
+
+\textbf{Physical projection.} In orders $(12345,13245)$ and $(12354,13254)$ the field kernel is $b^2\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)/9$ up to an overall sign. Use projective angle spinors $(1,1),(1,0),(0,1),(1,\omega),(1,\omega^2)$, $\omega=e^{2\pi i/3}$. The two Parke--Taylor ratios of second to first component are $r_L=-\omega^2$ and $r_R=-\omega$. For the same negative-helicity pair in both copies, the two projectors supply $(1\pm r_L)(1\pm r_R)/2=3/2,1/2$, respectively. Their kernel weights are equal and nonzero, each $-b^2/6$ times a common nonzero factor. Thus the Einstein denominator is regular and nonzero here, and
+\begin{equation}
+ \boxed{\displaystyle \frac{\mathcal M^{\rm MHV}_5}{\mathcal M^{\rm Einstein}_5}
+ =\tfrac12(C_++C_-).}
+\end{equation}
+This is a bilinear KLT calculation. It uses no extra conjugation of a Parke--Taylor vector.
+\newpage
+\section{A forbidden resonance and the six-point residue matrix}
+For $H>2$, $R(1)$ has a pole but $R(2)$ does not. At $b=2$, $C_+$ vanishes and $C_-$ has a simple pole. Put $\alpha=1/H$. Equations (1)--(4) give
+\begin{equation}
+ \boxed{\displaystyle
+ \lim_{b\to2}(2-b)\frac{\mathcal M^{\rm MHV}_5}{\mathcal M^{\rm Einstein}_5}
+ =\frac{H\Gamma(1-\alpha)}
+ {\Gamma(1+\alpha)\Gamma(2\alpha)R(1/3)^3}>0.}
+\end{equation}
+At $H=3$ this coefficient is $0.260452668566247662\ldots$. At $H=2$ the same exchange-odd residue is allowed by the spectrum. All other pair invariants at the test point are $\pm2/3$, and the three-particle invariants are their pair complements. No soft or collinear limit has been taken.
+
+A singular restriction to a line does not determine the singular hypersurface in the full space. Every positive pair channel, including the three at $2/3$, would need a state coupling to two gravitons. The elastic argument below excludes hidden states at $2/3$ as well as at 2. Negative invariants cannot be ordinary massive poles. The only varying resonance in the initial energy under consideration is at $b=2$. If there is no such channel, regularity itself fails. The singularity persists for nearby shapes on the exchange locus by (2) and nonvanishing of the projection. We next exclude repairing the problem by adding a hidden state with that mass.
+
+\textbf{Coupled two- and three-particle channels.} For an isolated mass, the pole coefficients on physical scattering states must be Gram pairings of their production amplitudes. Use the $m-b$ convention and strip common positive factors. For a two-particle state $i$ and a three-particle state $f$ with the same total momentum, write
+\[
+ \mathcal G=\begin{pmatrix}
+ \mathcal R_{4,ii}&\mathcal R_{5,if}\\
+ \mathcal R_{5,if}^*&\mathcal R_{6,ff}
+ \end{pmatrix}
+ =\begin{pmatrix}
+ \|g_i\|^2&\langle g_i,g_f\rangle\\
+ \langle g_f,g_i\rangle&\|g_f\|^2
+ \end{pmatrix}\succeq0 .
+\]
+This statement concerns the isolated mass residue. Take it before going forward, avoiding massless exchange singularities, or smear external directions and energy fractions. Disconnected spectator terms are not the production pole. The physical MHV helicity configuration supplies a nonzero transition if the singularity is an ordinary pole, so suitable nearby packets give $\mathcal R_{5,if}\ne0$. All elastic two-graviton amplitudes have zero residue there. Hence
+\begin{equation}
+ \det\mathcal G=-|\mathcal R_{5,if}|^2<0 .
+\end{equation}
+No finite six-point diagonal can repair this. Even without evaluating it, $g_i=0$ forbids the transition. Infinite degeneracy does not change the conclusion for well-defined Hilbert-space pairings. This proves the theorem.
+\newpage
+\section{Further consequences and limitations}
+\textbf{Doubling.} More generally take a normally convergent simple product with discrete squared masses $S$, no other positive zeros or poles in $R$ except those poles, and the reflected negative zeros. Under the same transfer and physical assumptions,
+\[
+ \boxed{2S\subseteq S.}
+\]
+Indeed at $b=2p$ for $p\in S$, $2p\notin S$, choose generic positive $a_i$ with sum $2p$. Avoid all other isolated divisors of (2), including reflected zeros. The odd projection is nonzero on an open set near equal energies. The preceding contradiction applies. No conclusion of closure under arbitrary addition follows.
+
+\textbf{A conditional arithmetic corollary.} If one positive, nonzero residue at level $h$ has finite spin, its Legendre expansion is strictly positive on $t>0$. Candidate poles at $t\in S$ must cancel exactly with zeros at $t=p-h$ for $p>h$. Thus $S\cap(h,\infty)=h+S$, the period argument of [1,6] extended to any such row. There are finitely many offsets in $(0,h]$. Doubling preserves this set modulo $h$, so for every offset $p$, two values $2^ip,2^jp$ with $i>j$ coincide modulo $h$. Hence $p/h$ is rational. In gap units $h$ is rational as well. If all rows have nonnegative partial waves and the second row is finite-spin, the only offsets are $1,h$, and $h>2$ is excluded by doubling. For $1<h<2$, the first residue would vanish at $t=h-1$ before its first possible pole, violating partial-wave positivity [7]. Indeed the first row is analytic inside the Bernstein ellipse with real extremities $z=\pm3$ since the nearest possible exterior poles are at $t=1,-2$. Thus the Legendre series converges at $0<t<1$ with $P_J(1+2t)\ge1$. Thus the second-row hypothesis and transfer rule together force the standard lattice within this product class.
+
+\textbf{A separate six-point cut.} Replace a positive-helicity leg of the MHV process by two positive-helicity gravitons $5,6$ with $P=p_5+p_6$. On the complex $P^2=0$ branch with $\langle56\rangle=0$ and $[56]\ne0$, the factorization residue contains
+\[
+ \mathcal M_3(5^+,6^+,-P^-)\,
+ \mathcal M_5(P^+,1,2,3,4).
+\]
+The Einstein three-point factor is nonzero for a generic split. When only the standard graviton couples to this pair at three points, this is the sole term. It inherits (5). A regular six-leg contact cannot change a specified massless residue. Additional three-point couplings would require checking the full state sum. The Gram argument needs no such restriction.
+
+\textbf{Scope.} Terms outside the common sphere algebra can change five-point data. A contact polynomial at any finite derivative order cannot by itself remove a pole, but a different infinite sequence can change the analytic continuation. Any escape preserving the four-point data and ordinary pole assumptions must cancel the singular part in (5). We have neither constructed such a completion nor proved all possible completions are generated by the sphere family.
+\newpage
+\section{Checks, context and references}
+The code \texttt{verify.py} checks the angular weights using exact complex spinors, the Gram determinant, the logarithmic transfer relation at the first 100 odd weights, the undeformed disk Selberg and sine-kernel evaluation, and the meromorphic limits from both sides. The proofs use exact identities. These are tests of formulae, not experimental data.
+
+\begin{center}
+\begin{tabular}{lcc}\toprule
+$H$ & coefficient in (5) & elastic pole at $b=2$\\\midrule
+2 & 0.28678406 & present\\
+2.01 & 0.28618206 & absent\\
+2.5 & 0.26811200 & absent\\
+3 & 0.26045267 & absent\\
+4 & 0.25449851 & absent\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\includegraphics[width=.8\linewidth]{signal.pdf}\end{center}
+{\small At fixed $t=-0.24b$ in four-point scattering and on the five-point ray, the form factors are respectively $B(b,t)$ and (4). The green value at 2 vanishes only on the right. These fixed-angle curves illustrate pole presence, not forward Gram entries or rates.}
+
+The coefficient does not shrink to zero as $H\downarrow2$. The elastic spectrum changes as a pole moves to 2. Taking the residue and taking this limit need not commute. The tabulated coefficient is normalized by the Einstein amplitude. Its square alone is not an invariant normalization of the Gram determinant.
+
+\textbf{What is known.} The product class, the six-point collinear identity, the KLT formula and the use of normalized sphere matrices are precedents. The proposed contribution is the transfer identity and its use as an analytic obstruction, including doubling and the coupling to the six-point diagonal. This targets a restricted construction. It neither refutes the formal EFT results in [2] nor asserts a new consistent nonlocal quantum gravity. Four independent AI agents reviewed different parts of the reasoning. Their reports are included separately. No external peer review or priority certification has occurred.
+
+\textbf{References}\par
+[1] Huang, Wan, Wang and Zhou, \ar{2610.02124}, Secs.~4.2--4.5.\\
+{[2]} Sung, \ar{2610.10712}, Secs.~3--5 and App.~A.\\
+{[3]} Schlotterer and Stieberger, \ar{1205.1516}, Eqs.~(3.2) and (3.11).\\
+{[4]} Bjerrum-Bohr et al., \ar{1010.3933}, Eq.~(2.16).\\
+{[5]} Stieberger, \ar{1310.3259}, Eqs.~(2.19)--(2.22).\\
+{[6]} Xu, \ar{2606.19283}, Sec.~6.\\
+{[7]} Shao and Vichi, \ar{2607.27300}, Eq.~(14) and fully crossing case.\\
+{[8]} Berman et al., \ar{2607.14230}, Sec.~6.4.\\
+{[9]} Arkani-Hamed et al., \ar{2312.07652}, multiparticle factorization.
+\end{document}

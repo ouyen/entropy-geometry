@@ -1,0 +1,8 @@
+minimum relative margin (margin,n,a) (Fraction(56, 1881), 2, 0)
+uniform large-n relative error at most 1275287/1280000 0.99631796875
+small-k inequalities 99375
+1020 direct integral checks passed. Minimum slack: 56/1881
+Small-k bound rechecked on continuous n >= 32 by quadratic minima
+Exact angular integrations vs two-variable formula 112
+Newton identities in two indeterminates through n=11 passed
+Wigner/Jacobi integrals vs Clebsch products: 196

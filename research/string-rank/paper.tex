@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{FIVE-POINT SCATTERING}}\fancyhead[R]{\small Research draft \quad 13 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+{\LARGE\bfseries Exchange channels and selective zeros in\\[3pt] five-graviton string scattering\par}
+\vspace{3mm}
+{\color{sea} Tree level \quad / \quad Type II \quad / \quad Draft for independent verification}
+\section*{Summary}
+What part of the arithmetic of a string amplitude survives a choice of scattering geometry?
+At five points we obtain two scalar Gamma quotients on the locus invariant under a transposition. Their massive poles in the exchanged pair alternate between the two channels. The low-energy expansion here uses only products of odd single zeta values. Away from this locus we reduce three nested commutators to alternating polynomials times a common helicity factor. A real, nonplanar family separates a symmetry zero from a pair of simple zeros of the weight-eleven commutator where a weight-thirteen commutator survives. These are components of a tree amplitude. There is no implied zero of a measured rate.
+
+\section{Two scalar functions at finite string tension}
+Use dimensionless massless invariants with $\sum_{j\ne i}s_{ij}=0$, absorbing the slope into them. The disk convention uses $|z_{ij}|^{s_{ij}}$ and poles at negative integers. Our real momentum examples display shapes in mostly-minus signature. A common sign and scale convert shapes to a chosen string convention. Put
+\[
+ s_{12}=s_{13}=x,\quad s_{24}=s_{34}=y,\quad s_{23}=b=2t .
+\]
+Then $s_{25}=s_{35}=-x-y-b$, $s_{45}=2x+b$, $s_{51}=2y+b$. This fixes the invariants under $(23)$. With 2 and 3 incoming, the three outgoing momenta in the centre of mass lie in the plane perpendicular to the beam.
+
+Let $P_\pm=(I\pm X)/2$, where $X$ exchanges partial amplitudes in orders $12345,13245$. In the representation of the closed tree as $A^T S_0\,\mathrm{sv}(F)\,A$ [1,2], the correction matrix on this locus is $C_+P_++C_-P_-$. Define
+\[
+ R(v)=\frac{\Gamma(1+v)}{\Gamma(1-v)},\qquad H_+(v)=R(v),\qquad H_-(v)=\frac{R(2v)}{R(v)} .
+\]
+Our result is
+\begin{equation}
+\boxed{ C_\pm=\frac{R(x)R(y)R(b)}{R(x+y+b)}
+ \frac{H_\pm(x+t)H_\pm(y+t)}{H_\pm(x+y+t)H_\pm(t)} .}
+\end{equation}
+These factors multiply the corresponding field-theory bilinears. Individual graviton helicities need not be exchange eigenstates. Both factors tend to one at low energy. For example $x=-0.09$, $y=-0.057$, $b=0.2$ gives $C_+=0.99497762766605$ and $C_-=0.99901085580598$.
+\newpage
+\section{Derivation and pole selection}
+In the disk integral [3, Eq.~(3.2)] choose $0<u<v<1$ between marked points $0,1$. The measure is $(uv)^x[(1-u)(1-v)]^y(v-u)^b\,du\,dv$. The two entries of the first row have factors
+\[
+ \frac{x}{u}\left(\frac{x}{v}+\frac{b}{v-u}\right),\qquad
+ \frac{x}{v}\left(\frac{x}{u}-\frac{b}{v-u}\right).
+\]
+The second row is reversed. The sum gives $x(2x+b)/(uv)$ and the difference gives $bx(u+v)/[uv(v-u)]$. Extend each symmetric integrand to the square using absolute separation and divide by two. Write $S(g)$ for the Selberg integral with weight $(uv)^{x-1}[(1-u)(1-v)]^y|v-u|^{2g}$ over that square. Its standard evaluation [7] is
+\[
+ S(g)=\frac{\Gamma(x)\Gamma(1+y)\Gamma(x+g)\Gamma(1+y+g)\Gamma(1+2g)}
+ {\Gamma(x+1+y+g)\Gamma(x+1+y+2g)\Gamma(1+g)} .
+\]
+The mean of $u+v$ is $2(x+g)/(x+1+y+2g)$, by integrating the divergence of $(u(1-u),v(1-v))$ times the weight. Start with positive $x,y$ and $b>1$, then continue meromorphically. Thus the disk eigenvalues are $x(x+t)S(t)$ and $bx(x+g)S(g)/(x+1+y+2g)$ for $g=t-1/2$ in the latter. With $G(v)=\Gamma(1+v)$, $L_+=G$ and $L_-(v)=\Gamma(1/2+v)$, they become
+\[
+ F_\pm(x,y,b)=\frac{G(x)G(y)G(b)}{G(x+y+b)}
+ \frac{L_\pm(x+t)L_\pm(y+t)}{L_\pm(x+y+t)L_\pm(t)} .
+\]
+In the reflected right KLT basis [4, Eq.~(2.16)], $y'=-x-y-b$. The kernel has diagonal $f(x)^2$ and off-diagonal $f(x)f(x+b)$ up to exchanging the two right rows. This exchange cancels in the ratio. With $f(v)=\sin(\pi v)/\pi$ the correction per eigenchannel is
+\[
+ F_\pm(x,y,b) F_\pm(x,y',b)\frac{f(x)[f(x)\pm f(x+b)]}{x[x\pm(x+b)]}.
+\]
+Reflection and duplication of Gamma give (1). In particular $L_-(v)/L_-(-v)=2^{-4v}R(2v)/R(v)$, with the powers of two cancelling. This argument uses ordinary analytic functions.
+
+\textbf{Pole selection.} At $b=-N$, $N$ a positive integer, hold generic $x,y$ fixed, avoiding other coincident divisors. The factor $R(b)/H_+(t)=R(b)/R(b/2)$ has only odd-level poles. Its partner $R(b)/H_-(t)=R(b/2)$ has only even-level poles. Thus each residue of the correction matrix has rank one here. This concerns the two-dimensional ordering space. It does not count physical polarizations.
+
+Moreover $\log R(v)=-2\gamma v-2\sum_{j\ge3,\ \mathrm{odd}}\zeta(j)v^j/j$ locally. Linear terms cancel in (1). The disk projectors are fixed, so all commutators of the disk coefficient matrices vanish on this locus.
+\newpage
+\section{Leaving the symmetric locus}
+Return to arbitrary five-point kinematics. Write $(a,b,c,d,e)=(s_{12},s_{23},s_{34},s_{45},s_{51})$ and
+\[
+ u=d-a-b,\quad v=e-b-c,\quad h=b-d-e,\quad j=c-e-a,\quad k=a-c-d
+\]
+for $s_{13},s_{24},s_{14},s_{25},s_{35}$ respectively. Define $E=abcdeuv$, $D=Ehjk$, and $\tau=\sum_{i<j}s_{ij}^2$. Use the unnormalized alternating sum over all 120 permutations of particle labels. Set
+\[
+ T=\Alt(s_{12}s_{23}s_{34}),\qquad
+ U=\tfrac{3}{16}\tau T+\tfrac54\Alt(s_{12}^3s_{23}s_{34}).
+\]
+In the conventions of [1, Eq.~(2.14)] remove the common $\pi^2$ and put $S_0=\sigma/(hjk)$, $\sigma=\left(\begin{smallmatrix}p&q\\q&z\end{smallmatrix}\right)$, where
+\begin{align*}
+ q&=-acuv(d+e),\qquad z=-uv[ad(b+c)+ace+be(c+d)],\\
+ p&=ac[d(c-e)(-b+d+e)+a(-c(d+e)+e(-b+d+e))].
+\end{align*}
+For $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and $K=J\sigma$ one has $\det\sigma=-D$, $K^2=DI$ and $S_0 K=-EJ$. Let $M_i$ be the disk matrices in the auxiliary files of [5]. Then
+\begin{equation}
+ 4[M_3,M_5]=T K,\qquad 4[M_3,M_7]=U K .
+\end{equation}
+\textbf{Polynomial proof.} The three matrices obey $\sigma M_i=M_i^T\sigma$. A commutator of two such matrices is skew with respect to $\sigma$, hence a multiple of $K$ over the rational function field. Since $\gcd(p,q,z)=1$, the multiple is polynomial. For a reproducible finite coefficient comparison, form $4((M_3)_{12}(M_i)_{21}-(M_i)_{12}(M_3)_{21})/q$ by exact division. Subtract $T$ for $i=5$ and $3\tau T/16+5\Alt(s_{12}^3s_{23}s_{34})/4$ for $i=7$. Both remainders have empty coefficient support in $\mathbb Q[a,b,c,d,e]$. The accompanying \texttt{selection.py} checks every entry using hash-pinned input matrices. This part is computer-assisted. All twelve input entries also agree coefficient by coefficient with the separate notebook of [1] as checked by \texttt{crosscheck.py}.
+
+An immediate higher-depth consequence is that $B=[M_3,M_5]$ satisfies $B^2=DT^2 I/16$. Expanding the triple commutator gives
+\[
+  \mathrm{ad}_B^{m+2}Y=\frac{DT^2}{4}\mathrm{ad}_B^mY,\qquad m\ge1.
+\]
+This identity applies to matrix words, with no assumption that each word has an independent coefficient in the string expansion.
+
+\textbf{Near a transposition.} If the entries are analytic and a path through the exchange locus has $T$ vanishing to first order, each additional pair of these adjoint actions supplies two further powers of distance along the path, provided $D\ne0$. Extra zeros can arise from the starting word.
+\newpage
+\section{Helicity projection and the real zero}
+Set $s_{ij}=\langle ij\rangle[ij]$, $\Delta=\prod_{i<j}[ij]$ and let $V$ contain the reciprocals of the cyclic angle-bracket products for the two orders above. Strip $\langle12\rangle^8$ for negative helicities 1,2. For $\mathcal P(Y)=V^T S_0Y V$, we find
+\begin{equation}
+\begin{aligned}
+ \mathcal P([M_3,[M_3,M_5]])&=\tfrac32\Delta T,\\
+ \mathcal P([M_3,[M_3,M_7]])&=\tfrac32\Delta U,\\
+ \mathcal P([M_5,[M_5,M_3]])&=-\tfrac58\Delta\tau T.
+\end{aligned}
+\end{equation}
+\sloppy Indeed $\mathcal P([M_i,K])=2E\det(V,M_iV)$ by self-adjointness. Direct expansion gives $E\det(V,M_iV)/\Delta=3,5\tau/4$ for $i=3,5$. To verify these rational identities, choose angle spinors $(1,0),(0,1),(1,1),(1,l),(1,n)$ and dotted spinors 3 to 5 equal to $(1,0),(0,1),(X,Y)$. Momentum conservation fixes the first two dotted spinors. This chart is dense up to Lorentz transformations, little-group rescalings and overall scale. Multiplying by both cyclic denominators squared leaves zero polynomial differences in four variables, checked in the script. The factors $\Delta$ and $T,U$ are each alternating, making their products Bose symmetric.
+\par\fussy
+The first line isolates the nested word at weight eleven in [1, Eq.~(2.10)]. The next two are weight-thirteen structures [3, Eq.~(6.33)]. We specify the words because choices of period generators can mix coefficients. Products and single zetas at the same weight still contribute. Nothing here assumes numerical independence of periods.
+
+\textbf{Real family.} In this section the incoming legs are 1 and 2. Take
+\[
+ (a,b,c,d,e)=\left(26,-9,3,8,(w-23)/2\right).
+\]
+Common rescaling is unrestricted. Exchanging the beams sends $w\mapsto-w$. Direct substitution gives
+\begin{equation}
+ \boxed{T=w(9-w^2),\qquad U=-\frac w8(4w^4-267w^2+1514079).}
+\end{equation}
+The Gram determinant of $(s_{ij})_{1\le i,j\le4}$ is $9(9w^2-1040)$. For $|w|\le4$ it is negative. The incoming two-plane has signature $(+,-)$ and its orthogonal Schur complement has negative diagonal and positive determinant, hence is negative definite. Taking $p_5=-\sum_{i=1}^4p_i$ gives a null fifth leg by the row sums. All mixed incoming-outgoing invariants are negative and all outgoing pairs positive. The three outgoing energies are $(18,11,23)/(2\sqrt{26})$ in the centre of mass. This proves real noncollinear kinematics. At $w=3$ the Gram determinant is $-8631$, $T'= -18$ and $U=-567000$. By regularity the selective zero persists locally as a hypersurface in the full invariant space.
+\newpage
+\section{Interpretation and checks}
+\begin{center}\includegraphics[width=.91\linewidth]{nodes.pdf}\end{center}
+{\small\textbf{Figure 1.} Real kinematics, common scale fixed as in (4). The central zero follows from a transposition and kills the commutator sector. At either side zero the quintic survives. Vertical guides are at $w=-3,0,3$.}
+
+At $w=0$ relabel the two beams as 2 and 3 to use (1). At $w=\pm3$ the beams are distinguishable by their invariants with the final state. The outgoing energies are distinct and no nontrivial permutation preserves all invariants. The zeros here differ from planar zeros [6], which rely on degenerate four-momentum Gram data. Equation (2) holds before choosing helicities, so the vanishing of the first commutator applies to any polarization in the same matrix formula.
+
+\textbf{Verification and priority.} The disk integral, KLT kernel, odd matrices, single-valued map and onset of nested commutators are published inputs. The proposed contributions are the paired expression (1) with its pole assignment, the reductions (2)--(3), and the regular family (4). The Selberg evaluation and parity of exchange are standard mechanisms. The same results may be implicit in special-function identities or previous string calculations. A targeted literature search does not establish priority. This AI-assisted working draft has internal checks only. An independent test would compute the three projected words from a separate world-sheet recursion and match (3). The companion collider note concerns only the kinematic polynomial.
+
+\textbf{Numerical checks.} The code compares the ordered hypergeometric functions of [3, Eq.~(3.11)] with both disk eigenvalues at four points, and the sine-kernel bilinear with both closed factors at two points. At 42 decimal digits the maximum absolute discrepancy in the closed factors was below $6\times10^{-43}$. It checks the first twelve pole assignments by halving the distance to each pole. These tests supplement the analytic derivation.
+
+\small
+\textbf{References}\par
+{[1]} Green, Mafra and Schlotterer, \ar{1307.3534}, Sec.~2.\\
+{[2]} Stieberger, \ar{1310.3259}, Eqs.~(2.19)--(2.22).\\
+{[3]} Schlotterer and Stieberger, \ar{1205.1516}, Secs.~3 and 6.\\
+{[4]} Bjerrum-Bohr et al., \ar{1010.3933}, Eq.~(2.16).\\
+{[5]} Boels, \ar{1304.7918}, including auxiliary files M3, M5, M7.\\
+{[6]} Medrano Jim\'enez, Sabio Vera and V\'azquez-Mozo, \ar{1703.07274}.\\
+{[7]} Forrester and Warnaar, The importance of the Selberg integral, \ar{0710.3981}.
+\end{document}

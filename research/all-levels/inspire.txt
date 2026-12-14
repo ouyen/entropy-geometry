@@ -1,0 +1,38 @@
+2610.02124 3210707 9
+2609.25025 Four-Point String Monodromy from Six-Point Supersymmetric Consistency
+2610.12318 Cornering the Heterotic String
+2610.10712 All-multiplicity completion of maximally supersymmetric gauge amplitudes
+2611.16280 Multiparticle residues of open-string tachyon amplitudes from DDF sewing
+2612.00152 Bootstrapping the N-Point String Amplitude
+2611.26692 Moment bounds and UV reconstruction from curved positivity cones
+2610.27084 IR extremality and UV softness in string bootstrap
+2606.19283 A Dispersive Bootstrap for the Virasoro-Shapiro Amplitude
+2610.31665 Half-Completeness from Standard Gravitational Dispersion Relations
+2607.14230 3181037 15
+2609.29919 Six-point consistency and uniqueness of the Veneziano amplitude
+2610.12318 Cornering the Heterotic String
+2612.07430 Linear Mass Trajectory from Positivity
+2611.16280 Multiparticle residues of open-string tachyon amplitudes from DDF sewing
+2610.02124 Infrared Consistency and the Uniqueness of String Amplitudes
+2607.27300 Analytic Boundaries of Infinite-Spin-Tower Amplitudes from Hidden Zero
+2610.27084 IR extremality and UV softness in string bootstrap
+2605.11084 Analytic Bootstrap of the Veneziano Amplitude
+2607.24922 Unitary Dual-Resonance S-matrices
+2611.26692 Moment bounds and UV reconstruction from curved positivity cones
+2606.19283 A Dispersive Bootstrap for the Virasoro-Shapiro Amplitude
+2611.25022 Stringy Corrections from Gravity: Predictions for BFSS and ABJM
+2609.28617 Half-ladder partial waves for all $n,d$ with applications to string theory
+2610.27667 Learning the open string spectrum with neural networks
+2610.01775 From Hidden Zeros to Exact Splittings and New Zeros
+2607.27300 3184709 5
+2609.29919 Six-point consistency and uniqueness of the Veneziano amplitude
+2609.01732 Truncated Polyakov bootstrap
+2611.14595 Cosmological Magnetic Fluctuations: Positivity Bounds and QCD Contributions
+2610.01775 From Hidden Zeros to Exact Splittings and New Zeros
+2608.02719 Partial Waves for Multipositivity
+2409.11732 2829769 5
+2412.13368 Bootstrapping extremal scalar amplitudes with and without supersymmetry
+2410.01914 Analytic bounds on the spectrum of crossing symmetric S-matrices
+2607.27300 Analytic Boundaries of Infinite-Spin-Tower Amplitudes from Hidden Zero
+2412.17902 Analytic bootstrap bounds on masses and spins in gravitational and non-gravitational scalar theories
+None Aspects of the Perturbative S-matrix Bootstrap

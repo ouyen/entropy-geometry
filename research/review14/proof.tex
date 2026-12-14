@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{ODD MOMENTS ON SPLIT LOCI}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries The first odd-moment relation on four zero-sum triples\par}
+{\color{sea} A seven-point extension and two smaller certificates \quad / \quad Internal draft}
+\section{Statement and scope}
+Let $\mathcal A=\mathbb Q[m_3,m_5,\ldots]$ with $\deg m_j=j$. On $N$ letters of total sum zero put $m_j=\sum_i v_i^j/j$. For $F\in\mathcal A$ denote its evaluation by $F_N$. Restrict further to $r$ independent triples $(x_i,y_i,-x_i-y_i)$, so $N=3r$. Write $w_r$ for the first weight with nonzero homogeneous kernel, counting products with repetitions as separate formal monomials up to order. The column factors from exponentiation are invertible over $\mathbb Q$.
+
+\textbf{Theorem (computer assisted).} For four triples, $w_4=91$ and the kernel there has dimension one. The rank is $17261$ out of $17262$. The same method recovers $w_3=55$ with a one-dimensional kernel. For two triples $w_2=25$ and the first relation has an explicit product interpretation. These are statements on a complex MHV restriction, independent of any arithmetic conjecture about zeta values.
+
+\textbf{Two observations.} Appending a zero or appending $u,-u$ preserves all odd moments. Also, any zero-sum list of $m\ge3$ letters is equivalent for odd moments to $m-2$ triples. Split off $(v_1,v_2,-v_1-v_2)$ and continue with $(v_1+v_2,v_3,\ldots,v_m)$. A pair of sum zero costs no triples. Zero triples pad unused slots.
+
+On the total-sum hyperplane we work in a polynomial ring in $N-1$ independent coordinates. Distinct subset-sum forms are nonassociated except for complements. Indeed their indicator vectors are compared modulo the all-ones vector. Vanishing on a union of distinct such hyperplanes implies divisibility by the product. Write $D_N=\prod_{i<j}(v_i+v_j)$, $e_N=\prod_i v_i$.
+
+\textbf{Continuation lemma.} If $F_m=0$, all smaller evaluations vanish. At $N=m+1$ both $e_N$ and $D_N$ divide $F_N$ by deletion of a zero or a cancelling pair. For the sizes used here ($N\ge7$), their combined degree is $N(N+1)/2$. Below this degree induct on $N$ to get $F=0$. At equality the kernel has dimension at most one since $F_N$ is a scalar multiple of $e_ND_N$ and a zero multiple propagates. Stable evaluation is faithful since the power sums up to degree $N$ are independent before setting $p_1=0$, by Newton identities.
+\newpage
+\section{The seven-point lower bound}
+Take $F$ of weight at most 91 vanishing on four triples.
+
+\textbf{Eight letters.} The restrictions to $2+6$, $3+5$ and $4+4$ zero-sum groups vanish by the splitting observation. Their linear factors number $28+56+35=119$. Thus $F_8=0$.
+
+\textbf{Ten letters.} By cancelling pairs, $F_{10}=D_{10}Q$ for symmetric $Q$ of degree at most 46. A $3+3+4$ grouping costs four triples. No pair sum vanishes identically on it, so $Q$ vanishes there. Restrict to a triple $X$ and a septuple $Y$, each of sum zero. Then
+\[
+ Q(X,Y)=P(Y)H(X,Y),\qquad
+ P(Y)=\prod_{I\subset Y,\ |I|=3}\sum_{i\in I}v_i,\qquad \deg H\le11 .
+\]
+The product ranges over labeled subsets. It has 35 different factors.
+
+\textbf{Exchange argument.} Write $X=(x,a,b)$, $Y=(d,e,z_1,\ldots,z_5)$. Restrict to $x+d+e=0$. Then $x=\sum z_i$, $b=-x-a$, $e=-x-d$, with independent coordinates $a,d,z_1,\ldots,z_5$. Swap $(a,b)$ and $(d,e)$. Symmetry gives equality of the two products $PH$. Both $P$'s have ten pure $z$ triple factors and five factors $z_i-x$. After cancellation each has twenty factors. On one side these are
+\[
+ d+z_i+z_j,\quad -x-d+z_i+z_j,\qquad i<j ,
+\]
+and on the other side replace $d$ by $a$. They are coprime across sides since the displayed factors genuinely involve different free variables. Thus the restricted $H$ must absorb a degree-20 product, impossible unless it vanishes. By relabeling this gives $3\binom72=63$ distinct linear divisors on the $3+7$ space, so $H=0$. Consequently $Q$ vanishes whenever any three of ten letters sum to zero. There are 120 distinct divisors, exceeding 46. Therefore $F_{10}=0$.
+
+\textbf{Twelve letters.} Now $F_{12}=D_{12}B$ with symmetric $B$ of degree at most $91-66=25$. On the four triples $D_{12}$ is generically nonzero. Section 3 certifies injectivity for $B$ in this range. Thus $F_{12}=0$. The continuation lemma implies a lower bound of 91 and nullity at most one at equality.
+\newpage
+\section{Reduced exact certificates and existence}
+On $N$ letters of zero sum use elementary generators $e_2,\ldots,e_N$. Under restriction the generating polynomial becomes
+\[
+ \prod_{i=1}^{N/3}(1+b_i t^2+c_i t^3).
+\]
+Each $(b_i,c_i)$ is free over the algebraic closure by taking the three roots with those elementary data. Evaluate all monomials of a fixed weight on as many points as columns. A nonzero determinant modulo a prime proves independence over the rationals. It suffices to test the top even and odd weights since multiplication by $e_2$ is injective in the source. The second implementation instead uses power sums and actual zero-sum triples. The entries in the last two columns are determinants of different matrices.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & Weight & Size & mod $1000003$ & mod $65521$\\
+\midrule
+9&18&66&303984&6327\\
+9&19&75&68344&37784\\
+12&24&264&195105&49770\\
+12&25&306&97593&11970\\
+\bottomrule
+\end{tabular}
+\end{center}
+See \texttt{small.py}, \texttt{four.py} and \texttt{second.py} for seeds, point order and elimination. For three triples and weight at most 55, $F_7=0$ since $2+5$ and $3+4$ give $21+35=56$ divisors. Therefore $F_9/D_9$ has degree at most 19. The first two rows and the lemma give the six-point result.
+
+\textbf{Existence at both thresholds.} For $m=9,12$ take the staircase Schur polynomial of shape $(m+1,m,\ldots,1)$. Its degree is $(m+1)(m+2)/2$. It only involves odd power sums. Indeed in Jacobi--Trudi with rows $h_{m+2-2i+j}$, differentiation with respect to $p_{2k}$ shifts one row down by $k$ with factor $1/(2k)$. The shifted row either duplicates another row or vanishes. Here $h_j$ are complete symmetric functions with negative indices zero. Set $p_1=0$. The staircase vanishes in $m$ variables by length. In $m+1$ variables its alternant gives $e_{m+1}D_{m+1}$, generically nonzero on total sum zero. This proves existence and uniqueness. In the original tangent-series notation the seven-point relation is also $\det(h'_{5+i-j})_{0\le i,j\le6}$ where $\sum h'_i t^{2i+3}=\tanh(\sum m_jt^j)$. The denominator has degree six in $t^2$ and the reduced numerator degree four. The determinant has leading formal term $(h'_5)^7$ in independent triangular coordinates.
+\newpage
+\section{Why weight 25 is different}
+On two triples let $F$ vanish and have weight at most 25. Then $F_6$ vanishes on all $3+3$ decompositions. On $2+4$ the pair cancels and four letters require just two triples. This gives $10+15=25$ divisors. For the polynomial $F$ with the \texttt{coefficient\_in\_m} normalization of \texttt{relation25.csv}, the exact extension to six arbitrary letters of total sum zero is
+\[
+ \boxed{F_6=15 D_6\prod_{2\le i<j\le6}(v_1+v_i+v_j).}
+\]
+The ten factors pick one representative of each complementary triple pair. The vanishing on two triples is checked by direct binomial expansion in four variables with 1476 coefficient positions in \texttt{test.py}. Evaluation at $(1,2,3,4,5,-15)$ fixes the factor 15 and gives $-394618212167122944000000$. This proves that zero total sum alone is insufficient. Below weight 25 the 25 divisors force $F_6=0$, and the continuation lemma applies since $28>25$. The same lemma proves uniqueness by taking differences at weight 25.
+
+For three triples $(1,i,-1-i)$ with $i=1,2,3$, the same relation evaluates to $-1612431360$. Scaling by $1/17$ avoids integer Gamma arguments and multiplies this value by $17^{-25}$. This is a six-point split witness against extending the five-point relation. In contrast the weight-55 relation in the original normalization is minus the staircase by the uniqueness above and evaluation at ten letters. The weight-91 determinant also evaluates to minus its staircase on thirteen letters. The original general bounds $(r+1)(2r+3)\le w_r\le(3r+1)(3r+2)/2$ remain distinct. Four triples do not prove a general pattern.
+
+{\raggedright \textbf{Sources and limits.} The staircase identities are classical symmetric-function theory, see Macdonald, \emph{Symmetric Functions and Hall Polynomials}, I.3 and III.8. String inputs include \ar{1010.3933}, Eq.~(2.16), \ar{1205.1516}, Eqs.~(3.2),(3.11), and splitting precedents \ar{2406.03838}, \ar{2405.09608}. The claim here is about a restricted polynomial map. It does not determine the rank of the full amplitude at generic momenta, or the independence of numerical periods. No priority or external peer review is claimed.\par}
+\newpage
+\section{An independent bound on simultaneous split residues}
+Let $R(v)=\Gamma(1+v)/\Gamma(1-v)$, $z=-x-y$ and $B(x,y)=R(x)R(y)R(z)$. At $x=-n$, $n\ge1$, the residue in $x+n$ is
+\[
+ P_n(y)=y(1-y/n)\prod_{j=1}^{n-1}(1-y/j)^2 .
+\]
+Indeed the residue of $R(x)$ is $(-1)^{n-1}/[(n-1)!n!]$. Gamma recurrence applied to the other two factors cancels the sign. The result is a polynomial. A second independent residue within the same block is zero.
+
+For $0\le y\le n$ the polynomial is symmetric about $n/2$. At $n=1$ the maximum is $1/4$. Write $H=H_{n-1}$ for $n\ge2$. On $[0,1]$, $P_n\le y\exp(-2Hy)\le1/(2eH)$. On $[1,n-1]$, reflection and log convexity give
+\[
+ \left|\prod_{j=1}^{n-1}(1-y/j)\right|=
+ \frac{|\sin\pi y|\Gamma(y)\Gamma(n-y)}{\pi\Gamma(n)}
+ \le\frac{1}{\pi(n-1)} .
+\]
+The interior bound is $n/[4\pi^2(n-1)^2]$, smaller than $1/(2eH)$ since $H\le n-1$ and $en\le 2\pi^2(n-1)$. At $y=1/(2H)$ the log of the product differs from $-Hy$ by $O(H^{-2})$ since $\sum j^{-2}$ converges. Therefore $\max P_n\sim1/(2eH)$.
+
+For $k$ independent block residues of $\prod_i B_i$ divide out any uncut blocks at generic kinematics. The result is the product of the $P_{n_i}$, bounded by $4^{-k}$ on the specified real transfer intervals. Equality is attained for all first levels at midpoint in the independent variables. Uncut factors need separate bounds. There is no uniform complex bound, already $P_1(iT)=T^2+iT$. Taking $x_1=x_2$ before extraction can produce a double pole along a path, a different operation from two independent residues. No such bound on a generic multi-channel graviton amplitude, its Einstein prefactor or higher-point contact terms is inferred.
+\end{document}

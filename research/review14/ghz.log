@@ -1,0 +1,11 @@
+Binomial inversion / exhaustive helper search: 9080 187 3.0742075551870585e-13
+Exact rational tangent checks passed for all k=4,...,100.
+Z4 0 [2. 2. 2. 2. 4. 4. 2.] I3 including two ideal GHZ4: 0.0
+Z4 1 [2. 2. 2. 2. 2. 4. 4.] I3 including two ideal GHZ4: 0.0
+Z4 2 [2. 2. 2. 2. 4. 4. 3.] I3 including two ideal GHZ4: -1.0
+Z4 3 [2. 2. 2. 2. 3. 4. 4.] I3 including two ideal GHZ4: -1.0
+SVD checks 54 LP checks 216
+random pure/mixed checks 600
+coherent-error examples passed
+QASM simulation arm 0 max matrix error 2.220446049250313e-16
+QASM simulation arm 1 max matrix error 1.942890293094024e-16

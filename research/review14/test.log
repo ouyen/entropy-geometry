@@ -1,0 +1,15 @@
+W25 direct expansion 1476 positions all zero
+2 25 19 20
+3 25 20 20
+3 55 659 660
+4 55 660 660
+N 6 weight 25 constant 15 witness -394618212167122944000000
+N 10 weight 55 constant -1 witness -348539616579190667913848192751980381550831206400000000000
+N 11 weight 55 constant -1 witness -241523929618590690346579246265662309205612402049024000000000000
+r 2 endpoint 3 PT sum 1/2
+r 2 endpoint 5 PT sum -1/6
+Gamma ratio 1.0039943345355601457815 25 relation times 17^25 0
+r 3 endpoint 3 PT sum -1/6
+r 3 endpoint 5 PT sum 1/24
+Gamma ratio 1.0101478686759190203333 25 relation times 17^25 -1612431360
+30 simple residues verified

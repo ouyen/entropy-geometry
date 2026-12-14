@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{FIVE-POINT SCATTERING}}\fancyhead[R]{\small Research draft \quad 13 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+{\LARGE\bfseries What can three jets test?}\par
+{\color{sea} Companion A \quad / \quad Exploratory CMS Open Data analysis}
+\section*{A signed kinematic observable}
+Order the three leading jets by decreasing transverse momentum and label them 3,4,5. Label the positive and negative beam directions 1 and 2. The alternating polynomial $T$ of the theory note changes sign under a rotation by $\pi$ about the transverse $x$ axis because that rotation swaps the identical beams while preserving the jet ordering. A rotationally symmetric selection and detector response therefore predict equal populations for the two signs. This null test follows from beam symmetry alone. It has no sensitivity to whether string theory describes gravity.
+
+We used three convenience files from 2016 JetHT proton collisions at 13 TeV. The table reports counts after the official good-lumisection selection, then trigger and quality flags, then the jet cuts. No duplicate selected run, luminosity block and event triples were found.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+File subset & Raw & Certified & Trigger + flags & Selected & $T>0$\\\midrule
+G 130000/0&107505&107505&13059&1078&574\\
+G 260000/8&142209&139212&19752&1577&821\\
+H 70000/2&291528&291528&39207&2914&1425\\\midrule
+Total&541242&538245&72018&5569&2820\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\includegraphics[width=.87\linewidth]{jets.pdf}\end{center}
+{\small\textbf{Figure A1.} Reconstructed events. Markers displaced horizontally within bins for readability. Bars are descriptive $\sqrt{n}$ errors only. CMS Open Data, analysis by the authors of this note, without CMS endorsement.}
+
+We count 2820 positive and 2749 negative signs. The estimated positive fraction is $0.5064$ (exact 95\% binomial interval $[0.4932,0.5196]$). Under independent fair signs, the two-sided exact $p$-value is $0.3482$. The aggregate sample is compatible with equal signs. The three file counts show variation, and the calculation does not model correlated detector effects. There is no test here of a dip at $T=0$.
+\newpage
+\section*{From reconstructed jets to five null vectors}
+The trigger is \texttt{HLT\_PFHT900}. We require good vertices, the global super-tight halo 2016 filter, HBHE noise and isolation filters, ECAL dead cell trigger primitive filter, bad PF muon filter and ee bad supercluster filter. Exact branch names are given in \texttt{cms.py}. Use NanoAOD jets with the tight identification bit set, $|\eta|<2.4$ and $p_T>30$ GeV. Sort by $p_T$. Require three strictly ordered leading jets above 100 GeV each and scalar sum $H_{T,3}>1100$ GeV. Require the magnitude of their vector transverse sum and the fourth accepted jet's $p_T$ (zero if absent) both below $0.1H_{T,3}$.
+
+Replace each leading jet by a massless four-vector
+\[
+ q_i=p_{Ti}(\cosh\eta_i,\cos\phi_i,\sin\phi_i,\sinh\eta_i).
+\]
+Boost the three vectors and both lightlike beam directions into the rest frame of $Q=q_3+q_4+q_5$. Let $\hat b_1,\hat b_2$ be the resulting unit beam directions and $\hat n=(\hat b_1-\hat b_2)/|\hat b_1-\hat b_2|$. Construct
+\[
+ p_{1,2}=-\tfrac12(1,\pm\hat n),\qquad p_i=q_i^*/\sqrt{Q^2},\quad
+ s_{ij}=2p_i\cdot p_j .
+\]
+The star denotes the boost. This prescription uses the Collins--Soper axis and enforces momentum conservation and $s_{12}=1$. It is a projection onto an idealized phase space. Additional radiation, masses and detector smearing are present in the actual events. We test the sign flip under rotation event by event and recompute the polynomials from five stored invariants. All selected four-leg Gram determinants are negative.
+
+\textbf{Limitations.} This small, nonrandom file sample is neither unfolded nor corrected for efficiency. There is no prescale weighting, luminosity measurement, detector systematic budget or registered analysis plan. The cuts were chosen for a feasibility study. The sign distribution can test reconstruction and beam symmetry. Standard QCD produces jets, and the graviton commutator is absent from the prediction being tested. Neither the sign balance nor individual events near zero can establish a string signal.
+
+\textbf{Provenance.} CMS Collaboration, JetHT Run2016G and Run2016H, NanoAOD, CERN Open Data Portal, \href{https://doi.org/10.7483/OPENDATA.CMS.14F4.VPP9}{10.7483/OPENDATA.CMS.14F4.VPP9} and \href{https://doi.org/10.7483/OPENDATA.CMS.8ALJ.MQSO}{10.7483/OPENDATA.CMS.8ALJ.MQSO}. Certified luminosity sections from \href{https://opendata.cern.ch/record/14220}{record 14220}. The reproduction package includes checksums, download instructions, cuts and a compressed derived table. This is an independent use of public data.
+\newpage
+{\LARGE\bfseries Rank of odd moments on a complex split locus}\par
+{\color{sea} Companion B \quad / \quad Separate mathematical result}
+\section*{From a tree amplitude to moments}
+For $n=r+3$ consider a complex MHV configuration with negative helicities on $A,B$. Choose angle spinors $A=(1,0),B=(0,1),C=(1,1),i=(-y_i,x_i)$. For dotted spinors choose $\chi=(1,0)$ on all $i$, $\eta=(0,1)$ on $C$, $-\eta+\sum y_i\chi$ on $A$ and $-\eta-\sum x_i\chi$ on $B$. These conserve momentum and yield $(s_{Ai},s_{iB},s_{iC})=(x_i,y_i,z_i)$ with $z_i=-x_i-y_i$ and $s_{ij}=0$ for moving labels. Generic angle brackets remain nonzero. This is not generic real scattering.
+
+For this specialization the closed tree divided by its Einstein limit is
+\[
+ \prod_{i=1}^r\prod_{v=x_i,y_i,z_i}R(v)
+ =\exp\left(-2\sum_{j\ge3,\ \mathrm{odd}}\zeta(j)m_j\right),\qquad
+ m_j=\frac1j\sum_i(x_i^j+y_i^j+z_i^j).
+\]
+Here $R$ is as in the main note. For related splitting results see Cao et al., \ar{2406.03838}, Secs.~3 and 5. We do not claim priority for product factorization.
+
+\textbf{Reduction.} In [4] of the main note the KLT kernel on permutations of the moving legs becomes constant, $\prod_i\sin(\pi x_i)/\pi$. We need the sum of disk orderings at each fixed Yang--Mills word in [3, Eq.~(3.2)]. The domains tile the unit cube. To handle coincident positions first put all mutual exponents equal to positive $\epsilon$ in the disk coefficients, keeping $\Re x_i>1,\Re y_i>0$. This continuation in formal invariants is made before restricting the regular disk matrix to spinors.
+
+Expand the rational product into forests. Each vertex selects $x_i/t_i$ or an edge $\epsilon/(t_i-t_j)$ to a preceding vertex. Use root positions and signed edge differences as coordinates with unit absolute Jacobian. For each edge substitute $t_i-t_j=\pm w^{1/\epsilon}$, $0<w<1$. Including its Koba--Nielsen factor gives signed measure $\pm dw$. The cube indicator and remaining factors are bounded and have sign-independent limits almost everywhere. For different roots a non-edge distance to power $\epsilon$ tends to one. For equal roots it tends to the largest $w$ on the connecting path since ties have measure zero. Thus dominated convergence cancels every forest with an edge.
+
+The root term gives $\prod_i\Gamma(1+x_i)\Gamma(1+y_i)/\Gamma(1+x_i+y_i)$, and the right sum replaces $y_i$ by $z_i$. The amplitude sums at zero slope cancel in the ratio, being generically nonzero by the Parke--Taylor eikonal identity. Gamma reflection and continuation give the stated formula. A separate five-point hypergeometric test approaches this branch from both sides in \texttt{klt.py}.
+\newpage
+\section*{First relation among formal coefficient functions}
+At weight $w$ take columns $\prod_{j\in\lambda}m_j$ indexed by partitions into odd parts at least three. The exponential changes each column by the nonzero scalar $(-2)^{\ell(\lambda)}/\prod_j n_j!$ with $n_j$ the multiplicities. For the first weight $w_r$ with a rational dependence we obtain
+\[
+ (r+1)(2r+3)\le w_r\le (3r+1)(3r+2)/2 .
+\]
+\textbf{Lower bound.} Set $a_i=-(x_i y_i+y_i z_i+z_i x_i)$ and $b_i=x_i y_i z_i$. They are algebraically independent per pair by the nonzero generic Jacobian. Newton sums give $m_{2l+3}=\sum_i b_i a_i^l+O(b^3)$ in total $b$ degree. In a relation take the shortest length $L$. Its lowest part corresponds to a nonzero symmetric polynomial in $L$ slots of degree $(w-3L)/2$, formed by averaging each exponent list $(l_1,\ldots,l_L)$ over permutations. Distinct lists up to ordering have disjoint monomial supports. Coefficients of each $b$ monomial force this polynomial to vanish on all lists with at most $r$ distinct values.
+
+Take the smallest $k$ permitting a nonzero specialization to $k$ groups of repeated values. Then $L\ge k\ge r+1$. On merging two groups the specialization vanishes. Its first derivatives in the two groups also vanish there, because all original slot derivatives in the merged group coincide and their sum is zero. Thus the squared Vandermonde divides this specialization, giving degree at least $k(k-1)$ and the lower bound.
+
+\textbf{Upper bound.} Let $E(t)=\prod_{i,v=x_i,y_i,z_i}(1+vt)$, $p=\lfloor(3r-3)/2\rfloor$ and $d=\lfloor3r/2\rfloor$. Then
+\[
+ t^3\sum_{l\ge0} h_l t^{2l}=\tanh\left(\sum_{j\ge3,\ \mathrm{odd}}m_jt^j\right)=E_{\rm odd}/E_{\rm even}.
+\]
+After removing $t^3$ the degrees in $t^2$ are bounded by $p,d$. The denominator supplies a null vector of $(h_{p+1+i-j})_{0\le i,j\le d}$ with negative indices zero. Its determinant is formally nonzero since $h_l=m_{2l+3}+$ lower-index terms and the diagonal monomial is unique. Its weight $(d+1)(2p+5)$ gives the upper bound.
+
+\textbf{Exact finite results.} The first relations occur at weights $10,25,55$ for $r=1,2,3$, with ranks $1/2,19/20,659/660$. Explicit upper certificates use the determinant at $r=1,3$ and a rational polynomial expansion at $r=2$. Finite-field evaluations give lower bounds for all intervening weights, repeated with separate C++ code. At $r=4$ weight 55 has rank $660/660$. These results concern the chosen complex branch only. They do not show that the full five- or six-point amplitude loses rank at those weights.
+\end{document}

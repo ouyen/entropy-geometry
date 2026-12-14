@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{GRAVITATIONAL SCATTERING}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries A spin-four multiplicity test for deformed gravitational scattering\par}
+{\color{sea} Four dimensions \quad / \quad Tree residues \quad / \quad Internal research note}
+\section*{Main result}
+Two reactions can couple to the same mass and spin with different production vectors. If the exchanged particle is unique, their Cauchy--Schwarz inequality is an equality. We find a strict gap using just two mass levels. It applies to a specified Compton interpolation and requires a local cancellation on a crossed line. We also give a version without that cancellation, predicting a nonzero restricted pole for a unique spin four. With additional local cancellations and an elastic Regge rank condition, only $\lambda=-1/2$ survives among negative parameters. Existence is open.
+
+\section{Two inputs and a transition}
+Use dimensionless mass squared and set $\kappa=1$. Write $R(q)=\Gamma(1-q)/\Gamma(1+q)$ and $V(a,b,c)=R(a)R(b)R(c)$. For $a+b+c=0$ take the four-graviton tree
+\[
+ M_{--++}=\langle12\rangle^4[34]^4\frac{V(a,b,c)}{abc}
+ \left(1+\frac{\lambda abc}{(1+a)(1+b)(1+c)}\right),
+ \qquad -1\le\lambda<0 .
+\]
+Here $a=s_{12}$, with permutations understood, and other helicity sectors vanish. Put $w=1+\lambda/2$. The first scalar pole selects conjugate unit directions $X,\bar X$ with $--X$ coupling $\sqrt w\langle12\rangle^4$. Indeed the vector of $--$ scalar coefficients has Hermitian norm squared $w$ and vanishing bilinear square. The selected mixed tree is a double residue of six gravitons. For $g^-_1g^+_2X_3\bar X_4$ use the particular previous interpolation
+\[
+ \begin{gathered} M=K^4\frac{V(x,y,T)}{xyT}(1-2wv+wv^2),\quad
+ K=\langle1|p_3|2],\\ x=s_{13}-1,\ y=s_{14}-1,\ T=s_{12},\ v=Ty/(1+x).\end{gathered}
+\]
+Changing this input can change the theorem. For the single residue of five gravitons write
+\[
+ M(g^-_1g^-_2g^+_3 X_4)=\sqrt w\,\langle12\rangle^6[13]^2[23]^2 F(s,t,u),
+ \qquad (s,t,u)=(s_{12},s_{23},s_{13}),\quad s+t+u=1 .
+\]
+Assume positive-norm tree factorization with finite spins, regular stripped kinematics near the intersection below and simple channel poles without an overlapping double pole. Residues refer to the coefficient of $1/(n-s)$ or its analogues. We absorb $2J+1$ into each partial wave.
+\newpage
+\section{A two-level theorem}
+At $t=1$ only $J=4$ couples to the opposite-helicity graviton pair. At $s=2$ equal-helicity gravitons produce $J=0,2$, and the $g^+X$ pair requires $J\ge2$. Both stripped residues are constants, denoted $-k$ and $-p$, respectively.
+
+\textbf{First level.} The two spin-four production vectors have squared norms $w,w$ and inner product of modulus $\sqrt w |k|$. For clarity, the Compton residue at $x=0$ divided by $K^4$ is $T^{-2}+2w+wT^2$. The last term is the spin-four tensor. At complex threshold take $A=|2\rangle[3|$, $B=|1\rangle\langle1|p_4$, $q=k_1$ and pair vectors by twice the Lorentz product. The transverse traceless tensors $A^{\otimes4}$ and $\mathrm{Sym}(B^{\otimes2}q^{\otimes2})$ give the two shapes. At equal masses $q\cdot p_4=0$, and $B$ and $q$ are null and mutually orthogonal. In the elastic contraction the mixed pairing product equals the direct one by the two-spinor determinant identity and $\langle1|p_4|1]=0$. This gives $K^4T^2$ for the second shape. The first is normalized to unity forward at mass one. The cross contraction $(A\cdot 2B)^2(A\cdot 2q)^2$ gives precisely the external spinor factor up to phase. Thus the overlap fraction is $|k|^2/w$, including at the degenerate threshold.
+
+\textbf{Second level.} Put $t=(z-1)/2$. The transition prefactor has modulus $2\sqrt w(1-z^2)$ and $d^2_{02}=\sqrt{3/8}(1-z^2)$. The two diagonal waves are
+\[
+ G_2=\tfrac89(3+2\lambda),\qquad X_+=1+3w .
+\]
+Indeed $G_2$ is the Legendre spin-two coefficient of $4[z^2+(2\lambda/3)(z^2-1)]$. In the Compton $y=1$ channel $v=-1$ and the elastic angular factor is $d^2_{22}$. Consequently
+\[
+ \frac{32w}{3}|p|^2\le G_2 X_+,\qquad
+ |p|^2\le L_\lambda=w+\frac{\lambda}{12(2+\lambda)}<w .
+\]
+On $s=2+\delta,t=1-\delta,u=-2$ the principal part is $(p-k)/\delta$. If the restriction is regular, in particular if this is a zero line, $p=k$. Hence
+\[
+ \boxed{\quad 1-|k|^2/w\ \ge\ -\lambda/[6(2+\lambda)^2]>0 .\quad}
+\]
+At least two spin-four copies are required. Conversely a unique copy forces $|p-k|\ge\sqrt w-\sqrt{L_\lambda}$ with no zero-line assumption. This is a restriction of ordinary poles, not an additional singular divisor. At $\lambda=0$ the gap closes.
+\newpage
+\section{Highest spin at every mass}
+Consider the explicit choice
+\[
+ F=V(s,t,u)\left[\frac{s^2}{stu}+
+ \frac{2(k-1)(s-1)}{(1+t)(1+u)}\right],\qquad a=2k-1 .
+\]
+The correction preserves the massless exchange and the $s=1$ residue. It can remove the zeros at $t,u=-1$. At $t=1$ it shifts the stripped residue from $-1$ to $-k$. Setting $k=1$ by low-point matching would be unjustified.
+
+At $t=n$ put $J=2n+2$, $f_n=(1+(1+\lambda)n)/(1+n)$ and $r_n=(1+an)/(1+n)$. The crossed transition uses the Compton $x=n-1$ channel. The fraction of its top wave used by the opposite-helicity graviton direction is
+\[
+ C_n=\frac{|r_n|^2}{f_n}.
+\]
+For $n\ge2$ this follows by comparing leading angular monomials after removing the Wigner endpoint powers. In order $gg,gX,$ and the transition the coefficients are
+\[
+ \frac{n^2 f_n(n/2)^{2n-2}}{[(n-1)!]^2},\quad
+ \frac{(n-1)^2w}{n^2}\frac{[(n-1)^2/(2n)]^{2n}}{[(n-2)!]^2},\quad
+ \frac{\sqrt w\,r_n(n-1)^2}{n}\frac{[(n-1)/2]^{2n-2}}{[(n-2)!]^2}.
+\]
+The ratio of Jacobi leading coefficients $L_{J-4}^{(0,8)}L_{J-2}^{(0,4)}/(L_{J-4}^{(2,6)})^2$ with $L_j^{(a,b)}=2^{-j}\binom{2j+a+b}j$ cancels the squared Wigner prefactor $(J+4)(J+3)/[(J-2)(J-3)]$. The first level follows separately from the tensor calculation.
+
+If $C_n\le1$ for all $n$, set $b=\sqrt{1+\lambda}$. The limit requires $|a|\le b$. Conversely
+\[
+ 1-C_n=\frac{n(1+b^2-2\Re a)+n^2(b^2-|a|^2)}{(1+n)(1+b^2 n)}
+ \ \ge\ \frac{n(1-b)^2}{(1+n)(1+b^2n)}>0.
+\]
+Thus every top spin requires multiplicity in this family. More generally, whenever the same formula $C_n=|r_n|^2/f_n$ holds with any fixed rational $r_n=r(n)$, saturation infinitely often is impossible. A rational identity $r(z)\overline{r(\bar z)}=f_z$ would have even divisor order at every real point, whereas $f_z$ has a simple pole at $-1$. Rationality is extra input.
+\newpage
+\section{Recovering all residues by interpolation}
+Here is a sufficient set of assumptions for using the preceding family without postulating a Gamma-function representation. Let $S_n(t)$ be the residue of $F$ at $s=n$ and $T_n(s)$ the residue at $t=n$. Exchange of $t,u$ gives the third family. Use the following inputs.
+\begin{itemize}
+\item The low data are $T_0(s)=-1/(1-s)^2$, $S_1(t)=-1/t^2$, and $T_1(s)=-k$. The massless contraction uses a complex branch with nonvanishing spinor prefactor. The first two are the Einstein and minimal scalar exchanges for the selected chiral state. Their signs use the same external phase. See the tensor review for the three-point contractions.
+\item For $n\ge2$, $S_n$ is even about $t=(1-n)/2$ of degree at most $2n-4$, and $T_n$ has degree at most $2n-2$. These bounds follow with ordinary polynomial stripped residues from $J\le2n-2$ and $J\le2n+2$ in the two graviton helicity sectors, after removing the $02$ and $42$ endpoint factors, respectively.
+\item At the intersections used below, restricting to the line where the remaining invariant is a negative integer $\le-2$ gives no principal part. This follows from the corresponding zero lines. It is additional information beyond simple poles and crossing.
+\end{itemize}
+
+\textbf{Induction.} Along a restricted line the two pole denominators have opposite slopes, so the residues agree at the intersection. Begin with $S_2(1)=T_1(2)$, determining the constant $S_2$. For $n\ge3$ evaluate $S_n(j)=T_j(n)$ at $j=0,\ldots,n-2$. These are $n-1$ distinct values of the squared centered coordinate. This determines the even polynomial. Now, including $n=2$, use
+\[
+ T_n(j)=S_j(n)\quad (1\le j\le n),\qquad
+ T_n(1-n-j)=T_j(1-n-j)\quad (1\le j<n).
+\]
+There are $2n-1$ distinct arguments. All right sides are known, completing the induction. No interpolation in the mass label is used.
+
+The $F$ of the preceding section realizes the data. For any channel $q=n\ge2$ the residue of $V/(stu)$ is $-D_{n-1}(v)/[n^2(n-1)^2]$ with $v$ either remaining invariant. Multiply by $s^2+2(k-1)stu(s-1)/[(1+t)(1+u)]$. The squared product cancels the apparent angular denominators for $n\ge3$ and at $n=2$ the two remaining invariants sum to $-1$, giving direct cancellation. The specified negative lines are zeros away from intersections. Thus the residues are unique for fixed $k$ within these assumptions. Regular contact terms are not determined.
+\newpage
+\section{A conditional selection of one nonzero value}
+At $s=3$ the transition, up to an overall sign, is
+\[
+ \frac{27\sqrt w}{4}(1-z^2)
+ \left[z^2-\frac43(k-1)(1-z^2)\right].
+\]
+For the spin-two projection the weighted mean of $z^2$ with weight $(1-z^2)^2$ is $1/7$. Hence the transition coefficient is $27\sqrt w(9-8k)/(28\sqrt{3/8})$. The two diagonal spin-two coefficients obtained from the input trees are
+\[
+ G_2=\frac{27(10-3\lambda)}{56},\qquad X_+=\frac{4(81-20\lambda)}{189}.
+\]
+For instance the second is the constant Jacobi coefficient with weight $(1+z)^4$ of $4(1+T)^2(1-2wv+wv^2)$ at $T=2(z-1)/3$, $v=-2T/(1+T)$. Positivity requires
+\[
+ |5-4a|^2\le \frac{2(3\lambda-10)(20\lambda-81)}{243(\lambda+2)} .
+\]
+Since $|a|\le b=\sqrt{1+\lambda}$, the left side is at least $(5-4b)^2$. Moving the right side across and clearing denominators requires
+\[
+ 3768b^4-9720b^3+11089b^2-9720b+3449\le0 .
+\]
+Putting $x=7/12-b$, this polynomial becomes
+\[
+ 3768x^4+928x^3+1772x^2+\tfrac{66845}{18}x+\tfrac{51199}{864}.
+\]
+Thus $\lambda\le-2/3$ is excluded since $1/\sqrt3<7/12$.
+
+\textbf{Additional elastic hypothesis.} Let $B_0=\Gamma(-T)/\Gamma(1+T)$, $f=1+\lambda T/(1+T)$ and $h=1+w(2T+T^2)$. Impose the rank-one relation $B_0 f B_{XX}=(B_0 h)^2$ for the previous fixed-transfer coefficients, with $B_{XX}$ regular at $T_*=-1/(1+\lambda)$ when finite. For $-1<\lambda<0$, $h(T_*)=-\lambda/[2(1+\lambda)^2]\ne0$. Thus $T_*$ must be an integer zero of $B_0$, giving $\lambda=-1+1/m$ for integers $m\ge2$. The inequality above excludes $m\ge3$ as well as the separate endpoint $-1$.
+
+\textbf{Only $\lambda=-1/2$ survives these necessary tests among negative values.} The conclusion can fail if the interpolation data, the local cancellations or the elastic rank hypothesis are changed. It is not an existence proof.
+\newpage
+\section{An explicit test at the surviving value}
+Choose $k=5/6$ and $w=3/4$. Then $C_n=2(3+2n)^2/[9(n+1)(n+2)]$. The other channel, at $s=n\ge2$, terminates at $J=2n-2$. Its top overlap fraction is
+\[
+ A_n=\frac{2(n+1)(1+2n)^2}{3(n+2)(1+3n^2)},\qquad
+ 1-A_n=\frac{(n-1)^2(n+4)}{3(n+2)(1+3n^2)}.
+\]
+To reproduce this, compare the degree $2n-2$ Legendre term of the equal-helicity diagonal with two degree $2n-4$ Jacobi terms, of indices $(0,4)$ and $(2,2)$. In the notation $D_m(T)=\prod_{i=1}^{m-1}(1+T/i)^2$, the latter two polynomials are
+\[
+ (n-1)^2D_{n-1}(T)(1-2wv+wv^2),\quad
+ T=\frac{(n-1)^2(z-1)}{2n},\quad v=\frac{T(n-1)}{2-n-T},
+\]
+\[
+ \frac{\sqrt w\,n}{4}D_{n-1}(t)
+ \left[n^2+\frac{2(k-1)ntu(n-1)}{(1+t)(1+u)}\right],
+ \qquad t=\frac{(n-1)(z-1)}2,\quad u=1-n-t .
+\]
+Their large-angle multipliers inside the polynomials are $1+w(n^2-1)$ and $n[1+a(n-1)]$. The Jacobi leading coefficients cancel the $d^J_{02}$ normalization as above, giving $w|1+a(n-1)|^2/[f_n(1+w(n^2-1))]$.
+
+Also test $M(---X)=\sqrt w\langle12\rangle^2\langle23\rangle^2\langle31\rangle^2 V/(stu)$, with the one-minus and zero-minus $X$ components zero, including conjugates. Denote the two graviton diagonals by $G_0,G_4$ and the Compton diagonals by $X_+,X_-$ for $y,x$ poles respectively. For each spin, check
+\[
+ \frac{|Y_0|^2}{G_0 X_+}\le1,\qquad
+ \frac{|Y_3|^2}{G_0 X_-}+\frac{|Y_4|^2}{G_4 X_-}\le1 .
+\]
+Here $Y_0,Y_4$ are the two transitions above and $Y_3$ is the all-minus transition. The sum uses orthogonal production directions. Absent directions are omitted. These projected inequalities do not fix other Compton entries. The test uses exact arithmetic in \texttt{transition.py}, independently reproduced at levels 2--12 by \texttt{reviews/r7-six.py}.
+\newpage
+\section{A scalar elastic candidate}
+For $X\bar X$ pairings in $s,t$, set $u=4-s-t$. Labeling the $u$ pair as $XX$ does not assume a conserved charge. Use a symmetric polynomial $P$ of bidegree at most eight:
+\[
+ {\cal A}=\frac{\Gamma(-s)\Gamma(-t)\Gamma(5-u)}
+ {\Gamma(3+s)\Gamma(3+t)\Gamma(u)}P(s,t),\quad
+ P_i(s)=[t^i]P,\quad c_{ij}=[s^it^j]P .
+\]
+Write $h(t)=1+3t/2+3t^2/4$, $f(t)=(2+t)/(2+2t)$. Impose
+\[
+ P_8(s)=2(1+s)^2h(s)^2,\qquad
+ P(0,t)=2[(t-2)^2-2]\prod_{i=-2}^3(t-i).
+\]
+They give the massless residue $(t-2)^2-2$ and, on upper half-plane rays after stripping $e^{-i\pi t}s^{2+2t}$, the coefficient
+\[
+ B_{XX}=\frac{\Gamma(-t)}{\Gamma(3+t)}P_8(t)
+ =\frac{\Gamma(-t)}{\Gamma(1+t)}\frac{h(t)^2}{f(t)},\quad B_{XX}(-2)=2.
+\]
+This matches the preceding note's rank-one relation for just the elastic pairings. A rank-one submatrix can coexist with higher rank in other directions. It does not prove a universal single Regge pole.
+
+Using signed-length rising factorials, the residues are
+\[
+ R_n^s=\frac{(1+t)_{n-4}(3+t)_{n-2}P(n,t)}{n!(n+2)!},\qquad
+ R_n^u=\frac{(1+t)_{n-7}(3+t)_{n-7}P(4-n-t,t)}{(n-5)!(n-1)!}
+\]
+for $n\ge0$ and $n\ge5$, respectively. The remaining low-level denominators cancel if $P(1,1)=P(1,2)=P(1,-2)=0$. For an explicit solution, the rows below are $1000c_{ij}$ in order $j=1,\ldots,i$ for $i=1,\ldots,7$.
+\begin{verbatim}
+ 4974459
+-3170739 -4399706
+  426878  6534559   613391
+ -307501 -3371732 -3370927  2291969
+  -98003  -514909  1065000   768279 -531342
+  261518   861975   303264  -321865  -97978 -1285
+  -90288  -227416  -191870   -48211   17107 15491 2250
+\end{verbatim}
+\newpage
+\section{The shared scalar bound}
+Expand the scalar residues in $(n-4)^J P_J(1+2t/(n-4))$ with coefficients $q_{nJ}$, using Legendre polynomials. At threshold the basis limits to $\binom{2J}J t^J$. These are reduced vertex norms, with momentum powers removed before continuation below threshold. For $J=j+4$ let $G_{4,J}$ be the opposite-helicity graviton partial wave. Write $\ell^2=n(n-4)$, $x=(\ell z-n)/2$, $y=-n-x$, $v=ny/(1+x)$ and
+\[
+ H_j=\ell^{-j}[P_j^{(4,4)}(z)]D_n(x)(1-2wv+wv^2)/16.
+\]
+Take the Jacobi coefficient and cancel $\ell^j$ before substituting $\ell^2$. At $n=1$ set $v=-1$. The mixed Compton tree in the crossed channel has endpoint factor $(n-4)^2(1-z^2)^2$. Dividing by the $d^J_{40}$ normalization and projecting on the graviton direction gives
+\[
+ q^s_{nJ}\ge m_{nJ}=\frac{256 n^j H_j^2(j+1)_4}{G_{4,J}(j+5)_4}.
+\]
+Set $m=0$ below spin four. For $u$ demand nonnegative coefficients and only even spins.
+
+\textbf{An infinite constraint.} At $J=2n+2$, comparing highest powers gives $\binom{2J}J m_{nJ}=P_8(n)/[n!(n+2)!]$, exactly saturated. Comparing the next power gives
+\[
+ \frac{m_{n,J-1}}{m_{nJ}}=\frac{4w^2 n(n^2-1)^2(2J-1)}{h(n)^2(J-4)},\qquad n>4 .
+\]
+Indeed the diagonal ratio is $4(2J-1)/(J+4)$ by Jacobi expansion of an even polynomial. In the transition the next term relative to $h(n)$ is $4wn(n^2-1)/(\ell z h(n))$. Including the Wigner factor gives the displayed ratio. In $t+(n-4)/2$ the two rising factorials contribute $4n-9$ to the subleading monomial ratio. Hence
+\[
+ \Delta(n)=P_7(n)+7P_8(n)-\tfrac94 n(n-1)(n+1)^5\ge0.
+\]
+This forces $c_{77}\ge9/4$. The $u$-channel leading coefficient is proportional to $2c_{86}-c_{77}=9/4-c_{77}$. Thus $c_{77}=9/4$, and symmetry lowers the maximum $u$ spin to $2n-2$. The required odd neutral spin excludes a fully symmetric single-real-scalar replacement.
+\newpage
+\section{Verification and limits}
+For the explicit polynomial, $1000\Delta(1+x)$ has coefficients in ascending order
+\[
+ (54563,492157,1123268,1116926,556189,139303,14366).
+\]
+Thus the first subleading neutral constraint holds at every integer $n>4$. At $u=n$ the coefficient of $t^{12}$ in $P(4-n-t,t)$ is
+\[
+ \tfrac98(n-4)^2+\tfrac{4759}{1000}(n-4)-\tfrac{249}{1000},
+\]
+positive for all $n\ge5$. These statements do not control all daughters.
+
+\textbf{Finite certificate.} A floating-point linear program through level 35 suggested the scalar polynomial. After rational reconstruction the verification uses only fractions. No inequality is decided by a numerical tolerance. The two scripts check distinct projections:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Test & Levels & Result\\
+\midrule
+Neutral scalar $q^s\ge m$ & $1$--$200$ & passed\\
+Identical scalar $q^u\ge0$ and parity & $5$--$200$ & passed\\
+Three-graviton transition budgets & $2$--$200$ & passed\\
+\bottomrule
+\end{tabular}
+\end{center}
+Finite success does not certify all levels. In particular the free mixed entries of a larger Gram matrix must themselves come from crossing-compatible amplitudes. These tests constrain specific cuts of higher-point functions. Neither simultaneous high-energy control of full five- and six-point amplitudes nor loop unitarity follows. There is no experimental test here.
+
+\textbf{Context.} The four-graviton satellite is known, see \ar{2012.15849}, \ar{2311.13631} and \ar{2406.12959}. First-massive amplitudes and their tensor structures appear in \ar{1007.5254} and \ar{2309.11538}. For related multiparticle factorization methods see \ar{2312.07652} and \ar{2505.05553}. The accompanying reviews discuss prior art, normalizations and the correction of a spurious fixed-$k$ argument. The two-level gap and the two explicit candidates are research proposals with no established priority. All reviews were internal AI checks.
+\end{document}

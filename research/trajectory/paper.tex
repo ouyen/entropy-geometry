@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{SPIN BOUNDS AND SPECTRAL REFLECTION}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries From polarization sums to spin bounds and spectral reflection in graviton scattering\par}
+\vspace{3mm}
+{\color{sea} Conditional results \quad / \quad Four dimensions \quad / \quad Tree amplitudes}
+\section*{Three distinct statements}
+Write $m=M^2/M_1^2\ge1$ for dimensionless squared mass. All Mandelstam variables use the same units. The statements below have different hypotheses.
+\begin{enumerate}
+\item \textbf{Individual spins.} For a normalized massive spin-$J$ multiplet with universal gravitational charge, polynomial real production bounds, fixed-component dispersion and controlled low poles, we find
+\[
+ \log(2J+1)\le C(1+\log m+W_T).
+\]
+The cost $W_T$ counts low poles with a distance penalty. Bounded pole multiplicity per unit interval of unscaled transfer and an inverse-polynomial gap at zero give $m\gtrsim\log(2J+1)$ at large $J$. A scalar example precludes deriving a power law from these estimates alone.
+\item \textbf{Masses.} Let $G=stu A$ be a symmetric meromorphic four-graviton form factor with only simple positive channel poles, normalized at massless exchange. Once a fixed-mass version of the first statement ensures finite spin at each level, positivity gives a reflection rule at any level $p_i$ with a zero along $u=-p_i$. Arbitrarily late pairs of consecutive such indices force $p_n=n$. More generally a gcd criterion suffices. No product representation is assumed.
+\item \textbf{Leading spins.} If only $r$ negative lines are missing and a fixed-transfer polynomial bound holds, the remaining ambiguity is contained in at most $r(r+1)/2$ parameters. For the specified graviton helicity structure,
+\[
+ \boxed{\quad J_{\max}(n)\le 2n+2,\qquad
+ J_{\max}(n)=2n+2\ \text{outside at most }r\text{ levels}.\quad}
+\]
+Here $J_{\max}$ counts spins coupled to two gravitons. With all lines present, the form factor is exactly Virasoro--Shapiro. These zero lines are extra analytic input. Neither positivity nor the production estimates have been shown to generate them.
+\end{enumerate}
+Known product-family arguments already select the integer spectrum from a finite first spin level and positivity. Our aim is to isolate weaker spectral input, quantify finite defects, and separate what can be obtained without any zero-line condition. The statements concern poles and spins, not the existence or uniqueness of a nonlinear gravitational theory.
+\newpage
+\section{Why the full multiplet matters}
+Consider $g(k)X(p)\to g(k')X(p')$ with $p^2=p'^2=m$, $k^2=k'^2=0$. Here $s+t+u=2m$, in contrast to four-graviton kinematics. Set
+\[
+ s=-\sigma m,\quad t=mz,\quad u=2m-s-t,
+ \qquad \sigma>0 .
+\]
+Choose $\sigma$ in a fixed compact subinterval of $(0,\infty)$. Production $gg\to\bar X X$ is physical for $z>2+\sigma+1/\sigma$ and the negative half-line is elastic in the crossed $u$ channel. The first inequality follows from $s=m-t/2+\sqrt{t(t-4m)}\cos\theta/2$.
+
+In signature $(+---)$ take a spacelike unit normal $n$ to the momentum plane. In the rest space of $p$ use the orthonormal frame
+\[
+ e_3=\frac{p-mk/(p\cdot k)}{\sqrt m},\qquad
+ e_2=n,\qquad e_1=\frac{*(p\wedge k\wedge n)}{p\cdot k}.
+\]
+Use primed variables for the second frame with the same $n$. Both denominators $p\cdot k=p'\cdot k'=(s-m)/2$ are nonzero. For each integer spin use the same orthonormal basis of symmetric trace-free rank-$J$ tensors in the two frames. Under crossing, choose the dual basis for antiparticles. The bases are orthonormal on both real slices. A reflection of a frame changes the basis by an orthogonal matrix and does not affect norm estimates. For the two gravitons take $(n\otimes n-e_1\otimes e_1)/\sqrt2$ and its primed version.
+
+Let $\mathcal P_{\alpha\beta}$ be the resulting amplitude matrix. Put $d=2J+1$ and
+\[
+ f(z)=\frac{t}{C(s)d}\sum_{\alpha=1}^d\mathcal P_{\alpha\alpha},
+ \qquad |C(s)|\asymp\kappa^2(m-s)^2 .
+\]
+At $t=0$ the frames coincide. An uncancelled Einstein forward pole with common stress-tensor charge gives $f(0)=1$, fixing the phase of $C$. In production Cauchy--Schwarz gives
+\[
+ \boxed{\quad d\,|f|^2\le |t/C(s)|^2
+       \sum_{\alpha,\beta}|\mathcal P_{\alpha\beta}|^2 .\quad}
+\]
+Thus a rate bound for the full multiplet suppresses the normalized trace even for one isolated large spin. No summation over different spins is needed.
+
+The trace kernel is built from $\sum_i e_i\otimes e'_i$ and the two rest-space metrics. It is even under $n\mapsto-n$, so Gram inversion yields rational contractions. The Gram determinant is $-t[(m-s)^2+st]/4$. At either zero there is a one-sided physical limit with bounded frames. For a covariant tensor regular there after removal of true poles, apparent rational poles are removable. We require the analyticity and dispersion conditions for this trace itself. A bound for a single polarization does not suffice.
+\newpage
+\section{Dispersion assumptions and an individual bound}
+Constants are uniform over the states considered except those explicitly indexed by $f$. Fix $b>a>\sup_\sigma(2+\sigma+1/\sigma)$ and $T_0>b$. For each state allow its own good slice $\sigma$ and a measurable $E\subset[a,b]$ of length at least $\delta>0$. Assume the following for the normalized trace.
+\begin{enumerate}
+\item $f$ is single-valued meromorphic with locally finite real poles $q$ of orders $h_q$, simple for $|q|>T_0$. On a sequence of pole-free full circles tending to infinity $|f|\le C_f|z|^{N_f}$, with individually finite orders. On a positive real sequence tending to infinity at distance $\ge c_f x^{-l}$ from all poles, $|f(x)|\le C'_f x^L$, with common $l,L\ge0$. A common complex order can replace this real test.
+\item For fixed nonnegative $A,B,k$ with $k$ integral,
+\[
+ \epsilon^2=\int_E|f|^2 dz\le C m^A/d,\qquad
+ M=\sum_{|q|>T_0}\frac{|\operatorname{Res}_q f|}{|q|^k}
+ \le C m^A d^B .
+\]
+Increase $A$ to absorb polynomial flux and kinematic factors. No smallness of the principal parts in the low region is assumed.
+\end{enumerate}
+Define $W_T=\sum_{0<|q|\le T}h_q[1+\log(1+b/|q|)]$. Then for one sufficiently large \emph{fixed} $T$,
+\[
+ \log d\le C_T(1+\log m+W_T). \tag{1}
+\]
+
+\textbf{Proof.} Subtract all low principal parts for $|q|\le T$ and the normally convergent tail
+\[
+ h(z)=\sum_{|q|>T}(\operatorname{Res}_q f)\frac{z^k}{q^k(z-q)} .
+\]
+The remainder is a polynomial. For any integer $j>\max(k,N_f)$ integrate $f(z)/z^{j+1}$ on the given circles. The integral tends to zero. The high pole contributions converge absolutely, giving exactly the Taylor coefficient of the tail with sign reversed, and the finite low parts work identically. Thus the remainder's high coefficients vanish. On the real sequence $|h(x)|\le c_f^{-1}M x^{k+l}$ and low principal parts decay. Hence the polynomial degree is at most $\max(L,k+l)$, uniformly.
+
+For $n$ above this common bound and $k$, truncate the tail at Taylor degree $n$. Its error vanishes at zero and is at most $C_T M(b/T)^n$ on $E$, by a geometric series. Multiply the truncated expression including low parts by $P_T(z)=\prod_{|q|\le T}(1-z/q)^{h_q}$. This gives a polynomial $Q$ of degree $\le n+W_T$, $Q(0)=1$, and
+\[
+ \|Q\|_{L^2(E)}\le e^{W_T}(\epsilon+C_T M(b/T)^n).
+\]
+\newpage
+On a subset of $E$ of length at least $\delta/2$, $|Q|$ is bounded by $\sqrt{2/\delta}\|Q\|_{L^2(E)}$. Apply the real Remez inequality on $[0,b]$ to $\Re Q$ with this subset. For constants $D>1,c$ depending only on $b,\delta$ it follows that
+\[
+ 1\le C_T e^{cW_T}D^n[\epsilon+M(b/T)^n].
+\]
+Fix $T>\max(T_0,Db)$ so large that $\beta B<1/2$, where $\beta=2\log D/\log(T/(Db))$. With $C_T\ge1$, take $n$ at least the common minimum degree and otherwise the ceiling of
+\[
+ \frac{\log(2C_T)+cW_T+\log(1+M)}{\log(T/(Db))}.
+\]
+The tail term is at most $1/2$, giving $\epsilon^2\ge c_T e^{-c'_T W_T}(1+M)^{-\beta}$. Inserting the assumptions yields $d^{1-\beta B}\le C_T e^{c'_T W_T}m^{A(1+\beta)}$, proving (1).
+
+\textbf{Consequences.} If every unit interval in unscaled $t$ contains uniformly bounded total pole order and $|t_{\rm pole}|\ge c m^{-C}$, then $W_T=O_T(m+\log m)$. The first unit costs $O(\log m)$ and for the others compare to the integrable $\log(1+b/x)$ near zero in the scaled variable. Thus $m\gtrsim\log d$. If $W_T=O_T(1+\log m)$ the result improves to $m\gtrsim d^\gamma$ for some $\gamma>0$ at large spin. If $m$ is fixed, any uniform bound on $W_T$ suffices to exclude unbounded spin. For this last conclusion all constants can depend arbitrarily on that level.
+
+\textbf{Physical interpretation.} The first norm bound follows from polynomially bounded real production integrated over full final polarizations on sets of fixed scaled measure. At a high physical pole, factorization bounds each transition residue by the geometric mean of the two positive one-particle production weights. Use $gg$ and $X\bar X$ on the positive side and $g\bar X$ on the negative side. Averaging diagonal components cannot increase the maximum. Polynomial window bounds jointly in energy, $m$ and $J$ suffice for the second bound after choosing $k$ large, since $\operatorname{Res}_z f=\operatorname{Res}_t f/m$. One must control the polarizations used or pay the polynomial dimension factor for unpolarized rates. These assumptions do not follow from exact bounded probabilities at finite coupling. The companion dispersion note details sufficient Born beam tests for a fixed mass.
+
+\textbf{A limitation even with small low residues.} For integer $m$ take
+\[
+ f_m(t/m)=\prod_{r=1}^m\frac{r^2}{r^2-t^2},\qquad d_m=2\lfloor e^m\rfloor+1.
+\]
+The residue modulus at $t=\pm r$ is $r(m!)^2/[(m-r)!(m+r)!]\le r$. All poles are low and $|f_m|\le15^{-m}$ for $t\ge4m$. The matrix $f_m I_{d_m}$ obeys the trace rate estimate. This scalar fixed-slice example rules out a power law from these estimates alone. The negative poles lie in real elastic kinematics. No all-angle positive factorization is claimed there.
+\newpage
+\section{From sparse zero lines to an exact spectrum}
+Now $s+t+u=0$. Take a symmetric meromorphic $G(s,t,u)$ with $G(s,0,-s)=1$. Its only possible poles are simple along positive channel levels
+$S=\{1=p_1<p_2<\cdots\}$ with no finite accumulation, and all listed levels occur. The four-graviton amplitude is
+\[
+ {\cal M}(1^-,2^-,3^+,4^+)
+ =\kappa^2\langle12\rangle^4[34]^4 A,\qquad A=G/(stu)
+\]
+with permutations and no other independent nonzero helicity structures. At each $m\in S$ assume that
+\[
+ R_m(t)=m^2\lim_{s\to m}(m-s)A(s,t,-s-t)
+       =\sum_{j\ {\rm even}} a_{mj}P_j(1+2t/m)
+\]
+is a nonzero finite sum with $a_{mj}\ge0$. This follows from ordinary positive finite-spin exchange. Finiteness can alternatively follow from (1) for each fixed mass if every coupled multiplet there obeys its hypotheses with constants and $W_T$ bounded at that mass. It does not follow from positive partial waves alone. The identity extends from physical $t$ by meromorphic uniqueness. Since $P_j(x)>0$ for $x>1$, $R_m(t)>0$ at all $t>0$.
+
+Call index $i$ good if $G$ vanishes identically on the generic line $u=-p_i$. This is a condition on a whole line, not an isolated zero. By symmetry the other two lines follow. For any $j<i$,
+\[
+ \boxed{\quad p_i-p_j=p_{i-j}.\quad} \tag{2}
+\]
+Indeed if $c=p_i-p_j>0$ were missing, the only local pole near $(s,t)=(p_j,c)$ would be $s=p_j$. Multiplying $G$ by $s-p_j$ makes it holomorphic and zero along $s+t=p_i$. Evaluation at the intersection would give $R_{p_j}(c)=0$, a contradiction. Thus reflection in $p_i/2$ maps the preceding $i-1$ distinct masses into the same finite set. It reverses order, proving (2).
+
+Put $p_0=0$ and $\Delta_j=p_j-p_{j-1}$. A good index $i$ makes the first $i$ gaps a palindrome. If $i$ and $i+d$ are good, reflecting twice gives $\Delta_{j+d}=\Delta_j$ for $1\le j\le i$. Every positive difference $d$ recurring for arbitrarily large such pairs is therefore a period of the entire gap sequence. The gcd of any two periods is a period by repeated subtraction. If the set of recurring differences has gcd one, then
+\[
+ p_n=n\qquad(n\ge1).
+\]
+Infinitely many adjacent pairs suffice, even at zero asymptotic density. So do recurring differences 2 and 3 without adjacency. A single period $d>1$ only proves periodic gaps by this argument. The alternating gap sequence $1,2,1,2,\ldots$ has palindromic prefixes at every odd index. It illustrates the combinatorial limitation, without asserting the existence of an amplitude.
+\newpage
+\section{Finite exceptions and a rational classification}
+Suppose now that all but finitely many indices are good. By Section 3 the spectrum is integral. Let $F$ be the set of genuinely missing negative lines, $r=|F|$, and define
+\[
+ V=\prod_{q=s,t,u}\frac{\Gamma(1-q)}{\Gamma(1+q)},\qquad
+ e_2=st+tu+us,\quad e_3=stu,\]\[
+ Q=\prod_{h\in F}(h+s)(h+t)(h+u)=\prod_{h\in F}(h^3+he_2+e_3).
+\]
+Assume for every fixed $t$ in some open subinterval of $(-1/2,0)$ a polynomial bound on $G$ along full circles $|s|=R_l(t)\to\infty$ avoiding poles. Constants, exponents and radii may depend on $t$. Then
+\[
+ \boxed{\displaystyle G=V\left(1+\frac{e_3 L(e_2,e_3)}{Q}\right),
+           \qquad\deg L\le r-1 .} \tag{3}
+\]
+For $r=0$ the correction is zero. This is a necessary form, with additional constraints from residues. It is not a sufficiency result for arbitrary $L$.
+
+\textbf{Entire quotient.} $P=QG/V$ is entire in the two independent variables. Each positive pole is canceled by $1/V$ and each negative pole of $1/V$ by $G$ or $Q$. The divisor check suffices at intersections by holomorphic extension across isolated points in two complex variables.
+
+\textbf{Polynomiality.} At fixed $t$ the reciprocal in the right half-plane is
+\[
+ V^{-1}=\frac{\Gamma(1+t)}{\Gamma(1-t)}
+ \frac{s}{s+t}\left[\frac{\Gamma(s)}{\Gamma(s+t)}\right]^2
+ \frac{\sin\pi s}{\sin\pi(s+t)} .
+\]
+For large $|s|$ Stirling gives polynomial growth of the gamma quotient there. The sine ratio is bounded for $|\Im s|\ge1$, and at most $C_t/|\Im s|$ otherwise. On the left use $u=-s-t$ in place of $s$. Thus on the assumed circles the angular mean of $\log^+|P|$ is $O_t(\log R_l)$, since $\log^+(1/|\sin\theta|)$ is integrable. No common separation of these circles from the zeros of $V$ is needed. The Poisson bound for the subharmonic $\log^+|P|$ on the half-radius disk costs at most a factor three. Cauchy estimates along this sequence make $P(\cdot,t)$ a polynomial.
+
+The sets of $t$ on a closed subinterval for which all $s$-Taylor coefficients beyond degree $N$ vanish are closed and cover the interval. Baire gives one with interior. Holomorphic uniqueness extends those vanishing coefficients to all $t$. Symmetry gives the same degree bound in the other variable. Thus $P$ is a bivariate polynomial.
+\newpage
+\textbf{Degree restriction from real positivity.} On $s=n$ the scalar residue has the form
+\[
+ R_n(t)=D_n(t)\frac{P(n,t)}{Q(n,t)},\qquad
+ D_n(t)=\prod_{j=1}^{n-1}(1+t/j)^2
+ =\left[\frac{\Gamma(n+t)}{\Gamma(n)\Gamma(1+t)}\right]^2 .
+\]
+Here and below the third variable equals $-n-t$. The formula follows by taking the positive pole in $V$ and using gamma recurrence. For $n>\max(F\cup\{0\})$, $Q(n,0)\ne0$ and $P(n,0)=Q(n,0)$, so $R_n(0)=1$. At exceptional low levels this need not follow from $G(s,0)=1$. At the high levels positivity gives $|R_n(t)|\le1$ for $-n\le t\le0$.
+
+Fix generic $-1/2<t<0$. Then $D_n(t)\sim n^{2t}/\Gamma(1+t)^2$, and $Q(n,t)$ has degree $2r$ in $n$. If $\deg_s P>2r$, the ratio times $D_n$ would diverge, contradicting positivity. A symmetric polynomial on $s+t+u=0$ is a polynomial in $e_2,e_3$. Total degree $d$ in these two generators gives degree $2d$ in $s$ at generic fixed $t$, since the leading homogeneous part evaluates at $(-1,-t)$ and cannot vanish identically. Therefore $P$ has total generator degree at most $r$. At $e_3=0$ one has $P=Q$ by normalization, proving (3).
+
+\textbf{Spin.} $Q(n,t)$ has degree exactly $2r$ in $t$ for every positive $n$. As $R_n$ is polynomial, its degree is at most $2n-2$. Write $L_{r-1}$ for the homogeneous component of degree $r-1$ (zero for no correction). The coefficient of $t^{2r}$ in $P(s,t)$ is
+\[
+ (-1)^r\left[\prod_{h\in F}(h+s)+s L_{r-1}(1,s)\right].
+\]
+The bracket has degree at most $r$ and nonzero constant, so equality fails at most $r$ times. For odd $r$, having $r$ distinct positive roots is impossible since positivity requires the bracket to be nonnegative at every positive integer and its sign would turn negative beyond the last root. Hence at most $2\lfloor r/2\rfloor$ levels are exceptional. A degree-$j$ scalar residue has top equal-helicity spin $j$. In the opposite-helicity block the angular functions are $R_n d^4_{\lambda\lambda'}$ with $\lambda,\lambda'=\pm4$. The rotation product rule adds at most four units of spin and $\langle j0,44\mid j+4,4\rangle\ne0$ in the diagonal entry. Thus the largest visible spin equals $\deg R_n+4$.
+
+\textbf{Location of defects.} For each $h\in F$ and $n=1,\ldots,\lfloor h/2\rfloor$, evaluate $Q R_n=D_n P$ at $t=h-n$. Since $D_n(t)>0$, (3) forces
+\[
+ L\big(n(h-n)-h^2,-hn(h-n)\big)=0.
+\]
+These are distinct points on $e_3=-h(e_2+h^2)$. If $h\ge2r$ they force the degree-$\le r-1$ restriction of $L$ to vanish identically. Then $h^3+he_2+e_3$ divides $L$, restoring the line in (3). Hence every actual defect satisfies $h\le2r-1$.
+\newpage
+\section{A single defect, scope and prior results}
+For one genuine defect the preceding proof leaves just $h=1$. Write the correction as $\lambda stu/[(1+s)(1+t)(1+u)]$. In this case
+\[
+ G=(1+\lambda/2)V-(\lambda/2)
+       \prod_{q=s,t,u}\frac{\Gamma(2-q)}{\Gamma(2+q)} .
+\]
+The first residue is $R_1=1+\lambda/2$, and the second with $x=1+t$ is
+\[
+ R_2=x^2+\tfrac{2\lambda}{3}(x^2-1)
+     =\frac{3-4\lambda}{9}P_0(x)+\frac{6+4\lambda}{9}P_2(x).
+\]
+At level $n$ the leading scalar coefficient relative to the string value is $1+\lambda n/(1+n)$. Therefore real positivity on all levels requires $-1\le\lambda\le3/4$. In this necessary range the highest coefficient is strictly positive at each finite $n$. The script \texttt{verify.py 200} checks both endpoints through level 200 using integer arithmetic. All 20,100 scalar coefficients are nonnegative throughout the interval by affinity, including the analytic first level. The recurrence integrates $x^dP_j(x)$ on $[-1,1]$ with the ratio $(d-j)/(d+j+3)$ when $j$ increases by two, for even $d,j$ with $j\le d$. Direct polynomial integration checks levels 2--12 independently. Higher levels and mixed massive cuts remain open.
+
+\textbf{Scope.} For the original interlaced spectrum $1,H,1+H,2H,\ldots$ the full product has all reflected zero lines, but $H>2$ has an infinite first spin tower. If the fixed-mass assumptions of Sections 1--2 hold there, this already gives a contradiction. For a general spectrum the trace estimate alone cannot impose exact zero lines. Therefore (3) and the linear spin bound cannot presently be called universal consequences of gravity. Conversely, an entire multiplier invisible on every residue can upset polynomiality. For example $\exp[\lambda\sum_q\sin(2\pi q)]$ equals one when any variable is integral, but generically violates the full-circle bound.
+
+\textbf{Prior work and novelty boundary.}
+\begin{itemize}
+\item Caron-Huot et al., \ar{1607.04253}, treat asymptotic linearity using high-energy assumptions. We do not claim the general idea of linear trajectories.
+\item Xu, \ar{2606.19283v2}, Sec.~6.2, Berman et al., \ar{2607.14230}, Sec.~6.4, and Huang et al., \ar{2610.02124}, Sec.~4.5, obtain spectral uniqueness with product or reconstruction hypotheses and finite first-level spin. These results predate this note.
+\item Cheung, Hillman and Remmen, \ar{2408.03362}, Eqs.~(3)--(4), discuss complete negative zero lines and use a different truncation hypothesis. Geiser and Lindwasser, \ar{2210.14920}, Sec.~5, analyze product truncation. See also \ar{2508.09246} for Regge zeros.
+\item The present candidates for separate scrutiny are the full-polarization dispersion bound, the recurring-index reflection criterion, and the finite-defect necessary form and spin count. The comparisons are not an exhaustive priority determination.
+\end{itemize}
+This is a mathematical draft with internal AI review. No experimental measurement, journal peer review, or complete construction of a new gravity theory is claimed.
+\end{document}

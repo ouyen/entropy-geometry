@@ -1,0 +1,7 @@
+Six-point obstruction after removal of common V1 product: -144*h**7*lambda*(145*h**2 - 13)*(lambda + 2)/((h + 1)*(2*h + 1)*(3*h - 1)*(3*h + 1)**2*(4*h - 1)*(4*h + 1)*(5*h - 1)*(5*h + 1)*(6*h - 1))
+n 2 lambda -1 even coefficients [7/9, 2/9]
+n 2 lambda 3/4 even coefficients [0, 1]
+n 3 lambda -1 even coefficients [37/160, 39/56, 81/1120]
+n 3 lambda 3/4 even coefficients [17/128, 93/224, 405/896]
+Exact direct wave and factor comparison passed, n=2..12.
+Projection kernel bounds checked, D=2..20.

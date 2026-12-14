@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{SCALAR COMPTON SCATTERING}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries A scalar Compton test for the Virasoro--Shapiro satellite\par}
+\vspace{2mm}
+{\color{sea} Four dimensions \quad / \quad Fixed-transfer bounds \quad / \quad Research draft}
+\section*{Results}
+A four-graviton tree with positive pole residues can still have a poorly behaved mixed completion. We identify a chiral scalar transition in a double residue of six gravitons. The previous diagonal massive-field construction fails even a quadratic growth bound in this transition, independently of its entire contact terms. A single spin-two exchange can repair the quadratic bound in this projection. Strictly subquadratic growth is much more demanding.
+
+We give a particular mixed four-point function that has strictly subquadratic fixed-transfer growth, the required massless residues and compatible positive pole data for $-1\le\lambda\le0$. Its positivity proof uses two ordinary type II string amplitudes as inputs. For every $\lambda>0$ the same interpolation fails at $u=3$ in spin three. This sign test applies to the interpolation only. We do not obtain a high-energy completion of the entire six-point function.
+
+\section{Conventions and the state selected by six gravitons}
+For four gravitons use invariants $a+b+c=0$ and
+\[
+ V(a,b,c)=\prod_{q=a,b,c}\frac{\Gamma(1-q)}{\Gamma(1+q)},\qquad
+ A_\lambda=\frac{V}{abc}\left[1+\frac{\lambda abc}{(1+a)(1+b)(1+c)}\right].
+\]
+Take $\mathcal M_{--++}=\kappa^2\langle12\rangle^4[34]^4 A_\lambda$ and permutations, with the other helicity components zero. The companion proof gives positive four-dimensional residues exactly for $-1\le\lambda\le3/4$. Put $w=1+\lambda/2$. The first equal-helicity residue is purely scalar with weight $\kappa^2 w$. Write the $--$ couplings to a real orthonormal scalar basis as $c_i\langle12\rangle^4$, and those to $++$ by conjugation. Vanishing of the all-minus tree and positivity imply
+\[
+ \sum_i c_i^2=0,\qquad \sum_i|c_i|^2=C^2=\kappa^2w>0 .
+\]
+Thus $X=\sum_i\bar c_i\phi_i/C$ and its conjugate are orthonormal complex directions. In all-outgoing conventions $--X$ and $++\bar X$ have coupling $C$, with the reversed pairings absent. No conserved charge is assumed. In a six-graviton tree take disjoint $++$ and $--$ pairs to squared mass 1. Removing the decay factors selects exactly these directions on the remaining mixed four-point tree. Imposing a uniform growth bound on this residue is an additional test. A bound for the six-point function at isolated nonresonant kinematics need not survive taking the double residue.
+\newpage
+\section{The old construction and a weak repair}
+For the all-outgoing component $g_1^-g_2^+X_3\bar X_4$ set
+\[
+ s=s_{13},\quad t=s_{12},\quad u=s_{14},\quad
+ x=s-1,\quad y=u-1,\quad x+y+t=0,\qquad
+ K=\langle1|p_3|2].
+\]
+Write $\mathcal M=K^4 F$ and use the phase-stripped function $H=(1-su)^2F$ with the physical modulus on real slices. At fixed generic $t<0$, $(1-su)^2\sim s^4$. No spurious denominator in $s$ is needed. In conventions $p^2=-\det p$, take $\lambda_1,\lambda_2$ the standard basis, $\tilde\lambda_1=(1,0)$, $\tilde\lambda_2=(0,-t)$ and
+\[
+ p_3=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+ a=(u-1)/t,\quad d=1-s,\quad c=-1/t,\quad b=(ad+1)/c.
+\]
+Then $p_3^2=p_4^2=1$, $K=1$ and all entries are polynomial in $s$.
+
+The previous prescription included only $ggX$ sources, diagonal covariant massive kinetic terms and pure-graviton contacts. Here the minimal scalar tree is $\kappa^2 K^4/(txy)$. In addition, the two chiral Weyl sources give a graviton at $s=0$ and none at $u=0$. At $s=0$, $\langle1P\rangle^4[P2]^4=K^4$ up to the irrelevant fourth power of the momentum sign. Both scalar legs are external, so the source damping equals one. With the simplest source representatives,
+\[
+ F_{\rm old}=\frac{\kappa^2}{txy}-\frac{C^2}{s}.
+\]
+The contracted linear Weyl tensors on the exchanged graviton supply four powers of the internal momentum, all joining the two external spinors. They give only $K^4$. More generally an entire remainder does not change the following obstruction. If $H=O(|s|^2)$ on a sequence of full circles tending to infinity, $F=O(|s|^{-2})$. The two minimal residues sum to zero in the $s$ variable and the remaining residue is $-C^2$. Cauchy's theorem forbids the bound, even after any entire contact addition. This also rejects the old prescription at $\lambda=0$, without rejecting the ordinary string.
+
+\textbf{Weak repair.} Allow a positive spin-two field of squared mass 2 with no $gg$ coupling. A chiral vertex $Y^{\mu\nu}W^+_{\mu\rho\nu\sigma}\nabla^\rho\nabla^\sigma X$ and its conjugate give a transverse traceless source even off the exchanged pole. Adjust its strength to add $C^2/(2-u)$ to $F$. The combined extra term is $-C^2t/[s(s+t)]$, now of order $s^{-2}$. On $u=2$ the stripped residue is $C^2(1+2t)^2$, the positive spin-two rotation kernel there. This fixes the weak bound for this component only.
+\newpage
+\section{Why strict softening needs an infinite tower}
+Assume $H=o(|s|^2)$ at each sufficiently small fixed negative $t$ on pole-avoiding full circles, with meromorphic real-channel poles, locally finite spectrum and finite-spin positive elastic factorization at each massive pole. Require the usual forward behavior $tH(s,t)\to-\kappa^2(s-1)^2$ uniformly on a fixed small-energy contour avoiding all limiting poles. The sign here uses $H_{\rm min}=\kappa^2(1-su)^2/(txy)$. No assumption about the behavior at a crossed low threshold is needed inside this contour.
+
+Take $R_0$ sufficiently large and generic and define
+\[
+ I(t)=\frac{1}{2\pi i}\oint_{|s|=R_0}H(s,t)\frac{ds}{s^3}.
+\]
+An annulus out to the large circles expresses this as the sum of high $s$- and $u$-channel residues in the $m-s$ and $m-u$ conventions, with weights $m^{-3}$ and $(m+t-2)^{-3}$ respectively. Here $m$ is the squared pole mass. The thresholds for including terms differ slightly between channels. The crossed helicity uses its own positive elastic weights. For either channel the angular residue is
+\[
+ r_m(t)=\sum_J a_{mJ}\,d^J_{22}(\theta_m),\quad
+ \cos\theta_m=1+\frac{2mt}{(m-1)^2},\qquad a_{mJ}\ge0 .
+\]
+The diagonal $-2$ kernel equals the $+2$ kernel. At high masses $|d^J_{22}|\le1$. For $J\le L\sqrt m$ and sufficiently small $|t|$ depending on $L$, $d^J_{22}\ge1/2$ uniformly, since $\|e^{i\theta J_y}-1\|\le J|\theta|$.
+
+\textbf{Necessary tail.} For every fixed $L>0$ one must have
+\[
+ \boxed{\quad \sum_{s,u\ {\rm channels}}\sum_{m\ {\rm high}}
+           \sum_{J>L\sqrt m}\frac{a_{mJ}}{m^3}=\infty .\quad}
+\]
+Otherwise this tail is absolutely bounded down to $t=0$. Fix one sufficiently small negative $t_*$. The remaining terms in the annulus sum are positive with kernels bounded below by $1/2$. As the outer circle grows they imply a finite forward weighted sum on the remaining spins. Both pieces would then be uniformly bounded as $t\uparrow0$, contradicting $\lim t I(t)=-\kappa^2$. The argument uses positivity only in the physical angular range at high mass.
+
+This is a necessary condition on states that actually couple to $gX$. A tower visible exclusively to $gg$ cannot supply it. In particular no finite set of new exchanges suffices. This uses the familiar forward gravitational dispersion mechanism. It is not a claim that every causal theory must satisfy the circle hypothesis for unstable external states.
+\newpage
+\section{A specific strictly soft mixed component}
+Consider
+\[
+ F_0=\frac{\kappa^2 V(x,y,t)}{xyt},\qquad
+ v=\frac{ty}{1+x},\qquad
+ \boxed{\quad F_w=F_0\left[(1-w)+w(1-v)^2\right].\quad} \tag{1}
+\]
+The subscript on $F_0$ means weight zero, not $\lambda=0$. The latter corresponds to $w=1$. At fixed negative $t$, $v\to-t$ and $V=O(|s|^{2t})$ on large circles a fixed distance from the pole lattices, by gamma reflection and Stirling. Thus $H_w=O(|s|^{2+2t})=o(|s|^2)$. These are fixed-transfer statements, with no backward or other mixed high-energy limit implied.
+
+\textbf{Low poles.} We quote residues of $F_w/\kappa^2$ with the positive $m-s$ convention and its analogues. At $s=0$, $V\sim s/[t(1-t)]$ and $F_0/\kappa^2\sim-s/[t^2(1-t)^2]$, so the residue is $w$. There is no $u=0$ pole. At $t=0$ the gravity residue is unchanged. At the equal-mass poles,
+\[
+ \operatorname{Res}_{s=1}F_w/\kappa^2=t^{-2}+2w+wt^2,\qquad
+ \operatorname{Res}_{u=1}F_w/\kappa^2=t^{-2}.
+\]
+The first terms are scalar minimal couplings. Additional positive terms can use independent degenerate spins two and four. With $k$ the external null momentum, $P=p+k$, the source $J_{\mu\nu}=W^-_{\mu\rho\nu\sigma}p^\rho p^\sigma$ and its symmetrized product with two $k$'s are transverse and traceless on this cut since $P\cdot k=0$ and $k^\mu J_{\mu\nu}=0$. Contraction with their conjugates gives respectively $K^4$ and a positive multiple of $t^2 K^4$ after normalization. No division by the vanishing physical three-momentum is needed.
+
+\textbf{Nondegenerate residues.} Put $D_k(t)=\prod_{j=1}^{k-1}(1+t/j)^2$. At $s=n$ or $u=n$, $n\ge2$, the residue divided by $\kappa^2$ is
+\[
+ \frac{D_{n-1}(t)}{(n-1)^2}\,[1-2wv+wv^2],
+ \quad v_s=-t(n-1+t)/n,\quad v_u=t(n-1)/(2-n-t).
+\]
+Apparent denominators cancel, with $v_u=-1$ at $n=2$. Restoring the stripped kinematic factor gives $(n-1)^4 d^2_{22}(\theta)$ times this polynomial, with $z=\cos\theta=1+2nt/(n-1)^2$. Thus the relevant expansion uses $P_j^{(0,4)}(z)$, spin $J=j+2$.
+
+At $u=3$, the $P_1^{(0,4)}$ coefficient in the displayed residue is $2(1-w)/27=-\lambda/27$. Equivalently, omitting the common $1/4$ gives $-4\lambda/27$. Hence (1) fails for every $\lambda>0$. This does not exclude other mixed functions.
+\newpage
+\section{Two benchmark strings and the square}
+Here is an all-level positivity argument for the two endpoints $w=0,1$. It uses conventional type II sphere trees and their physical-state factorization as input. The supersymmetry used to identify one benchmark is not a requirement on the eventual interpolation.
+
+\textbf{States.} Compactify on a flat six-torus. Choose a mass-one Kaluza--Klein mode of a massless NS--NS field with both internal polarization vectors the same unit vector orthogonal to the internal momentum. Use its opposite-charge partner. This gives a four-dimensional scalar reference. For the second input take the zero-internal-charge first oscillator scalar $X_*$ selected by $--$ as in Section 1 but with $w=1$. The first closed level is one long massive multiplet: each open side contributes $2^8$ states and the product has $2^{16}$. The Clifford vacuum is scalar. In on-shell superspace $g^+$ has degree 0 and $g^-$ degree 8. With two massless and one first-level massive leg the 32 Grassmann variables are subject to 16 independent multiplication and 16 conjugate differential supercharge constraints. The fermionic factor is proportional to $\delta^{16}(Q)$. Independence follows from invertibility of the massive spinor frame. The $--$ scalar is the degree-zero state and the conjugate has degree 16. These are products of identical left and right open extremes. The NS sector suffices since the state couples to two gravitons.
+
+\textbf{Sphere integral.} Put the gravitons at $0,\xi$ in picture $(0,0)$ and the scalars at $1,\infty$ in picture $(-1,-1)$. Both inputs have the common variable-dependent factor $|\xi|^{-2t}|1-\xi|^{-2y}$. Choose null vector polarizations of the two gluon factors proportional to $\eta=|1\rangle[2|$. For the reference scalar the fermionic terms vanish by orthogonality and the holomorphic derivative contractions give a factor proportional to $(\eta\cdot p_3)^2/(1-\xi)$. Including both sectors and the polarization denominators gives $K^4/t^2$ times
+\[
+ \frac{\Gamma(1-t)\Gamma(-y)\Gamma(-x)}
+ {\Gamma(1+x)\Gamma(t)\Gamma(1+y)}=\frac{t V(x,y,t)}{xy}.
+\]
+The gravitational normalization fixes exactly $F_0$.
+
+For the oscillator scalar the remaining NS correlators are identical rational functions on the two sides with poles only at $0,1,\infty$. They are not complex conjugated in the external spinors. With measure $d^2\xi/\pi$, the integral of $\xi^{a-1}(1-\xi)^{b-1}\bar\xi^{\tilde a-1}(1-\bar\xi)^{\tilde b-1}$ is, by meromorphic continuation,
+\[
+ B(a,b)B(\tilde a,\tilde b)\frac{\sin\pi a\sin\pi b}{\pi\sin\pi(a+b)}
+\]
+for the integer shifts arising here. The sine factor is invariant under integer shifts and each shifted beta ratio is rational. Thus the ratio to the reference is a square $F_*/F_0=R(x,t)^2$ with rational $R$. After extracting $K^2$ per side the remaining scalar contractions are rational on the section of Section 2. Overall phases are fixed below.
+\newpage
+\textbf{Determining the square without fitting any high levels.} The reference has simple poles at nonnegative integer $x,y,t$ and simple zeros at the negative integers in each variable, as generic divisors. The oscillator tree allows one additional pole at $x=-1$. At $y=-1$ there is no pole: $g^+X_*$ cannot couple to any massless state by the degree count. In contrast $g^-X_*$ couples to $g^-$ and to no other massless state. There are no other new divisors. A pole of $R$ has even order after squaring, hence is possible only at $x=-1$ and is at most simple. Therefore $P=(1+x)R$ is polynomial. This uses the reference divisor structure including cancellation of any putative spurious spinor poles at generic nonzero transfer. At $t=0$ the two amplitudes have the same universal graviton pole.
+
+At $t=n\ge5$ the reference stripped residue has degree $2n-2$ in $x$. In this channel the graviton helicity difference is 4 and the scalar difference 0. The angular factor $\sin^4\theta$ is already supplied by $K^4$ up to constants. Each spin $J$ then gives degree at most $J-4$. The type II maximal spin $2n+2$ bounds the stripped degree by $2n-2$. Hence $\deg_x P\le1$ by using arbitrarily large $n$. At $s=n\ge2$ the reference degree in $t$ is $2n-4$, and the maximum after removing $d^2_{22}$ is $2n$. Therefore $\deg_t P\le2$. The maximal spin follows from the level bound $n+1$ per NS side.
+
+At $u=1$ the three-point vertex has two first-level massive legs and one graviton. Its polynomial need not be just $\delta^{16}(Q)$, but its degree is at least 16 by the independent multiplication constraints. For $g^+X_*$ the remaining leg must have degree 16, the unique conjugate scalar. The equal-mass scalar gravitational three-point amplitude is fixed by the stress-tensor charge. This residue is therefore the reference one. The $t=0$ and $u=1$ matches give, after an overall sign choice,
+\[
+ P(x,0)=P(x,-x)=1+x,\qquad P=1+x+A\,t(t+x).
+\]
+The signs agree at $x=t=0$. The $s=0$ residue gives $A^2=1$. To fix the sign, at $s=2$ the stripped polynomial is
+\[
+ [1+A(z-1)(z+3)/32]^2 .
+\]
+For $A=-1$ its first Jacobi wave $[P_1^{(0,4)}]$ is $-377/5760$, forbidden by positive string factorization. Thus $A=1$ and $F_*=F_0(1-v)^2$. Both endpoints have positive elastic pole decompositions at every level by the physical-state sum in the two benchmark theories. Convexity proves the same for $0\le w\le1$. Intersecting with the four-graviton interval gives precisely $-1\le\lambda\le0$ for (1). The square condition is used for the benchmark only.
+\newpage
+\section{Compatibility and what this actually repairs}
+It is not enough to add two functions if they demand different couplings for the same intermediate states. Here the following restricted matching is possible.
+\begin{itemize}
+\item On $s=0$ use the actual $Xgg$ coupling of Section 1. There is only one such graviton exchange. At the equal-mass poles keep the minimal scalar coupling once and use independent orthogonal massive states for the extra transitions as in Section 4.
+\item On $s,u>1$ keep independent copies of the two positive production spaces, multiplying the couplings by $\sqrt w,\sqrt{1-w}$. Allow degeneracy not visible to $gg$. Couplings in crossed or conjugate processes are not free new parameters.
+\item The $t$ channel is a transition $gg\to X\bar X$. Both benchmark $gg$ production maps have the standard zero-charge four-graviton Gram matrix. For each mass and spin let $A_\lambda$ denote the target $gg$ production map in the following linear algebra only, and $A_i$ the two benchmark maps. Their kernels agree in the required helicity block. Indeed the scalar Legendre waves are strictly positive through the top at all allowed even spins for $-1\le\lambda\le0$ by the companion result. The opposite-helicity block is a sum of fixed Clebsch--Gordan outer products with these positive weights. Hence $T_i(A_\lambda v)=A_i v$ is well-defined on the image, extended by zero on its orthogonal complement. For benchmark scalar-pair production vectors $b_i$, set
+\[
+ b_\lambda=w T_*^\dagger b_*+(1-w)T_0^\dagger b_0 .
+\]
+Then $A_\lambda^\dagger b_\lambda$ is exactly the desired transition. This acts in the spin multiplicity spaces, without dividing by the scalar relative momentum at threshold. For real open channels the diagonal Gram entry is $\|b_\lambda\|^2$, not an independently prescribed convex average. Below threshold and at threshold we match analytic three-point tensors by bilinear contraction, without claiming a physical pair-production probability. Only $J\ge4$ contributes to this massive $t$ projection. At $t=0$ one uses the universal graviton separately.
+\end{itemize}
+These prescriptions ensure shared three-point data for the specified components. In particular they do not prescribe the unfixed one-massive three-graviton amplitude as a convex average. The physical $gX$ and $gg$ production vectors can have nonzero cross Gram entries. Other four-point trees will have to use the resulting couplings, including those implied by permuting identical species.
+
+\textbf{A nonzero example.} At $\lambda=-1/2$, $w=3/4$. Equation (1) uses three quarters of the oscillator amplitude and one quarter of the reference. It passes the chiral residue and high-energy test and has the same first-level decay strength as the deformed four-graviton amplitude. It does not follow that the entire theory is an incoherent mixture of two strings. We have neither fixed the remaining amplitudes nor bounded them. In particular the simultaneous high-energy limits of the five- and six-point trees remain unproved. The previous six-scalar symmetry obstruction still applies whenever its assumptions are imposed.
+\newpage
+\section{A conditional rank test on the interpolation}
+The high-energy coefficient of the mixed amplitude carries information independent of four-graviton positivity. For $s$ on a ray strictly inside the upper half-plane and fixed generic negative $t$, strip off the common factor $e^{-i\pi t}s^{2+2t}$. For equal-helicity graviton elastic scattering and the scalar Compton projection the respective coefficients are
+\[
+ B_{gg}=B_0 f_\lambda,\qquad B_{gX}=B_0 h_w,\qquad
+ B_0=-\frac{\kappa^2}{t}\frac{\Gamma(1-t)}{\Gamma(1+t)},
+\]
+\[
+ f_\lambda=1+\frac{\lambda t}{1+t},\qquad
+ h_w=1+w(2t+t^2).
+\]
+These follow by Stirling and the large-$s$ limits of the rational multipliers. The formulas at negative integers are analytic continuations of generic coefficients. We do not require that the indicated power be leading at a zero.
+
+\textbf{Additional hypothesis.} In this normalization, require the corresponding scalar elastic coefficient $B_{XX}$ to extend holomorphically at the test point and the leading matrix to be generically of rank one, with
+\[
+ B_{gg}B_{XX}=B_{gX}^2 . \tag{2}
+\]
+We take the beam-reversed coefficient equal to the displayed mixed one in the same phase convention. One can allow nonvanishing analytic leg normalizations that preserve the determinant identity. This hypothesis encodes a single factorizing exchange with the same external pairings and appropriate conjugation or parity conventions. It is stronger than independent bounds on the two amplitudes. We do not derive it at every spacelike transfer from the pole data. Multiple trajectories, a breakdown of uniform continuation, or additional singular normalizations can invalidate the test.
+
+For $-1<\lambda\le3/4$, $\lambda\ne0$, put $t_*=-1/(1+\lambda)$. Then
+\[
+ f_\lambda(t_*)=0,\qquad h_w(t_*)=-\frac{\lambda}{2(1+\lambda)^2}\ne0 .
+\]
+At noninteger $t_*$ the common $B_0$ is nonzero and (2) is impossible. Requiring the hypothesis only on $-2<t<0$ excludes $-1/2<\lambda<0$ for this interpolation. If it holds at all relevant negative transfers, the only candidates after the preceding tests are
+\[
+ \boxed{\quad \lambda=0,\quad \lambda=-1,\quad
+           \lambda=-1+1/k\quad (k=2,3,\ldots).\quad}
+\]
+At $t_*=-k$, $k\ge2$, the zero of $B_0$ is simple. Then $B_{gg}$ has order two and $B_{gX}$ order one. Their quotient $B_{gX}^2/B_{gg}$ is regular and nonzero. Dropping these exceptions would give a false uniqueness claim. For $\lambda=-1$ there is no finite $t_*$. For example at $\lambda=-1/2$ the predicted scalar coefficient at $t=-2$ is $2\kappa^2$ in the normalization above. This is a requirement on an as yet unconstructed amplitude, not a measured quantity.
+\newpage
+\section{A forward time-delay diagnostic}
+For the massless equal-helicity elastic tree let $q^2=-t=X>0$ and $\mathcal M=\kappa^2 s^2 F(s,X)/X$. In this section $F$ is a dimensionless massless function. Gamma reflection gives, in the real forward region with $s+i0$,
+\[
+ \begin{split}
+ F={}&\left[\frac{\Gamma(s-X)}{\Gamma(s)}\right]^2
+ \frac{\Gamma(1+X)}{\Gamma(2-X)}
+ \left[1-X-\frac{\lambda Xs(s-X)}{(1+s)(s-X-1)}\right]\\
+ &\hspace{20mm}\times[\cos\pi X-\cot(\pi s)\sin\pi X].
+ \end{split}
+\]
+Choose a smooth fixed forward cutoff $\rho(X)$ equal to one near zero and supported in $0\le X<1/2$. This avoids extrapolating a fixed-transfer expansion through a backward pole. Compare two impact parameters to subtract the infrared divergence:
+\[
+ \Delta\chi=\frac{\kappa^2 s}{8\pi}\int_0^\infty
+ \frac{dX}{X}\,[J_0(b\sqrt X)-J_0(b'\sqrt X)]\,\rho(X)F(s,X).
+\]
+Use a real nonnegative smooth unit-integral window $W$ supported inside $(-1,1)$, and define $\mathcal T_S=(8\pi/\kappa^2)\int W((s-S)/\sqrt S)\partial_s\Re\Delta\chi\,ds/\sqrt S$. This is a smoothed linear Born diagnostic. It does not equal an eigenvalue of the Wigner--Smith operator.
+
+Set $L=2\log S$, $v=LX$, $y=b^2/(4L)$ and similarly $y'$ for $b'$. Let $A_S(v)$ be the window average of $\partial_s\Re[s\rho F]$ at $X=v/L$. Then, with $\gamma$ Euler's constant,
+\[
+ A_S(v)=e^{-v}\left(1-\frac{c_\lambda v}{L}\right)+R_S(v),\qquad
+ c_\lambda=2\gamma+\lambda+2,\quad
+ \int_0^\infty(1+v)|R'_S(v)|dv=O(L^{-2}).
+\]
+Indeed the distributional expansion $\cot(\pi(s+i0))=-i(1+2\sum_{l\ge1}e^{2\pi ils})$ has no real constant. Move the energy derivative onto the window and integrate each nonzero frequency by parts $N$ times. Uniformly on the cutoff the cost is $O(S^{(1-N)/2}l^{-N})$ up to logarithms for one transfer derivative. Stirling gives $s^{-2X}(1+O(S^{-1}))$ for the squared ratio, with the corresponding differentiated estimate. Expand the remaining smooth factors at zero. The linear term includes $-2X$ from differentiating $s^{1-2X}$. The remainder and its $v$ derivative are bounded by $C e^{-v}(1+v)^2(L^{-2}+S^{-1/2})$ plus arbitrarily small inverse powers on a support of length $O(L)$. The cutoff transition at $v\gtrsim L$ gives exponentially small integrated error.
+\newpage
+Write $U(y)=\int_0^\infty[J_0(2\sqrt{yv})-1]A_S(v)\,dv/v$. Integration by parts using $y\partial_yJ_0=v\partial_v J_0$ yields
+\[
+ -yU'(y)=1-e^{-y}-\frac{c_\lambda}{L}ye^{-y}
+       +O(\min(y,1)/L^2).
+\]
+The error uses $|J_0(2\sqrt{yv})-1|\le\min(yv,2)$. The first term dominates uniformly at large $S$. Hence $\mathcal T_S=U(y)-U(y')>0$ for $b<b'$ throughout the allowed interval. At fixed $b,b'$,
+\[
+ \mathcal T_S(\lambda)-\mathcal T_S(0)=
+ -\frac{\lambda(b'^2-b^2)}{4L^2}+O_{b,b'}(L^{-3}).
+\]
+A decrease relative to the string value does not imply a time advance. Neither this high-energy sign nor the absence of upper-half-plane poles proves microscopic causality. Inelastic effects, resonance widths and eikonal resummation are outside the calculation.
+
+\section{Assessment and sources}
+The firmest obstruction concerns the explicit previous tree prescription. The new mixed formula gives a more demanding test than four-graviton scattering alone. Its range is a property of one choice of mixed amplitudes. Completing the scalar elastic channel, the transitions to two gravitons and the rest of the massive tower while preserving high-energy bounds is still open.
+
+\begin{itemize}
+\item Arkani-Hamed, Huang and Huang, \ar{2012.15849}, Sec.~12, and H\"aring and Zhiboedov, \ar{2311.13631}, discuss the known four-graviton satellite. The companion note treats its full four-dimensional positivity interval.
+\item Feng, L\"ust, Schlotterer, Stieberger and Taylor, \ar{1007.5254}, Sec.~III, give first-massive NS states. We use standard type II tree factorization, left-right splitting and the no-ghost physical state spectrum as inputs. A separate worldsheet check is included in the review notes.
+\item \ar{2512.11955}, Eqs.~(1)--(3), \ar{2605.20319} and \ar{2612.13057} provide relevant gravitational dispersion context. See also \ar{1811.01952} and \ar{2008.05477} for higher-spin causality, and \ar{2202.08280} for gravity Regge bounds under different conditions. We do not infer all our circle bounds from those works.
+\item The special six-scalar symmetry test of \ar{2610.02124} is logically independent of (2). The mixed interpolation is not asserted to preserve that symmetry.
+\end{itemize}
+
+\textbf{Status.} Internal AI-assisted research draft. No priority claim, independent journal review, full quantum completion or experimental evidence. The benchmark string input should be distinguished from the proposed deformation of its coupling data.
+\end{document}

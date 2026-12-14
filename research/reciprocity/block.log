@@ -1,0 +1,5 @@
+positive cores 3 1 80
+positive cores 5 2 80
+positive cores 7 2 80
+positive cores 4 1 80
+fails sufficient test 5 1 5 0

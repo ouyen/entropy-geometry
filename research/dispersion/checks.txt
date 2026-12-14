@@ -1,0 +1,16 @@
+Exact checks passed: n=1..10, origin, residues, partial fractions and 5 Taylor coefficients
+I=[5,7] log rho = 2.477888730288475
+n   log(M_k)   log(M_k)/(n log n)    upper bound log(norm)       k=6, cutoff=8
+16 14.59 0.32897 -38.61
+64 157.59 0.59208 -157.55
+256 1014.97 0.71498 -633.3
+1024 5529.51 0.77904 -2536.32
+4096 27867.04 0.81795 -10148.39
+16384 134272.74 0.84453 -40596.69
+65536 628055.45 0.86412 -162389.88
+Previous rational escape: j, lower bound on log10 M(j,6), H=3
+2 -2.31
+10 168.518
+100 6851.52
+1000 151597.522
+10000 2666719.166

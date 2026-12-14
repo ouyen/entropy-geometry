@@ -1,0 +1,7 @@
+Selberg/special kinematics/string 0 []
+Selberg/string amplitudes/five 1 [('1603.00304v1', 'Spectral duality in elliptic systems, six-dimensional gauge theories and topological strin')]
+symmetric kinematics/string amplitudes 0 []
+Selberg/closed string amplitudes 4 [('1602.00308v2', 'On the Rankin-Selberg method for higher genus string amplitudes'), ('2412.17579v1', 'Closed-string amplitude recursions from the Deligne associator'), ('1401.4265v2', 'Rankin-Selberg methods for closed string amplitudes'), ('9906238v4', 'Ultraviolet Limit of Open String Theory')]
+five-point/Selberg integrals 0 []
+Dixon theorem/superstring 0 []
+five-graviton/zeros 3 [('1607.04605v2', 'Planar Zeros in Gauge Theories and Gravity'), ('9205097v1', 'The One-Loop Five-Graviton Scattering Amplitude and Its Low-Energy Limit'), ('2612.15944v1', 'The Tail Wags the Graviton: Breakup, Exchange, and Einstein Amplitudes in Matrix Theory')]

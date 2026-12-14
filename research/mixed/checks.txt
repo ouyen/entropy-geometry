@@ -1,0 +1,6 @@
+s=2 alternative sign 541/504 -377/5760 -411/49280 1/2880 1/31680
+u=3 spin 3, reference and oscillator: 2/27 0
+ref n=2..60 exact coefficients 3481 zeros 0
+s n=2..60 exact coefficients 3717 zeros 0
+u n=2..60 exact coefficients 3481 zeros 58
+rank exceptions k=2..20 passed

@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{CROSSING AND SPIN DEGENERACY}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries A contour obstruction to infinite spin degeneracy in gravitational scattering\par}
+\vspace{3mm}
+{\color{sea} Conditional tree-level result \quad / \quad Four dimensions \quad / \quad Research note}
+\section*{Summary}
+An infinite set of equal-mass states carries a universal forward gravitational charge. If pair production has finite inclusive norm, only a meagre set of internal polarizations can continue analytically from production around the forward pole or, with reflection, to a negative real point, under the finite-component meromorphy conditions below. Each polarization may choose its own path. There is no bound imposed on these continuations and no endpoint condition on infinite superpositions. Applied to an interlaced family of four-graviton amplitudes this selects $H=2$ without choosing a higher-point formula.
+
+The extra physics is identifiable. Analytic continuation for finitely many spins does not entail the required continuation for a nonmeagre set of Hilbert-space vectors. We give rational functions with a common pole gap illustrating the failure. We also explain why massless sewing alone need not reproduce a spurious five-point pole. Neither construction is a unitary alternative theory.
+
+\section{What the four-graviton data force}
+In units of the first massive squared mass, take $2\le H\le4$ and
+\[
+ S_H=\{1\}\cup\{nH,1+nH:n=1,2,\ldots\},\quad
+ A_H=\frac1{stu}\prod_{p\in S_H}\prod_{q=s,t,u}\frac{p+q}{p-q},\quad s+t+u=0 .
+\]
+The $--++$ amplitude is $\kappa^2\langle12\rangle^4[34]^4 A_H$. Group the three factors at each $p$ for convergence. At $s=t=1$ direct substitution gives
+\[
+ C_H=\lim (1-s)(1-t) A_H
+ =\frac23\prod_{p>1,\ p\in S_H}
+ \left(1-\frac4{(p-1)^2(p+2)}\right).
+\]
+For $H>2$ all factors are positive and the deficits summable. At $H=2$ the factor $p=2$ vanishes. Thus for $H>2$ the first residue has a pole at $z=3$, where $t=(z-1)/2$. The elastic equal-helicity partial waves are $P_J(z)$, since both helicity differences vanish. The stripped numerator on this cut is constant up to phase. A finite set of spins would give a polynomial even allowing arbitrary multiplicity at each spin. Uniqueness of continuation from the physical interval rules this out.
+
+In any ordinary positive Born factorization, choose one normalized coupled combination per nonzero spin, an infinite sequence $X_j$ of distinct even spins. Bose symmetry selects even $J$. The argument needs no estimate on their decay couplings. At $H=2$ the product telescopes on the first cut to a constant residue. The usual closed superstring tree amplitude provides a reference realization with finite spin at each level. We make no uniqueness claim for its completion.
+\newpage
+\section{The six-point measurement and the physical inputs}
+Taking two disjoint two-graviton subenergies $a,b$ to 1 in a six-graviton tree gives, suppressing helicities and conjugations,
+\[
+ \lim_{a,b\to1}(1-a)(1-b)\mathcal M_6
+ =\sum_{i,m,j,n} D_{im}(\Omega_1)\,
+ \mathcal P_{im,jn}\,D'_{jn}(\Omega_2).
+\]
+Here $\mathcal P$ is the pair-production amplitude and $D,D'$ are decay wavefunctions. For each fixed spin the two-body angular functions are orthogonal Wigner matrix elements. Projection selects the coupled direction in the multiplicity space, and dividing by the two nonzero decay norms recovers a normalized matrix element. A finite rotation of each spin basis selects zero spin along the normal to the scattering plane. This is a statement about each finite projection. Inverting all decay factors at once can be unbounded.
+
+\textbf{State assumption.} We use ordinary positive-metric one-particle states in the free limit of a tree expansion, including their conjugates. The two cuts are interpreted in that expansion. A pole with a nonzero decay vertex may broaden at finite coupling. An exact asymptotic Hilbert space containing all these unstable particles is not inferred.
+
+\textbf{Kinematics.} Label $g(k)X(p)\to g(k')X(p')$ by $s=(k+p)^2$, $t=(k-k')^2$, $u=2-s-t$. Fix $s<0$. In production $k,-k'$ are incoming and $-p,p'$ outgoing. The angle between $k$ and $-p$ obeys
+\[
+ s=1-\tfrac t2+\tfrac12\sqrt{t(t-4)}\cos\theta,\qquad
+ |\cos\theta|<1\ \Longleftrightarrow\ t>2-s-1/s .
+\]
+At $t=0$ the physical elastic interpretation is in the $u$ channel, $u=2-s>2$. Avoid other resonances there. For instance $s=-1$ gives threshold 4 but $u=3$ can be resonant, so vary $s$ generically.
+
+\textbf{Inclusive assumption.} On a compact rectangle strictly inside production away from poles assume finite integrated Born probability for the normalized states, including off-diagonal pairs. Equal-mass phase space and flux are bounded above and below by positive constants there. Fubini gives, for almost every such $s$ and a closed interval $I$ of positive length,
+\[
+ f_{ij}(t)=\frac{t\,\mathcal P_{ij}(s,t)}{C(s)},\qquad
+ \int_I\sum_{i,j}|f_{ij}(t)|^2\,dt=B<\infty .
+\]
+We use one real linear polarization crossed from elastic nonflip (a finite sum over initial helicities suffices), and one normal polarization per massive spin. Identical-particle factors are harmless. The crossing hypothesis below is imposed on a good slice, without taking uncountable intersections of full-measure sets. The weighted six-graviton residue alone gives no such inclusive estimate.
+\newpage
+\section{Forward charge and analytic hypotheses}
+\textbf{Finite components.} Assume the reduced diagonal $f_j=f_{jj}$ is single-valued meromorphic in the complex $t$ plane, holomorphic on $|t|<R$ with the same $R>0$ for all $j$, and
+\[
+ f_j(0)=1 .
+\]
+It suffices to have meromorphy on a fixed connected domain containing that disk if all paths and covering chains are restricted to it. A common locally finite channel spectrum with no other dynamical singularities gives the disk at generic fixed $s$ after stripping the graviton pole. Additional states invisible in four-graviton scattering could violate this input.
+
+The normalization uses an uncancelled Einstein exchange. With relativistic normalization the zero-transfer stress tensor matrix element is $2p_\mu p_\nu$ times the spin inner product. Contracting with the graviton counterpart $2k_\mu k_\nu$ through the trace-subtracted propagator gives $4(k\cdot p)^2$ since $k^2=0$. Thus $C(s)$ is a common nonzero multiple of $\kappa^2(1-s)^2$ including phase and sign. Finite-spin multipoles carrying transfer vanish in this limit. This applies separately for each spin. Extra massless exchanges that change the residue require a separate analysis.
+
+\textbf{Choice of components.} Use signature $(+---)$ and a unit spacelike normal $n$ to the plane. The normalized symmetric trace-free projection of $n^{\otimes J}$ in $p^\perp$ is the zero eigenvector of rotations about $n$. Reversing $p$ preserves the projector and reversing $n$ is immaterial for even $J$. These are unit vectors on both real slices. For nondegenerate kinematics a common transverse frame for the two null legs uses
+\[
+ w=\frac{*(n\wedge k\wedge k')}{k\cdot k'},\qquad
+ E=(n\otimes n-w\otimes w)/\sqrt{2}.
+\]
+Here $w^2=-1$. Choose the same unit linear polarization $E$ on both legs. Reversing $n$ changes $w$ as well, leaving the tensors invariant. The projector $n\otimes n$ is rational by Gram inversion. Thus these contractions need no spin-dependent square-root branch for covariant meromorphic tensor amplitudes. At a degenerate Gram determinant take the plane-fixed limit, using gauge freedom for the null legs. Regularity after removal of the physical pole remains an explicit hypothesis.
+
+\textbf{Infinite polarizations.} For $v\in\ell^2$ set $Q_v=v^\dagger f v$ on $I$. This is a product polarization with conjugate coefficients on the other leg. Call $v$ continuable if its $L^2$ class agrees on some open subinterval with a holomorphic germ that continues along a path to a circle $|t|=r$, $0<r<R$, then all the way around it. The germ may change sheet. No value at the center is required. The extra crossing axiom is that these vectors form a nonmeagre set, for example all vectors. Meagre means a countable union of nowhere dense sets and has no probabilistic meaning.
+\newpage
+\section{Contour theorem}
+\textbf{Theorem.} Under the inclusive and finite-component hypotheses, an infinite orthonormal sequence with the stated forward charges makes the set of continuable vectors meagre. Consequently the extra crossing axiom excludes every $2<H\le4$ in the family of Section 1, independently of the higher-point ansatz.
+
+\textbf{Proof.} The Hilbert--Schmidt bound on the real slice gives
+\[
+ \|Q_v-Q_w\|_{L^2(I)}\le\sqrt B\,(\|v\|+\|w\|)\|v-w\|,
+ \qquad \sum_j\|f_j\|_{L^2(I)}^2\le B .
+\]
+Use finite chains of open disks with rational centers (both coordinates) and radii. Consecutive disks overlap. The first contains a closed rational subinterval $J$ of positive length inside $I$. Require the union to cover a circle of rational radius in $(0,R)$. For a positive integer $N$ consider all $v$ admitting holomorphic representatives on these disks bounded by $N$, agreeing on consecutive overlaps and equal to $Q_v$ almost everywhere on $J$ in the first disk. Nonconsecutive overlaps need no matching.
+
+These countably many classes cover the continuable set. Compactness of a parametrized continuation gives a finite chain of smaller disks with closures inside the local charts, hence a finite bound. An open union containing a compact circle also contains nearby circles. Each class is closed. Given convergent vectors, Montel's theorem on the finite list of disks gives a common subsequence converging locally uniformly. Matching is preserved, and $L^2$ continuity identifies the initial restriction.
+
+If the continuable set were nonmeagre, some closed class would contain a ball. Choose its center $v_0$ and a single $\delta>0$ small enough for every $v_0\pm\delta e_j$ to lie inside. On each disk form the second difference of the corresponding representatives,
+\[
+ G_j=\frac{Q_{v_0+\delta e_j}+Q_{v_0-\delta e_j}-2Q_{v_0}}{2\delta^2}.
+\]
+The notation here means the chosen holomorphic representatives. They give $|G_j|\le 2N/\delta^2$ and $G_j=f_j$ almost everywhere on $J$. Meromorphic uniqueness identifies $G_j$ with the single-valued $f_j$ along the chain. Any apparent poles encountered there are removable.
+
+Montel gives a subsequence converging on all disks locally uniformly. Its first limit vanishes on $J$ by the square-sum bound, hence everywhere on the first disk. Consecutive overlaps propagate zero. By a finite compact subcover the convergence is uniform on the recorded circle. This contradicts
+\[
+ 1=f_j(0)=\frac1{2\pi i}\oint_{|t|=r} f_j(t)\frac{dt}{t}
+ \longrightarrow 0 .\qquad\square
+\]
+The sphere formulation follows by radial scaling and the Kuratowski--Ulam theorem on the product of the unit sphere and the positive half-line. In particular, assuming every unit vector continuable suffices. The proof also works if $|f_j(0)|$ is uniformly bounded below.
+\newpage
+\section{One crossing between physical regions is enough}
+\textbf{Reflection theorem.} Suppose each finite diagonal is single-valued meromorphic on the plane, satisfies Schwarz reflection $f_j(\bar t)=\overline{f_j(t)}$, and has poles in a common locally finite set with a finite order bound $m_p$ at each point $p$, independent of $j$. Keep the inclusive assumption and $f_j(0)=1$. Then the vectors $v$ for which $Q_v$ can continue from some production subinterval to a germ at \emph{any negative real point} form a meagre set.
+
+This version only requires a path between two physical interiors if the endpoint is chosen in the $u$-channel elastic region near forward scattering. In fact for $s<0$ and $t<0$, $u>2$, and $-t<(u-1)^2/u$ follows from $s<1/u$. A germ across the real line is required. A one-sided boundary distribution is insufficient.
+
+\textbf{Proof.} Use the same countable closed classes as before, replacing the circle by a negative rational point in the final disk. A germ at any negative real point includes such a point. If a class contains a ball, the preceding proof gives a subsequence of $f_j$ tending locally uniformly to zero on the entire chain. Choose a polygonal path $\gamma$ through it from a positive to a negative real point, avoiding zero, the possible poles and their conjugates (move the endpoints inside their disks as needed). Its reflection traversed backwards closes the path to a contour $\Gamma$. If the argument change on $\gamma$ is $(2k+1)\pi$, the change on the second part is the same. Thus $\mathrm{ind}_\Gamma(0)=2k+1\ne0$. Reflection gives uniform convergence to zero on both parts. Only the finite diagonals are reflected.
+
+Take a disk centered at zero containing the contour and its interior, with no poles on its boundary. The finite product
+\[
+ P(t)=\prod_{p\ \mathrm{in\ disk},\ p\ne0}(1-t/p)^{m_p}
+\]
+over possible poles cancels them all and $P(0)=1$. Cauchy's formula gives
+\[
+ 0\ne 2k+1=\frac1{2\pi i}\int_\Gamma P(t) f_j(t)\frac{dt}{t}
+ \ \longrightarrow\ 0 .\qquad\square
+\]
+\textbf{Physical meaning of reflection.} In a tree theory with Hermitian analyticity, no absorptive part on an open real elastic segment, and real external conventions, conjugation relates a diagonal amplitude to the reversed process. In the elastic center of mass a rotation by $\pi$ about the bisector of the graviton directions interchanges the beams with their outgoing partners and reverses the normal. The real plus tensors are preserved and the two equal-spin normal polarizations give cancelling signs. The forward overlap is unity modulo null gauge directions. A real interval then suffices by meromorphic uniqueness. We explicitly require reflection in cases with additional phases. No reflection of $Q_v$ is assumed.
+
+\textbf{Scope.} A meromorphic Born S-matrix for all normalizable internal polarizations with these properties therefore selects $H=2$. Individual paths, radii, and bounds are free. This is stronger input than an S-matrix specified on the algebraic direct sum of finite-spin representations.
+\newpage
+\section{How nonuniform must an evasion be?}
+There is a quantitative estimate even without superposition crossing. Take a bounded smooth simply connected domain $U$ containing 0 and a production segment $J\subset I$ in its interior. Suppose the finite diagonals are regular near $\overline U$ (choose a corridor avoiding the common poles). Define
+\[
+ M_j=\sup_{\partial U}|f_j|,\quad d\mu=dt/|J|,\quad
+ \epsilon_j^2=\int_J |f_j|^2 d\mu .
+\]
+Let $\omega\in(0,1)$ be the harmonic measure of the slit $J$ from zero in $U\setminus J$. Combine the two sides of the slit and normalize their measure to $\rho\,d\mu$ of mass one. Assume $L=\|\rho\|_{3/2}<\infty$, as for a straight interior slit with inverse square-root endpoint singularities (use a square-root local coordinate). Subharmonicity of $\log|f_j|$ gives
+\[
+ 0\le(1-\omega)\log M_j+\omega\int_J\log|f_j|\rho\,d\mu .
+\]
+Zeros can be treated by decreasing regularizations. Jensen applied to $|f_j|^{2/3}$ and H\"older bound the final integral by
+$\frac32\log(L\epsilon_j^{2/3})$. Consequently
+\[
+ \boxed{\displaystyle
+ \max_{j\le n} M_j \ \ge\
+ \left(\frac{\sqrt{n|J|/B}}{L^{3/2}}\right)^{\omega/(1-\omega)} .}
+\]
+Indeed at least one of the first $n$ production norms is at most $\sqrt{B/(n|J|)}$. This gives a lower bound on complex growth in a fixed geometry. It places no lower bound on a measured production cross section without more information.
+
+\subsection*{Why the hypotheses matter}
+If poles accumulate at zero, $f_j(t)=1/(1+jt)$ has square-summable production on $I$, and every diagonal mixture continues along paths avoiding the accumulation point and poles. A negative endpoint can be chosen away from the poles. The common disk fails.
+
+If pole orders are unrestricted, take $f_j(t)=(1-t/a)^{-j}$ with $0<a<1$. Every mixture continues from $t>4$ to negative $t$ around a large semicircle within $|1-t/a|>1$. The common pole at $a$ has unbounded order. A single compensating polynomial does not exist.
+
+These examples only concern the reduced functional data. Neither is claimed to implement gravitational sewing. The next example retains common simple poles and fixed-spin high-energy decay, yet still escapes by losing crossing on the Hilbert completion.
+\newpage
+\section{A rational stress test with simple allowed poles}
+For integers $j\ge2$ put $n_j=\lceil j\log j\rceil$, $p_{jk}=H(j^4+k)$, and define a diagonal toy matrix by
+\[
+ f_j(t)=\frac{(1-t^2/j)^{n_j}}
+ {\prod_{k=1}^{2n_j+1}(1-t/p_{jk})}.
+\]
+Every component is real rational, has $f_j(0)=1$, has only simple possible poles in $S_H$, and decays at least as $1/t$ at fixed $j$ for large complex $t$. Substantial cancellations of physical couplings are not implied by these algebraic facts.
+
+On each compact set, for all sufficiently large $j$,
+\[
+ f_j(t)=j^{-t^2}\left(1+O_K((\log j)/j)\right).
+\]
+Indeed $n_j\log(1-t^2/j)=-t^2\log j+O_K((\log j)/j)$, and the denominator logarithm is $O_K(n_j/j^4)$. Thus production is square summable on each compact subinterval of $t>4$ avoiding poles. On real compact sets avoiding poles the tail is uniformly bounded, so all normalized diagonal mixtures are continuous at zero and have value one. For rapidly decreasing coefficient sequences the mixtures are meromorphic on the plane by normal convergence away from the possible poles. This includes a dense space of polarizations with arbitrarily many polynomial spin weights if the indices label spins growing linearly.
+
+\textbf{An explicit forbidden path.} Support $v$ on $j_m=2^{2^m}$ with $|v_{j_m}|^2=2^{-m}$, $m\ge1$. On the production side the mixture differs from
+\[
+ F(2^{-t^2}),\qquad F(z)=\sum_{m=1}^\infty 2^{-m}z^{2^m}
+\]
+by a function meromorphic in $\Re(t^2)>-1$. This follows from the compact error estimate and the lacunary indices. The unit circle is a natural boundary for $F$. At any dyadic root of unity $\zeta$, the radial derivative of $F(r\zeta)$ has a tail $\sum_m r^{2^m-1}$ diverging as $r\uparrow1$. These roots are dense. At every nonzero point of $\Re(t^2)=0$ the exponential change of variable is locally invertible. No analytic crossing of this boundary is possible, including at zero since a germ there contains nonzero boundary points. Positive and negative real points lie in different components of $\Re(t^2)>0$.
+
+This example rules out deriving Hilbert-space crossing from componentwise meromorphy, the common pole spectrum, componentwise power bounds, and inclusive finiteness alone. It supplies no mixed-channel residues, nonlinear unitarity, or graviton Ward identities. It is not a counterexample to uniqueness in a full gravitational S-matrix.
+\newpage
+\section{A separate test of the surplus five-point pole}
+In an earlier sphere-integral ansatz a five-point amplitude had a pole at $b=s_{23}=2$ on a real symmetric ray for $H>2$. The four-point elastic residue there is zero. A positive residue matrix cannot have a nonzero off-diagonal entry in that row. We now allow the five-point function to change. Here is an existence argument confined to \emph{massless} sewing.
+
+Let $K$ run over all ten external pairs, $s_K$ their squared energies, and set
+\[
+ d(x)=\prod_{p\in S_H}(1-x/p)e^{x/p},\quad
+ D=\prod_K s_K d(s_K),\quad E_5=\mathcal M^{\rm Ein}_5\prod_K s_K .
+\]
+The entire product converges and $d(0)=1$. In tensor variables $E_5$ has a polynomial representative by ordinary tree graphs. For a pair $I$ let $T_I$ be the three pairs among the other three legs. On the full complex massless cut $s_I=0$ their invariants sum to zero and form the four-point kinematics. Seek an entire numerator $N$ satisfying the on-shell Ward equations and
+\[
+ N\big|_{s_I=0}=
+ \left. E_5
+ \prod_{K\in T_I} d(-s_K)
+ \prod_{K\notin T_I,\ K\ne I}d(s_K)\right|_{s_I=0}.
+\]
+Dividing by $D/s_I$ gives Einstein sewing times exactly the four-point form factor. Use both complex three-point branches.
+
+\textbf{Existence.} Use polynomial null transverse polarization vectors twice per leg, with momentum conservation and on-shell relations. The equations modulo the homogeneous vanishing ideals of the respective physical loci are a finite linear polynomial matrix system $AX=Y$ with entire right side. Include multipliers for finite homogeneous ideal generators. Ward variations are $p_i\cdot\partial_{e_i}$ on fixed polarization degrees. Degree shifts make the system homogeneous in momenta block by block.
+
+Every homogeneous block has a polynomial solution. Indeed $B_4=stu A_H$ equals one on each massless divisor. Hence $(B_4-1)/(stu)$ is analytic at the origin on $s+t+u=0$. Each homogeneous polynomial times the helicity numerator is a local four-graviton vertex from two Weyl tensors of each chirality and contracted derivatives (each scalar product inserts a pair of derivatives). Covariantize, symmetrize, and add Einstein gravity. The resulting five-point graphs at each order have the required massless cuts and Ward identities. Multiplication by the formal expansion of $D$ clears propagators. This reasoning is formal so far.
+
+To obtain entire solutions, truncate $Y$ by complete shifted degrees. These polynomial truncations lie in the column module and tend locally uniformly to $Y$. At every point and for each finite jet the image is a closed finite-dimensional subspace. Thus the class of $Y$ in the analytic cokernel stalk belongs to every power of the maximal ideal times that finite module. Krull intersection makes it zero. The kernel sheaf of $A$ is coherent, so Cartan theorem B on complex affine space lifts $Y$ globally. Project to the required polarization degrees, Bose symmetry, compact Lorentz real form and reality. These preserve the covariant physical equations.
+\newpage
+Thus $\mathcal M_5=N/D$ has at most simple poles along the prescribed individual generic divisors. On the symmetric ray the pair values are $b$, $-b/3$ and $b/3$. At $b=2$ all denominators are nonzero for $H>2$. This avoids the surplus pole by changing the amplitude. Adding a regular contact term to a fixed function cannot change a nonzero residue.
+
+The argument leaves all massive residue tests open. The supplementary sewing notes describe a possible recursion for higher massless cuts. The contour and reflection results are independent of that recursion and of the existence argument on the preceding page.
+
+\section{Assessment and prior work}
+\textbf{What would invalidate the application?} A singular weak-coupling limit for inclusive rates, a spectrum accumulating at finite mass in mixed channels, extra long-range exchange, or crossing defined only for a dense test space can each invalidate a premise. Even a finite exact probability need not bound its leading perturbative coefficient uniformly in the number of states. Massless infrared effects at loop level lie outside the meromorphic argument.
+
+\textbf{What is potentially new?} The countable-chain argument extracts a common contour from state-dependent analytic continuation. The reflection argument uses only the finite components to close that contour. This yields a category statement about internal polarizations and a test for this particular spectrum. Priority has not been established. The underlying tension between universal charge and pair production is longstanding.
+
+\begin{itemize}
+\item S. Weinberg, \emph{Photons and gravitons in S-matrix theory}, Phys. Rev. 135 (1964) B1049, \href{https://doi.org/10.1103/PhysRev.135.B1049}{doi:10.1103/PhysRev.135.B1049}. Universal coupling is a physical input here.
+\item T. Banks and M. O'Loughlin, \ar{hep-th/9206055}, Sec.~4, and S. Giddings, \ar{hep-th/9304027}, Sec.~7. Remnant pair production and the gap between small-transfer and timelike information.
+\item R. Correa da Silva, L. Giorgetti and G. Lechner, \ar{2402.15763}, Example 2.2(d). The crossed identity in infinite dimensions exhibits a related operator obstruction at fixed algebraic data.
+\item C. Fewster, \ar{1601.06936}, Proposition 3.1(a). Nuclearity can directly constrain species in free-field models. We impose no such nuclearity criterion.
+\item C. de Rham et al., \ar{1706.02712}. Transversity and crossing kinematics for spinning particles. No uniform theorem for unbounded spin is imported here.
+\item W. Arendt and N. Nikolski, \href{https://doi.org/10.1007/s002090050008}{Vector-valued holomorphic functions revisited}. Background for the distinction between scalar and vector analyticity.
+\end{itemize}
+\textbf{Status.} A conditional mathematical result and a model diagnostic. The review files contain AI-assisted internal checks. There is no independent journal review or experimental evidence for a new gravitational sector.
+\end{document}

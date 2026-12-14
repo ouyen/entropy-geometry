@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{THE ONE-PARAMETER SATELLITE}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries The one-parameter Virasoro--Shapiro satellite\\[2pt] in four dimensions\par}
+\vspace{2mm}
+{\color{sea} All-level positivity, a six-point obstruction and the scope of tree sewing}
+\section*{Abstract}
+We give an analytic necessary and sufficient interval for four-dimensional partial-wave positivity of a known satellite deformation. The proof controls a subtraction between two open-string residue polynomials. At six points a specific supersymmetric collinear condition eliminates the whole deformation. Without that condition we give a separate, nonlocal perturbative construction of factorizing trees. Its rapidly growing entire vertices make this an existence argument for a weak tree problem, with no claim of high-energy boundedness, microscopic causality or quantum consistency.
+
+\section{Data and statement}
+Use $s+t+u=0$, positive squared masses in units of the first level, and
+\[
+ V_b=\prod_{q=s,t,u}\frac{\Gamma(b-q)}{\Gamma(b+q)},\qquad
+ G_\lambda=V_1\left(1+\lambda\frac{stu}{(1+s)(1+t)(1+u)}\right)
+ =(1+\lambda/2)V_1-(\lambda/2)V_2 .
+\]
+The scalar function is $A_\lambda=G_\lambda/(stu)$. The rational denominator only cancels zeros of $V_1$. Equivalently
+\[
+ A_\lambda=\frac{V_1}{stu}+\lambda\prod_{q=s,t,u}
+ \frac{\Gamma(1-q)}{\Gamma(2+q)} .
+\]
+This is the previously studied deformation with $\epsilon=-\lambda$ in the sign convention of the literature discussed in Section 8. We take
+$\mathcal M_{--++}=\kappa^2\langle12\rangle^4[34]^4 A_\lambda$, permutations thereof and no other four-graviton components. Define
+\[
+ R_n(z)=n^2\lim_{s\to n}(n-s)A_\lambda,\qquad z=1+2t/n .
+\]
+\textbf{Theorem.} All Legendre coefficients of $R_n$ for every integer $n\ge1$ are nonnegative exactly for
+\[
+ \boxed{-1\le\lambda\le 3/4.}
+\]
+This is also the interval for positive semidefinite physical four-graviton helicity residues. No finite scan is needed. Among even spins through the top of each scalar residue the zero at $n=2,J=0,\lambda=3/4$ is permitted. This result by itself imposes no requirements on four-point amplitudes with massive external particles.
+
+\textbf{Distinguish three tests.} At $\lambda=1/2$, for instance, the four-point test passes. The six-point identity of Section 4 fails. The unrestricted tree construction in Sections 5--7 can still reproduce these four-point data because it does not impose the symmetry projection responsible for that identity.
+\newpage
+\section{Projection and reduction}
+Let $C_N(A,z)=\prod_{i=0}^{N-1}(Az/2+i-(N-1)/2)/N!$ and take $C=C_{n-1}(n,z)$, $E=C_{n-3}(n,z)$ for $n\ge3$. The scalar residue at $\lambda=0$ is $C^2$ by gamma recurrence. With $\mu=\lambda n/(n+1)$, direct cancellation gives
+\[
+ C=\frac{n^2z^2-(n-2)^2}{4(n-1)(n-2)}E,\qquad
+ \boxed{R_n=C\left[(1+\mu)C-\frac{\mu}{n-2}E\right].} \tag{1}
+\]
+Indeed the multiplier on the cut is $1+\mu(z^2-1)/(z^2-(1-2/n)^2)$. Separately,
+\[
+ R_1=1+\lambda/2,\qquad R_2=\frac{3-4\lambda}{9}P_0+\frac{6+4\lambda}{9}P_2 .
+\]
+The second scalar wave bounds $\lambda$ from above. For large $n$ the highest wave requires $1+\lambda n/(n+1)\ge0$, giving the lower bound in the limit. By affinity it remains to prove sufficiency at the endpoints.
+
+\textbf{Projection formula.} We detail the free-scale version of the open-string double contour method of Arkani-Hamed et al. For $A>0$ and $0\le J\le N$ with $N-J$ even put $r=N+1-J$, $b=(1+A-N)/2$ and
+\[
+ L(x)=-\log(1-x),\quad H_b(x)=\frac{x}{L(x)(1-x)^b},\quad
+ U(x,y)=xy\frac{1/L(y)-1/L(x)}{x-y}.
+\]
+Expanding first in $y$, the Legendre coefficient is
+\[
+ [P_J]C_N(A,z)=\frac{2(2J+1)J!}{A^{J+1}}
+ [x^{N+1}y^J]H_b(x)H_b(y)U(x,y)^J(1-y/x)^{-r}. \tag{2}
+\]
+Opposite parities vanish. For verification start with the binomial residue
+\[
+ C_N=\operatorname{Res}_{w=0}\frac{e^{Azw/2}\,dw}{(2\sinh(w/2))^{N+1}} .
+\]
+For $a=Aw/2$, Rodrigues' formula gives the angular integral against $P_J$ as
+$a^J(1-\partial_a^2)^J[(e^a-e^{-a})/a]/(2^J J!)$. The two terms give equal residues by reflection. Use
+$(1-\partial_a^2)^J(e^a/a)=J! e^{-a}\partial_a^J(e^{2a}/a^{J+1})$.
+Move the derivatives onto the other factor by integration by parts in $w$ and extract its shifted Taylor coefficient at $w-v$. After removing the prefactor of (2) the iterated residue is
+\[
+ \operatorname{Res}_{w=0}\operatorname{Res}_{v=0}
+ \frac{e^{A(w+v)/2}(w-v)^J\,dw\,dv}
+ {(wv)^{J+1}(2\sinh((w-v)/2))^{N+1}},\qquad |v|\ll |w|.
+\]
+Set $w=L(x),v=L(y)$ and use $2\sinh((w-v)/2)=(x-y)/\sqrt{(1-x)(1-y)}$.
+\newpage
+\section{Uniform domination of the subtraction}
+The series $U$ has nonnegative coefficients and constant term 1 by the divided difference and $x/L(x)=\int_0^1(1-x)^v dv$, whose positive-degree coefficients are negative. Write $h_b(i)=[x^i]H_b(x)=\int_{b-1}^b(v)_i\,dv/i!$ with rising factorial and negative indices set to zero. Thus $H_1,H_2$ are positive and $h_2(i)$ is nondecreasing since $H_2=H_1/(1-x)$. Equation (2) makes $C,E$ Legendre-positive. Products preserve positivity by Legendre linearization. This proves the lower endpoint in (1).
+
+At $\lambda=3/4$ it suffices, except for a direct low-level check, to prove
+\[
+ [P_J]E\le K_n[P_J]C,\qquad K_n=(7n+4)(n-2)/(3n).
+\]
+For $J\le n-3$ of matching parity put $r=n-J\ge3$. Compare (2) for $C$ and $E$, removing one monomial $x^p y^q$ of the common nonnegative factor $U^J H_1(y)$ at a time. Put $a=J-q\ge0$, $D=n-p+a$. The contributions up to their common factor are
+\[
+ \binom{r+a-1}{a} h_1(D),\qquad
+ \sum_{i=0}^a\binom{r-3+a-i}{a-i}h_2(D-2-i)
+ \ \le\ \binom{r-2+a}{a} h_2(D-2).
+\]
+The latter is zero if $D<2$. Otherwise their ratio is bounded by
+\[
+ \frac{r-1}{r+a-1}\frac{h_2(D-2)}{h_1(D)}
+ \le\frac{n-1-a}{n-1}\frac{D(D-1)}{\mathbb E_D[v(v+D-1)]},
+ \qquad d\nu_D(v)\propto (1+v)_{D-2}\,dv,\quad 0\le v\le1 .
+\]
+Here $a\le J$ and the expectation ratio follows by factoring $(v)_D$. For $D\ge3$ the density relative to $\nu_3$ is increasing, hence the expectation is at least its $\nu_3$ value by nonnegative covariance. The first two moments of $\nu_3$ are $5/9,7/18$. Consequently
+\[
+ h_2(D-2)/h_1(D)\le18D(D-1)/(10D-3)\le2(D-1).
+\]
+For $D=2$ the ratio is $12/5$. Using $D\le n+a$ the full ratio is at most $2(n-1)$ since $(n-1-a)(n-1+a)\le(n-1)^2$. This suffices for $n\ge6$ as $K_n-2(n-1)=(n^2-4n-8)/(3n)>0$.
+
+For $n=5$, $K_5=39/5$. If $a\ge1$ the bound improves to $15/2$. Otherwise $D\le5$, with bound $360/47$ at 5 and at most 6 below. At $n=4$, $E=2z$, $C=(7P_1+8P_3)/15$, so $30/7<K_4$. At $n=3$ the bracket alone need not be positive. Direct expansion gives
+$R_3=17P_0/128+93P_2/224+405P_4/896$. This proves sufficiency.
+\newpage
+\section{Helicities and a six-point selection rule}
+In the physical helicity basis $(++,--,+-,-+)$ the angular residue after normalization by $\kappa^2 n^2$ is block diagonal. The first block is $R_n I_2$ and the second is $R_n d^4_{\ell\ell'}(\theta)$ for $\ell,\ell'=\pm4$ (helicity differences). This follows from the fourth powers of spinor products, yielding $\cos^8(\theta/2)$ and $\sin^8(\theta/2)$ in the second block. Since $P_j=d^j_{00}$, its spin-$J$ matrix is, up to a common positive normalization,
+\[
+ \sum_j [P_j]R_n\,
+ \langle j0,4\ell\mid J\ell\rangle
+ \langle j0,4\ell'\mid J\ell'\rangle .
+\]
+This is a sum of nonnegative multiples of outer products. The component ratio is $(-1)^J$ by even $j$. The first block is also necessary for positivity. There are finitely many required multiplets per mass, with $J\le2n+2$.
+
+\textbf{A stronger six-point problem.} Huang, Wan, Wang and Zhou obtain a collinear constraint under additional assumptions including maximal supersymmetry and a discrete symmetry in a scalar channel. In the conventions $B(x,y)=G_\lambda(x,y,-x-y)$ the required combination is
+\[
+ \begin{split}
+ \mathcal E={}&(x-y)B(x,y)B(x+y,z)+(y+z)B(y,z)B(x,y+z)\\
+ &-(x+z)B(x,z)B(y,x+z)=0 .
+ \end{split} \tag{3}
+\]
+The $V_1$ factors in the three products agree and are nonzero near zero. With $F=B/V_1$ and $X=x+y+z$, direct rational arithmetic gives
+\[
+ F(x,y)F(x+y,z)-F(y,z)F(x,y+z)
+ =\frac{\lambda(\lambda+2)xyz(x-z)X(X+y)}
+ {(1+x)(1+y)(1+z)(1-X)(1-(x+y)^2)(1-(y+z)^2)} .
+\]
+In (3) itself the first nonzero candidate along $(h,2h,3h)$ is
+\[
+ \mathcal E=1872\,\lambda(\lambda+2)h^7+O(h^8).
+\]
+Thus $\lambda=0,-2$ are necessary. Both solve the identity since $V_1,V_2$ separately have the multiplicative cocycle form. The second fails positivity already at $n=2$. Hence (3) plus positivity selects precisely $\lambda=0$.
+
+A universal exponential of odd-weight four-point sphere generators fails even earlier: the degree-six term of $\log G_\lambda$ is $-\lambda(\lambda+2)(stu)^2/2$, forbidden in that class. These restrictions cannot be imposed on an arbitrary pure-graviton tree by invoking factorization alone.
+\newpage
+\section{What can be sewn without the symmetry projection?}
+The following is a separate construction. It solves a weaker inverse problem than a string-like high-energy completion. Allow arbitrarily many auxiliary fields, entire momentum-dependent vertices and unrestricted complex-energy growth. Work with connected flat-space trees of fixed finite multiplicity. Seek crossing, on-shell diffeomorphism Ward identities, locally meromorphic continuation and ordinary residue factorization through the free physical states. This does not include assumptions about time evolution of nonlocal interactions, dispersion bounds, an interacting higher-spin constraint algebra on general backgrounds or loop amplitudes.
+
+\textbf{Why a naive linear combination is insufficient.} Suppose two formal massless tree families $\mathcal V,\mathcal W$ have identical three-point data and respective four-point factors $V_1,V_2$. For weights $a=1+\lambda/2$, $b=-\lambda/2$, the combination $a\mathcal V+b\mathcal W$ respects massless five-point cuts since these are $3\times4$. At six points, on a $4\times4$ cut its residue minus the required residue is
+\[
+ ab\sum_{\mathrm{states}}(\mathcal V_L-\mathcal W_L)
+                            (\mathcal V_R-\mathcal W_R).
+\]
+A contact term cannot change this expression. We instead sew the actual positive three-point couplings and allow the exchange diagrams themselves to change.
+
+\textbf{Free fields.} For each $n,J$ introduce enough real massive multiplets for the positive matrices of Section 4. The following supplies polynomial-numerator propagators with one physical pole and permits auxiliary components. A scalar is immediate. For $J\ge1$ take the free five-dimensional Fronsdal system at nonzero fifth momentum $M=\sqrt n$. This is a device for the flat quadratic action, not a five-dimensional interacting theory. The double-traceless field has generating variable $(y,y_5)$ and gauge generator $K=(p\cdot y+M y_5)$ acting on a traceless rank-$(J-1)$ parameter, up to Fourier conventions. Denote the kinetic matrix by $F$.
+
+Polynomial division of the field in $y_5$ by $p\cdot y+M y_5$, followed by the algebraic traceless projection of the quotient, gives a four-dimensional covariant polynomial map $b$ with $bK=1$. Only powers of the nonzero mass are divided out. Set $P=1-Kb$. Pair opposite Fourier modes with real structure, or take the reflection-even real sector in the fifth direction (components with an odd number of fifth indices have a sine profile). Use the corresponding real action. With nondegenerate real symmetric Lorentz-invariant parameter metric $B$ take as an ordinary massive kinetic operator
+\[
+ F+b^\dagger B b,\qquad
+ (F+b^\dagger B b)^{-1}=P D_{\rm dD}P^\dagger+K B^{-1}K^\dagger .
+\]
+Here $D_{\rm dD}$ is the free de Donder propagator. Indeed $FK=0$, $bP=0$, and $F D_{\rm dD}j=j$ for $K^\dagger j=0$, which holds for $j=P^\dagger v$. Multiplication gives $P^\dagger+b^\dagger K^\dagger=1$. The free Fronsdal conserved-source residue is the transverse traceless positive spin-$J$ sum in three transverse dimensions. Thus this inverse has only that pole for arbitrary sources. The second term is polynomial. Here $\dagger$ is the formal adjoint reversing momentum. See Appendix A for the projector check.
+\newpage
+\section{Choosing vertices and controlling the infinite tower}
+Minimally covariantize each real four-dimensional quadratic system, retaining algebraic trace constraints, for instance in tangent indices. Include Einstein gravity. All resulting vertices containing massive fields are diagonal in the species and quadratic in that field. Add only linear massive sources of the schematic form
+\[
+ \int\sqrt{-g}\,(\mathcal F_n(-\nabla^2)X)\cdot\mathcal J(W,\nabla W,\ldots),
+ \qquad \mathcal F_n(y)=\exp[a_n(y/n-1)],\qquad a_n>0 ,
+\]
+where the plane-wave eigenvalue of $-\partial^2$ is $p^2$. Each source contains two Weyl tensors, so it changes no quadratic term. At the pole $\mathcal F_n(n)=1$. Use the rank-$J$ four-dimensional tensor component projected against a spin-$J$ polarization, which has the usual transverse traceless representative in the chosen free system.
+
+\textbf{On-shell couplings.} In the rest frame of the exchanged particle let $q=k_1-k_2$. Equal-helicity sources are the same-chirality Weyl contraction times $q^{\otimes J}$, implemented by relative derivatives and symmetrization. They are nonzero for even $J$, have magnetic projection zero and supply the unique two-body angular structure for this helicity pair. Use two identical real copies for the real and imaginary parts of the chiral current with equal strengths. This realizes orthogonal equal-helicity production vectors and cancels four-of-one-chirality exchanges even off the massive pole.
+
+For the mixed pair use the symmetric trace-free rank-four current
+$W_{\alpha_1\ldots\alpha_4}\bar W_{\dot\alpha_1\ldots\dot\alpha_4}$ with vector indices formed by pairing dotted and undotted indices. Append $J-4$ relative derivatives for $J\ge4$ and symmetrize. Complex conjugation interchanges the two chiral slots, so take the real combination with an extra $i$ for odd relative derivative count in position space. The transverse highest-weight rank-four component is nonzero. Coupling it to the axial momentum factors has nonzero projection onto maximal spin $4+(J-4)$, with magnetic label $\pm4$. Interchange fixes the relative sign $(-1)^J$ in the helicity convention of Section 4. The required mixed block has exactly this rank-one direction. Choose magnitudes by taking the square root of each positive partial-wave weight divided by the corresponding unit-current amplitude modulus, including the common kinematic normalization. Zero weights need no particle. Thus the on-shell exchanges reproduce every massive residue. No mixed source is assigned to an equal-pair copy.
+
+\textbf{Damping.} For each fixed external multiplicity and compact momentum set, metric variations of $\mathcal F_n$ of fixed order have uniform suppression at large $n$. To see this, use the ordered Duhamel formula for an exponential. Each term is a simplex integral of free exponentials separated by insertions of variations of $-\nabla^2$. The intermediate momenta are sums of finitely many external momenta. The exponent is
+\[
+ a_n\left(-1+\sum_i \tau_i p_i^2/n\right),\qquad
+ \tau_i\ge0,\quad \sum_i\tau_i=1 .
+\]
+Its real part is at most $-a_n/2$ for sufficiently large $n$ on that compact set. Insertions cost a fixed power of $a_n$ times finite, possibly very large, species-dependent constants.
+\newpage
+\textbf{Choice of $a_n$.} In a tree every unfixed massive label runs on a chain ending at two linear sources. Internal quadratic vertices cannot change the label and a cycle would be a loop. A chain reaching an external massive state has a fixed label. Before contracting different chains, bound their tensor components in a norm controlling the contractions, including component counts. For fixed multiplicity the number of vertices is bounded because interaction valences are at least three. Internal momentum sums do not depend on other unfixed labels.
+
+Exhaust momenta and multiplicities by countably many bounded tests. For example, at test $l$ take at most $l$ external legs with each component bounded by $l$, and bound all admissible chains using the corresponding momentum sums. For each $n$ take a growing finite prefix of tests for which all these sums obey $|p_i^2|\le n/2$ (one may grow the prefix as a sufficiently small multiple of $n^{1/4}$). For that finite list choose $a_n$ large enough to bound the sum of the norms of all free-label chains at level $n$ by $2^{-n}$ in each test. This is possible by the two exponential factors and finite multiplicity at a level. The construction is independent of the eventual four-graviton contact since it bounds amputated chains. Independent chain sums then converge absolutely and locally normally. Finitely many low levels are treated as ordinary rational poles.
+
+\section{Exact matching and five- and six-point cuts}
+Subtract the Einstein tree and the convergent massive exchanges from the prescribed four-graviton amplitude. The remainder has no physical poles: massless residues are Einstein since $G_\lambda(s,0)=1$ generically, and all massive residues were matched. Four-linear source amplitudes have no polarization denominators in on-shell Weyl variables. Only the two-minus two-plus component and permutations remain.
+
+\textbf{Entire contact.} For clarity, the scalar coefficient multiplying $\langle12\rangle^4[34]^4$ can be read on a global polynomial spinor section. Take undotted spinors $(1,0),(0,1),(A,C),(1,1)$ and set dotted spinors 3 and 4 to the standard basis. Solve for dotted 1 and 2 by momentum conservation. With $s=\langle12\rangle[21]$, $t=\langle13\rangle[31]$ one gets $s=C-A$, $t=-C$, and $\langle12\rangle=[34]=1$. This section covers every complex $(s,t)$. On generic kinematics the helicity ratio is an invariant function of $s,t$, since four momenta with their sum zero have no independent parity-odd invariant. Thus evaluation on the section yields the desired entire coefficient, with codimension-two intersections removable. Restore the universal spinor factor and extend by uniqueness.
+
+Expand that coefficient as an entire Taylor series in $s,t$. Use the two chiral Weyl pairs and insert contracted covariant derivatives on labeled slots to generate the scalar products. Symmetrize and take the real structure. The four-linear vertex matches the remainder, with no new propagator. For any fixed additional graviton count, the degree-$d$ vertex on a compact set costs at most $C^{d+1}(1+d)^c$ for constants depending on that count and compact set. Indeed only finitely many derivative or metric slots can be varied, their placements are polynomial in $d$, and each unvaried derivative acts on a partial momentum sum. Connection terms on derivative indices cost at most another polynomial for fixed variation count. Entire Taylor convergence absorbs this growth.
+\newpage
+\textbf{Cut verification.} At finite species cutoff and finite derivative truncation the covariant action gives ordinary tree Ward identities. First take entire-vertex limits at fixed species count, then remove the species cutoff. Normal convergence on compact sets off the poles preserves the identities. Residues can be extracted by small contours at generic cut kinematics, so limits commute with cutting. The physical free projector handles massive cuts, and the gravitational Ward identity removes the gauge parts on a massless cut. In the $m-P^2$ convention the required relations, up to the common phase convention, are
+\[
+ \begin{aligned}
+ \operatorname{Res}_{m}\mathcal M_5^{(2|3)}
+    &=\sum_\alpha \mathcal M_3^\alpha\mathcal M_4^{\bar\alpha},\\
+ \operatorname{Res}_{m}\mathcal M_6^{(2|4)}
+    &=\sum_\alpha \mathcal M_3^\alpha\mathcal M_5^{\bar\alpha},\\
+ \operatorname{Res}_{m}\mathcal M_6^{(3|3)}
+    &=\sum_\alpha \mathcal M_4^\alpha\mathcal M_4^{\bar\alpha}.
+ \end{aligned}
+\]
+Here $\operatorname{Res}_{m}$ denotes multiplication by $m-P^2$ and restriction to the pole. The lower amplitudes with a massive leg are those from the same rules. All rearrangements of legs are included. For real conjugate kinematics away from other poles the joint residue on two- and three-particle states is the Gram matrix of these same production vectors. Compatible repeated cuts follow by iterating the finite tree operation before taking limits. Complex momenta give analytic sewing only. This argument supplies an existence prescription, not a compact closed form for the higher amplitudes.
+
+\textbf{Cost of this construction.} The damping guarantees convergence on bounded momentum sets only. The vertices are nonlocal in spacetime. They can grow exponentially in complex or timelike directions, and nothing guarantees a common perturbative energy range across the tower. We have not proved a Lorentzian causal prescription for the infinite-derivative action, loop unitarity, stability of interacting higher-spin constraints, a worldsheet description or ultraviolet completeness. The construction is meant solely as a countertest to a claim based on meromorphic tree residues and Ward identities without any further high-energy or symmetry requirements.
+
+\section{Literature and priority}
+The four-point deformation is known. Arkani-Hamed, Huang and Huang, \ar{2012.15849}, Eqs.~(12.5)--(12.6), discuss the negative-$\lambda$ range. See also H\"aring and Zhiboedov, \ar{2311.13631}, after Eq.~(3.4). Albert, Knop and Rastelli, \ar{2406.12959}, Eq.~(4.11) and Fig.~11, give a ten-dimensional numerical comparison. The double contour is adapted from \ar{2201.11575}. The six-point constraint is from Huang et al., \ar{2610.02124}, Sec.~4, with a related low-energy relation in \ar{2607.14230}. For the free tensor system see Fronsdal, Phys. Rev. D 18 (1978) 3624.
+
+The main candidate for a new result is the four-dimensional positive-$\lambda$ all-level bound in Sections 2--3. Priority is unconfirmed. The tree construction is a separate research proposal requiring independent scrutiny. No external peer review or experimental evidence is claimed.
+\newpage
+\appendix
+\section{Free projector and some explicit checks}
+\textbf{A subtlety in the massive propagator.} The Fronsdal gauge parameter is traceless. Consequently $K^\dagger j=0$ only requires the traceless part of the divergence to vanish. Here is a check that this weak condition suffices. The gauge-fixed free de Donder kinetic operator is the wave operator times an invertible algebraic trace reversal on double-traceless fields. Applying $K^\dagger$ to the gauge-fixed equation for a weakly conserved source sets the de Donder function to zero off shell, since its gauge variation on a traceless parameter is the wave operator. Thus $F D_{\rm dD} P^\dagger=P^\dagger$ off shell. The only denominator in $D_{\rm dD}$ is the simple physical wave pole.
+
+On the five-dimensional null momentum take auxiliary light-cone coordinates $w,v$ with $K=w$, momentum divergence $\partial_v$ and trace $\mathcal T=2\partial_w\partial_v+\Delta_\perp$ (signed transverse Laplacian). Set $\mathcal D=\partial_v-w\mathcal T/2$. For
+$\phi=\operatorname{Res}D_{\rm dD}P^\dagger j$, the free equation $F\phi=0$ on shell gives $w\mathcal D\phi=0$ after undoing the algebraic trace reversal. Expand $\phi=\phi_0(v,y_\perp)+w\phi_1+\cdots$. The first two powers of $w$ give
+\[
+ \partial_v\phi_0=0,\qquad \Delta_\perp\phi_0=0.
+\]
+Write $\phi=\phi_0+w\xi$. Since $\mathcal D(w\xi)=-w^2\mathcal T\xi/2$, the remainder is pure gauge with traceless parameter. In the massive four-dimensional rest frame the three transverse directions can be taken purely spatial, so $b\phi_0=0$. The left projection removes precisely the gauge remainder. The projected residue has image in the physical transverse traceless space and is symmetric. Its normalization follows by restricting the quadratic form to transverse traceless fields: $b$ annihilates them identically along the rest-frame energy line, and $F$ there is the canonically normalized scalar wave operator per component. Thus each physical polarization has unit positive residue with the chosen kinetic sign.
+
+\textbf{Symbolic checks.} The supplied script verifies (1) and the two small endpoint decompositions, tests the expectation inequality at small $D$, and clears the exact rational identity of Section 4. On the ray used there, after dividing by the common gamma-function product, the residual is exactly
+\[
+ \frac{144 h^7\lambda(\lambda+2)(13-145h^2)}
+ {(1+h)(1+2h)(1+3h)(1-6h)(1-9h^2)(1-16h^2)(1-25h^2)}.
+\]
+The symbolic tests complement the analytic proof. They are not numerical evidence for a microscopic theory. The nonlocal sewing argument defines a family of choices of off-shell vertices and contact terms. It gives no uniquely predicted five- or six-particle cross sections.
+\end{document}

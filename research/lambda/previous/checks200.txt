@@ -1,0 +1,7 @@
+zero 2 0 3 4
+passed through 10 coefficients including level 1: 55
+passed through 30 coefficients including level 1: 465
+passed through 80 coefficients including level 1: 3240
+passed through 120 coefficients including level 1: 7260
+passed through 200 coefficients including level 1: 20100
+paired-pole residue checks passed, m=1..60

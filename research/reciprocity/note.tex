@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{SPECTRAL RIGIDITY}}\fancyhead[R]{\small Research draft \quad 13 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+{\LARGE\bfseries From high-spin tails to the closed-string spectrum\par}
+\vspace{3mm}
+{\color{sea} A conditional rigidity theorem at four points \quad / \quad Working note}
+\section*{The result}
+Can an arbitrarily long string-like interval of a spectrum occur far above an irregular low-energy sector? We give a negative answer for a class of reciprocal four-point trees. Here a string-like interval means consecutive mass levels whose residues pass a specified spin-summability test. Their location is immaterial. No spin cutoff is imposed.
+
+Write $u=-s-t$, and factor out the massless amplitude so that the scalar function is $A=F/(stu)$ with $F(0,t)=1$. Work in units of the lowest massive squared mass. Assume
+\begin{enumerate}
+\item $F$ is crossing symmetric and meromorphic on the complex $(s,t)$ plane. Its only polar divisors are simple poles on $q=m$ for $q=s,t,u$, with $m$ in a nonempty locally finite positive set $S$ starting at 1. Assume the exact identity
+\[
+ F(s,t)F(-s,-t)=1 .
+\]
+Equivalently the analytic germ of $\log F$ at zero has no terms of even total degree. This is a substantive assumption on infinitely many EFT couplings.
+\item At each $m\in S$ the scalar residue of $A$, divided by its forward value, has a convergent expansion on the physical interval
+\[
+ R_m(t)=\sum_{J\ {\rm even}} a_{mJ}P_J(1+2t/m),\qquad
+ a_{mJ}\ge0,\qquad\sum_J a_{mJ}=1 .
+\]
+This is the four-dimensional scalar partial-wave condition. Multiplication by $s^4$ leaves the normalized residue unchanged.
+\item For each fixed real $-1/4<t<0$, $F$ grows at most polynomially in complex $s$ outside radius $1/8$ disks about its $s$- and $u$-channel poles. Only the amplitude reconstruction uses this condition.
+\end{enumerate}
+Call a level regular for this test if
+\[
+ B_m=\sum_J a_{mJ}P_J(1+2/m)<\infty .
+\]
+\textbf{Theorem.} There are arbitrarily long runs of consecutive regular levels if and only if
+\begin{equation}
+ S=\{1,2,3,\ldots\},\qquad F(s,t)=\prod_{q=s,t,u}\frac{\Gamma(1-q)}{\Gamma(1+q)} .
+\end{equation}
+Even a single run of $L$ regular levels forces $1,\ldots,L$ into the low spectrum. The statement refers to labels ordered by mass, with no prior lattice assumption. The threshold in $B_m$ depends on the tested mass, and detecting convergence requires an infinite spin limit.
+\newpage
+\section{The residue detects translated levels}
+Reciprocity fixes the entire zero divisor as the reflection of the pole divisor. There is no freedom to add a zero without adding a reflected pole. At $s=m$ and positive $t$, the candidate zeros of $R_m$ lie at $t=p-m$ for $p\in S$, $p>m$. The candidate poles lie at $t=p\in S$. Each has order one before cancellation. Indeed one can divide out the local linear factors in two complex variables to leave a holomorphic unit, then take the residue. At $t=0$ the reflected zero from $u=-m$ cancels the massless denominator. Crossing pairs each remaining singularity with its image at $-m-t$.
+
+Put
+\[
+ d_m=\min\{p\in S:m+p\notin S\},\qquad\min\varnothing=\infty .
+\]
+The first uncancelled positive pole of $R_m$ is at $d_m$. For $0\le t<d_m$,
+\begin{equation}
+ R_m(t)\ge R_m(0)=1 .
+\end{equation}
+To justify continuation of the partial waves, set $z=1+2t/m$. The nearest poles in this variable are at $\pm(1+2d_m/m)$. For any Bernstein ellipse with smaller semimajor axis the residue is analytic on its closure. The Legendre series converges locally uniformly in the open limiting ellipse. Indeed uniform polynomial approximation on $[-1,1]$ at rate $O(\rho^{-J})$ follows by truncating the Laurent expansion under $z=(w+w^{-1})/2$ on a smaller ellipse of parameter $\rho$. Orthogonality then bounds $a_{mJ}$ by $O(J\rho^{-J})$, and $P_J(z)$ grows at most like the inner ellipse parameter to power $J$ by its integral formula. This argument applies on every finite ellipse when $d_m=\infty$. Nonnegative coefficients and $P_J(z)\ge1$ for $z\ge1$ give (2).
+
+At a pole $d_m=1$, the positive series diverges as $t\uparrow1$ and monotone convergence gives $B_m=\infty$. Otherwise the series is analytic there. Thus
+\begin{equation}
+ \boxed{ B_m<\infty\quad\Longleftrightarrow\quad m+1\in S .}
+\end{equation}
+More generally, the convergence threshold of the weighted spin sum is exactly $d_m$. In particular no two masses squared differ by less than one. Otherwise the smaller level has a zero before its first possible positive pole, violating (2). The spacing consequence is known [3].
+
+The finite sum condition in (3) allows infinitely many spins. For instance, the finite products with $S=\{1,\ldots,N\}$ in [1,3] give $d_m=N+1-m$. All rows with $m<N$ pass the test even though their residues have poles at finite positive transfer.
+\newpage
+\section{How an infrared defect recurs in the ultraviolet}
+Assume $K+1$ is the first missing positive integer. Then $K\ge1$ and $1,\ldots,K$ occur. By spacing there is no additional level in $(0,K+1]$. If $K+1$ consecutive levels pass (3), their first member $m$ starts a ladder
+\[
+ m,\ m+1,\ \ldots,\ m+K+1 .
+\]
+At the row $m$, all poles at $1,\ldots,K$ cancel. At $K+1$ there is a zero from $m+K+1$ with no pole to cancel it. This contradicts (2). Hence every block of $K+1$ consecutive levels contains a divergent $B_m$. In an infinite spectrum their lower counting fraction is at least $1/(K+1)$. This is a density of failures of the spin test, not a bound separating the mean mass spacing from one. If there is no missing integer, spacing excludes all extra levels. This proves the spectral assertion and its finite-run version.
+
+\textbf{Reconstructing the amplitude.} Let $V$ denote the Gamma product in (1). For the integer spectrum $F/V$ is entire and zero-free, since all divisors cancel. At fixed $-1/4<t<0$, reflection gives
+\[
+ V=\frac{\Gamma(1-t)}{\Gamma(1+t)}
+ \frac{\sin\pi(s+t)}{\sin\pi s}
+ \frac{\Gamma(s+t)\Gamma(1+s+t)}{\Gamma(s)\Gamma(1+s)} .
+\]
+For large modulus in the half-plane $\Re s\ge0$, the Gamma ratio has modulus comparable to $|s|^{2t}$ by uniform Stirling asymptotics. The sine ratio is bounded above and below away from fixed small disks about both its poles and zeros. The other half-plane follows by interchanging $s,u$ (the two right half-planes cover the plane since $t<0$). If disks overlap, take boundaries of their union, whose connected components at large modulus have bounded diameter. The polynomial bound on $F/V$ extends inside by the maximum principle. A zero-free polynomial is constant, and the normalization fixes it to one. Continuation in $t$ proves (1). The converse follows immediately from (3).
+
+\textbf{Why a growth assumption matters.} Multiplication by
+\[
+ \exp\!\big[c\sin(\pi s)\sin(\pi t)\sin(\pi u)\big],\qquad c\in\mathbb R\setminus\{0\},
+\]
+preserves crossing, reciprocity, the full spectrum and every massive residue of $V$. It changes the analytic germ and violates the growth hypothesis. Thus even exact knowledge of all the spin data alone cannot fix the contact terms.
+\newpage
+\section{Low-energy control before reaching the limit}
+Under the three assumptions one can reconstruct the canonical product for any allowed $S$ directly. Define
+\[
+ V_S=\prod_{p\in S}\prod_{q=s,t,u}\frac{p+q}{p-q}.
+\]
+Normal convergence away from divisors follows by cancellation of the linear term in each logarithm and $\sum p^{-3}<\infty$ by spacing. The quotient $F/V_S$ is entire and zero-free. Here are details for the growth step, avoiding a spectral measure assumption.
+
+Fix $-1/4<t<0$ and put $r=|s|\gg1$. For $p>4r$, pair $s$ and $u=-s-t$ using $f_p(v)=\log[(p+v)/(p-v)]$. Subtraction of $2v/p$ leaves derivative $2v^2/[p(p^2-v^2)]$, so $f_p(s)-f_p(s+t)+f_p(t)=O_t(r^2/p^3)$. Its tail sums to $O_t(1)$. For $p\le4r$ the absolute log modulus of the block is bounded by
+\[
+ C_t\left(p^{-1}+(1+|s-p|)^{-1}+(1+|s+p|)^{-1}\right)
+\]
+outside disks of radius $1/8$ about $\pm p,-t\pm p$. This follows by comparing each distance with its translate by $t$ using the ratio of the larger to the smaller. Summation gives $O_t(\log r)$ by spacing. Disk clusters have uniformly bounded diameter. As on the preceding page the maximum principle and normalization now give $F=V_S$.
+
+Write $Z_j(S)=\sum_{p\in S}p^{-j}$. In the low-energy domain the logarithm is
+\[
+ \log F=2\sum_{j\ge3,\ {\rm odd}}\frac{Z_j(S)}j(s^j+t^j+u^j).
+\]
+A run of length $L\ge1$ therefore implies the simultaneous bounds
+\begin{equation}
+ \boxed{0\le\zeta(j)-Z_j(S)\le\zeta(j)-\sum_{n=1}^L n^{-j}
+ \le\frac{L^{1-j}}{j-1}.}
+\end{equation}
+The upper spectral estimate uses $p_n\ge n$. The lower estimate uses the forced initial segment. For $L=10$ the errors at $j=3,5,7$ are at most $0.005$, $0.000025$ and $1.67\times10^{-7}$. No independence of numerical zeta values is used. In particular this result is compatible with, but does not require, the December 2026 OpenAI preprint on odd zeta values.
+
+The prefactor $F$ uses a convention in which massive poles occur at positive $s$. Reversing all Mandelstam signs inverts the product. Neither the reciprocity assumption nor the scalar positivity condition has been derived here for general quantum gravity.
+\newpage
+\section{Which individual levels can have finitely many spins?}
+A related arithmetic structure follows without assuming that the lowest massive level has finite spin support. For $m\in S$ the following are equivalent under our assumptions:
+\begin{enumerate}
+\item $R_m$ is a polynomial in $t$.
+\item $d_m=\infty$.
+\item $S\cap(m,\infty)=m+S$.
+\end{enumerate}
+Indeed a polynomial has no positive poles. When $d_m=\infty$, the inclusion $m+S\subset S$ holds and (2) excludes every unpaired positive zero, giving the reverse inclusion above $m$. For the last implication write $B=S\cap(0,m]$. The spectrum is the disjoint union of $b+m\mathbb Z_{\ge0}$ over $b\in B$. In a residue of the product $V_S$, the $t$-dependent factors before forward normalization are proportional to
+\[
+ \frac1{t(-m-t)}
+ \prod_{p\in S}\frac{(p+t)(p-m-t)}{(p-t)(p+m+t)}.
+\]
+Here the $s$-dependent constants must be removed by normalizing each block at the same reference transfer before taking the infinite limit. Along each progression, the product through $p=b+Nm$ telescopes to
+\[
+ \frac{(b+t)(b-m-t)}{(b+(N+1)m+t)(b+Nm-t)} .
+\]
+Taking ratios to a fixed nonsingular transfer makes the terminal factors tend to one. The factors from $b=m$ cancel the massless denominator. Consequently
+\begin{equation}
+ R_m(t)=\prod_{b\in B,\ b<m}\frac{(b+t)(b-m-t)}{b(b-m)} .
+\end{equation}
+If $m$ is the $k$th level, its highest scalar partial wave is exactly $2(k-1)$.
+
+\textbf{Corollary.} The finite-spin levels are either absent or precisely the positive integer multiples of a least period $h$. To see this, adjoin zero to $S$. A period $m$ means membership of every $x\ge0$ agrees with that of $x+m$. Sums and positive differences of periods are periods. Local finiteness and Euclidean division give the claim. Since $h$ is itself a mass level, the spectrum repeats a finite block. This is a necessary structure. Positivity of arbitrary repeated blocks has not been proved.
+
+For example, finite spin at the first level gives $h=1$ and recovers the known uniqueness argument [1,2]. More generally two finite-spin levels with coprime \emph{ordinal indices} force the first level to have finite spin, because the index of $nh$ is $n$ times the index of $h$. This conclusion does not require prior knowledge of the masses.
+\newpage
+\newpage
+\section{An arithmetic consequence of a single finite-spin level}
+Let $h$ be a period, measured in units of the lowest squared mass. With $B=S\cap(0,h]$, every odd coefficient of the logarithm has a common finite description
+\begin{equation}
+ \boxed{Z_j(S)=h^{-j}\sum_{b\in B}\zeta(j,b/h),\qquad j=3,5,7,\ldots .}
+\end{equation}
+Here $\zeta(j,x)=\sum_{n\ge0}(n+x)^{-j}$ is the Hurwitz zeta function. This follows by summing the progressions forced by the residue. The same finite block determines all the coefficients and all the finite-spin polynomials in (5). There is no need to postulate a special-function ansatz for the low-energy expansion.
+
+If all $b/h$ are rational with common denominator $q$, define $D=\{qb/h:b\in B\}\subseteq\{1,\ldots,q\}$. One has
+\[
+ Z_j(S)=(q/h)^j\sum_{a\in D}\sum_{n\ge1,\ n\equiv a\bmod q} n^{-j}.
+\]
+Writing $g=\gcd(a,q)$, $Q=q/g$, each inner sum equals
+\[
+ \frac{g^{-j}}{\varphi(Q)}\sum_{\chi\bmod Q}
+ \overline{\chi(a/g)}L(j,\chi)
+\]
+by character orthogonality, with the trivial series $\zeta(j)$ for $Q=1$. Thus rational repeated blocks restrict the allowed coefficients to a common finite list of Dirichlet characters. Rational offsets are an extra hypothesis. Neither rationality nor the existence of a unitary nontrivial block follows from the classification.
+
+\textbf{Illustrative arithmetic.} Take $h=3$, $B=\{1,3\}$. The candidate sequence omits integers congruent to two modulo three. For $\chi_3$ with values $0,1,-1$ on $0,1,2$ respectively,
+\[
+ Z_j=\tfrac12\left[(1+3^{-j})\zeta(j)+L(j,\chi_3)\right].
+\]
+The squared mass in gap units, $m=3$, is the second entry of this sequence. It has $R_3=(1+t)(2+t)/2$. In terms of $z=1+2t/3$ this is $(9z^2-1)/8=(1+3P_2(z))/4$. Positivity of this one row is insufficient to certify the whole tower.
+
+\textbf{Open classification problem.} Which finite blocks satisfy partial-wave positivity at every mass? A proof excluding all nontrivial periods would strengthen the uniqueness theorem to one finite-spin level at any index. A positive nontrivial block would instead give a precise arithmetic alternative at four points. Neither outcome is assumed in this note.
+\newpage
+\section{A family with certified rows of infinite spin}
+Consider $H\ge2$ and the proposed spectrum $S_H=\{1,H,1+H,2H,\ldots\}$, consisting of two progressions $1+nH$ and $(n+1)H$ for $n\ge0$. Define $F$ by the canonical product. The arithmetic example on the preceding page is $H=3$. For any level $m$ put $z=1+2t/m$ and
+\[
+ D_m(z)=\prod_{p\in S_H,\ p<m}\frac{m^2 z^2-(m-2p)^2}{m^2-(m-2p)^2}.
+\]
+At $m=kH$ this is the entire normalized residue by (5). At $m=1+kH$ there is a remaining factor. Write $x(v)=1+2v/m$, $a_n=1+nH$, $b_n=H-1+nH$. Then
+\[
+ R_m(t)=D_m(z)\prod_{n\ge0}
+ \frac{1-z^2/x(b_n)^2}{1-z^2/x(a_n)^2}
+ \frac{1-1/x(a_n)^2}{1-1/x(b_n)^2}.
+\]
+To see this, split the residue product at $p=m$. Each $p<m$ supplies the displayed quadratic numerator of $D_m$. The $p=m$ numerator cancels the massless denominators. The remaining positive-transfer zeros are at $S_H\cap(m,\infty)-m$ and the poles are at $S_H$, with their reflected partners. Cancel the common progression $H,2H,\ldots$. Regrouping in normalized quadratic factors is valid since each differs from one by $O(p^{-2})$ uniformly on compact sets for large $p$.
+
+Since $b_n\ge a_n$, each ratio has a power expansion in $z^2$ with nonnegative coefficients, converging uniformly on $[-1,1]$. Multiplication by $z$ preserves nonnegative Legendre coefficients by the three-term recurrence. Thus positivity of $D_m$ suffices for the full row, including infinitely many spins. Uniform convergence passes positivity to the limit by integration. For $H>2$ the first pole of this row is at $t=1$, so the weighted sum diverges. The other rows are finite. A fully positive example would saturate the recurrence bound for $K=1$.
+
+\textbf{Finite computation, all spins per tested row.} For $H=5/2,3,7/2,4$ the first 80 mass levels of each candidate pass this sufficient test, including 40 rows of infinite spin per candidate. The script \texttt{block.py} applies $(2j+1)zP_j=(j+1)P_{j+1}+jP_{j-1}$ twice per quadratic with exact integer arithmetic, rescaling only by positive constants. The degree never exceeds 158. At $m=H$ the constant coefficient has the sign of $1/3-(1-2/H)^2$, excluding $H>3+\sqrt3$, including the negative control $H=5$. The next page certifies an interval at these same levels. This is a scalar tree test and does not establish a unitary ultraviolet theory.
+\newpage
+\section{Exact certificate for a continuous interval}
+The four sample values on the preceding page admit a common strengthening. For every real $2\le H\le4$ the first 80 levels of $S_H$ have nonnegative Legendre coefficients at every spin. The proof of the finite polynomial step is computer-assisted.
+
+Set $H=(4+4v)/(1+2v)$ for $v\ge0$ and include the limit $v\to\infty$. Multiply masses squared by $1+2v$. The ordered list of scaled levels is now
+\[
+ M_{2i+1}=4i+1+(4i+2)v,\quad M_{2i+2}=4(i+1)(1+v),\qquad i\ge0 .
+\]
+For index $n$ drop the positive normalization at $z=1$ and form
+\[
+ \prod_{i<n}\big[M_n^2 z^2-(M_n-2M_i)^2\big]
+ =\sum_{j=0}^{n-1}\sum_{k=0}^{2n-2} c_{njk} v^k P_{2j}(z).
+\]
+The script \texttt{interval.py} verifies $c_{njk}>0$ for every displayed coefficient for $1\le n\le80$. This covers both endpoints by the constant and leading coefficients. The number checked is $\sum_{n=1}^{80} n(2n-1)=344520$. No interpolation or finite sampling of the interval is used.
+
+\textbf{Reproduction algorithm.} Start with the unit polynomial. To multiply by $z$, send each coefficient of $P_j$ to its two neighbors with weights $(j+1)/(2j+1)$ and $j/(2j+1)$, dropping the second at zero. Iterate twice, keeping common positive denominator factors. Convolve each row with the three integer coefficients of $M_n^2$ and subtract the original row convolved with those of $(M_n-2M_i)^2$ at the same denominator. Divide by a common positive gcd after each step. At the end count nonpositive entries on even rows. The table \texttt{interval.csv} gives zero in the last column of every row. The infinite product argument on the preceding page handles all remaining spins.
+
+\textbf{Limits of the claim.} The sufficiency test may fail even if the complete row is positive. At a period level it is exact. At $H=3$, the Dirichlet series $L(j,\chi_3)$ for odd positive $j$ reduces to an algebraic multiple of $\pi^j$ by the classical parity formula. It should not be counted as a new independent transcendental generator. The open question is whether positivity survives all levels of any noninteger-lattice candidate, and ultimately whether its residues admit higher-point consistent couplings.
+\section{Checks, limits and relation to prior work}
+\begin{center}\includegraphics[width=.94\linewidth]{tails.pdf}\end{center}
+{\small\textbf{Figure 1.} The fourth mass level in four finite products $S=\{1,\ldots,N\}$. The weighted coefficients approach a nonzero constant for $N=4$. Adding level 5 cancels the nearest pole and gives exponential decay. These are calculated partial waves, not collider data.}
+
+The code computes partial fractions of each normalized residue in $z=1+2t/m$. A pair $c[(x-z)^{-1}+(x+z)^{-1}]$ contributes $2c(2J+1)Q_J(x)$ for even $J$, with $Q_J$ the Legendre function of the second kind. The nearest pair dominates. Standard large-degree asymptotics give a weighted decay exponent
+\[
+ \operatorname{arcosh}(1+2d_m/m)-\operatorname{arcosh}(1+2/m)
+\]
+for these rational examples. At $J=90$ successive even-spin estimates agree within $5\times10^{-6}$ in the four examples. Separate exact checks locate the first pole in all 45 rows of truncations through nine levels.
+
+\textbf{A failed spectrum.} $S=\{1,3,4,5\}$ obeys the spacing rule. At $m=3$ the pole at $t=1$ cancels, a zero occurs at 2, and the first pole is at 3. This contradicts (2). In fact $[t^3]R_3=-3244991/592704000<0$. The script also screens 128 finite integer spectra by the first uncancelled singularity. Passing is necessary only.
+
+\textbf{Scope and priority.} The product family, its ladder truncations, the minimum gap and lowest-level uniqueness have precedents. The candidate additions here are the recurrence of divergent weighted spin sums, finite-run control of every odd log moment, and classification of the finite-spin subsequence with a two-progression test. We obtained the product directly from reciprocal divisors and a growth condition. The hypotheses differ from dispersive reconstructions. No proof of a higher-point completion or independent peer review is provided. A targeted search cannot establish novelty.
+
+\small
+[1] Berman et al., \ar{2607.14230}, Secs.~5--6, especially Sec.~6.4.\\
+{[2]} Huang, Wan, Wang and Zhou, \ar{2610.02124}, Secs.~4.4--4.5.\\
+{[3]} Shao and Vichi, \ar{2607.27300}, Eq.~(14), fully crossing case and App.~D.\\
+{[4]} Cheung, Hillman and Remmen, \ar{2408.03362}, alternative truncation assumptions.\\
+{[5]} OpenAI, \href{https://github.com/openai/math/blob/main/history.md}{Mathematics preprints}, December 2026, motivation only.
+\end{document}

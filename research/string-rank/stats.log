@@ -1,0 +1,1 @@
+5569 BinomTestResult(k=2820, n=5569, alternative='two-sided', statistic=0.5063745735320524, pvalue=0.3482379608251296) ConfidenceInterval(low=0.4931534578456334, high=0.519589005084146) A 0.012749147064104793 small 17

@@ -1,0 +1,16 @@
+9 18 elementary 66 1000003 303984
+9 18 power 66 65521 59194
+9 19 elementary 75 1000003 931659
+9 19 power 75 65521 27737
+nullities [1, 0, 1, 1, 2, 2, 4, 4, 7]
+legs, weight, rank, columns 4 10 1 2
+legs, weight, rank, columns 5 25 19 20
+legs, weight, rank, columns 6 55 659 660
+legs, weight, rank, columns 7 91 17261 17262
+legs, weight, rank, columns 8 136 504163 504164
+legs, weight, rank, columns 9 190 15877645 15877646
+legs, weight, rank, columns 10 253 528142681 528142682
+12 32 elementary 1028 1000003 889428
+12 32 power 1028 65521 54416
+12 33 elementary 1186 1000003 526569
+12 33 power 1186 65521 13032

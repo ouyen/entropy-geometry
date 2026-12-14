@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{RESONANCE STRENGTH AND SPIN}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries The resonance cost of infinite spin degeneracy in tree-level gravity\par}
+\vspace{3mm}
+{\color{sea} Research note \quad / \quad Fixed-transfer dispersion \quad / \quad Conditional exclusion}
+
+\section*{Result in brief}
+Can the obstruction to infinite degeneracy be derived without analytically continuing a single infinite superposition? We prove a quantitative answer for meromorphic tree amplitudes. Normalize the forward gravitational exchange of each spin to one. Suppose inclusive pair production is finite on an interior interval and fixed-spin dispersion holds with individually finite subtraction orders. With mild control of real high-energy growth, the absolute high-energy pole strengths $M_{J,k}$ of the reduced amplitude must obey
+\[
+ \boxed{\quad\sum_{J}(1+M_{J,k})^{-\alpha}<\infty
+ \qquad\text{for every }\alpha>0\text{ and fixed integer }k\ge0.\quad}
+\]
+An infinite moment contributes zero. The precise real-axis hypothesis and a tradeoff when it fails appear in Sections 2--3. If every even spin occurs, no polynomial bound in spin can hold for any one of these moments. This is a counting statement. An arbitrarily sparse subsequence of spins can behave differently.
+
+We then relate this obstruction to two real high-energy experiments by positive factorization. For the interlaced gravitational spectrum, finite Born rates for rapidly decreasing classical beam distributions are sufficient to exclude the deformation. We need neither a prescribed five- or six-point formula nor complex crossing of coherent infinite spin superpositions. Finite perturbative rates for such beams and finite-order dispersion for each spin remain genuine hypotheses.
+
+\section{Where every even spin comes from}
+Use positive squared masses, mass unit 1 and four dimensions. For $2\le H\le4$, set $S_H=\{1\}\cup\{nH,1+nH:n\ge1\}$. The equal-helicity elastic component, in all-outgoing conventions, is
+\[
+ {\cal M}_{--++}=\kappa^2\langle12\rangle^4[34]^4
+ \frac1{stu}\prod_{p\in S_H}\prod_{q=s,t,u}\frac{p+q}{p-q},
+ \qquad s+t+u=0.
+\]
+On the first cut take the residue with factor $1-s$ and divide out the constant helicity normalization. In terms of $z=1+2t$ the angular residue is
+\[
+ R_1(z)=\prod_{i\ge0}
+ \frac{1-z^2/A_i^2}{1-z^2/B_i^2}
+ \frac{1-1/B_i^2}{1-1/A_i^2},
+ \qquad A_i=2H-1+2iH,\quad B_i=3+2iH .
+\]
+Indeed the paired zeros from $p>1$ occur at $\pm(2p-1)$ and the poles from $p\ge1$ at $\pm(2p+1)$. Cancel the common sequences and normalize at 1. The squared inverse locations are summable. For $H>2$, $A_i>B_i$, so all even Taylor coefficients are strictly positive. Rodrigues' formula gives $\int_{-1}^1 z^{2r}P_{2l}(z)\,dz>0$ for $r\ge l$ and zero otherwise. Thus \emph{every} even spin couples. For $H=2$, $R_1=1$.
+\newpage
+\section{A scalar dispersion inequality}
+Take a compact real interval $I=[a,b]$ with $0<a<b$ and a sequence of scalar functions $f_J$. Use the following data.
+\begin{enumerate}
+\item The $f_J$ are single-valued meromorphic on the plane, $f_J(0)=1$. All possible poles lie in a common locally finite real set disjoint from $I$ and 0. Pole orders at each location are bounded across spins. Outside $[-T_0,T_0]$, $T_0>b$, all poles are simple.
+\item $\epsilon_J=\|f_J\|_{L^2(I)}$ satisfies $\sum_J\epsilon_J^2<\infty$.
+\item For each $J$, on some sequence of full circles $|z|=R_{J,l}\to\infty$ avoiding the poles, $|f_J(z)|\le C_J R_{J,l}^{N_J}$ with $N_J$ finite. Neither radii, constants nor exponents need be shared.
+\item For each $J$ there exists a sequence $x\to+\infty$ at distance at least $\delta_J>0$ from its poles with $|f_J(x)|\le C'_J x^L$, for some common nonnegative integer $L$. Section 4 derives this from real pair-production rates. A common upper bound on $N_J$ can replace this item by setting $L\ge\sup_J N_J$.
+\end{enumerate}
+For fixed integer $k\ge0$ define
+\[
+ M_{J,k}=\sum_{|p|>T_0}\frac{|r_J(p)|}{|p|^k},
+ \qquad r_J(p)=\operatorname{Res}_{z=p} f_J(z).
+\]
+For any $D>(\sqrt b+\sqrt a)/(\sqrt b-\sqrt a)$ and any $T> \max(T_0,Db)$, the following estimate holds for $M=M_{J,k}<\infty$ and $n\ge\max(k,L,1)$:
+\[
+ \boxed{\quad 1\le C_T D^n\{\epsilon_J+M(b/T)^n\}.\quad} \tag{1}
+\]
+Constants may depend on the pole set, interval, $D,k,L,T$ but are independent of $n,J,M$. No bound whatsoever is placed on the low-energy principal parts or subtraction coefficients.
+
+\textbf{Step 1. Recover a polynomial remainder.} Write $L_{J,T}$ for the sum of principal parts at $|p|\le T$. The series
+\[
+ h_{J,T}(z)=\sum_{|p|>T} r_J(p)\frac{z^k}{p^k(z-p)}
+\]
+converges normally away from the poles for finite $M$. Then $F=f_J-L_{J,T}-h_{J,T}$ is entire. For any integer $m>\max(N_J,k)$ integrate $f_J(z)/z^{m+1}$ over the specified circles. The integral tends to zero. The high residues are absolutely summable after this division. The Taylor coefficient at zero from each high pole is $-r_J(p)/p^{m+1}$, and the low contributions are exactly the coefficients of $L_{J,T}$ by the same computation. Thus $[z^m]F=0$. So $F$ is a polynomial of individually finite degree.
+\newpage
+\textbf{Step 2. Control degree on the real axis.} Along the sequence of item 4,
+$|h_{J,T}(x)|\le x^k M/\delta_J$ and $L_{J,T}(x)=O_J(1/x)$. A polynomial growing at most as $x^{\max(k,L)}$ along even one divergent positive sequence has degree at most $\max(k,L)$. This is where the common real exponent replaces a common complex subtraction order.
+
+\textbf{Step 3. Extrapolate.} Truncate $h_{J,T}$ at Taylor degree $n$. Its remainder on $I$ has norm at most
+\[
+ \sqrt{b-a}\sum_{|p|>T}|r_J(p)|\frac{b^{n+1}}{|p|^{n+1}(|p|-b)}
+ \le \sqrt{b-a}\,\frac{b T^{k-1}}{T-b}\, M (b/T)^n.
+\]
+The remainder vanishes at zero. Set $P_T(z)=\prod_{|p|\le T}(1-z/p)^{m_p}$ over the possible poles, using their order bounds. Multiply $F+L_{J,T}$ plus the truncation by $P_T$. This gives a polynomial $q$ of degree at most $n+\deg P_T$ with $q(0)=1$. Its $L^2(I)$ norm is bounded by $\|P_T\|_{\infty,I}$ times $\epsilon_J$ plus the preceding error inside the same parentheses.
+
+Any degree-$d$ polynomial obeys $|q(0)|\le C_D D^d\|q\|_{L^2(I)}$. To see this, map $I$ linearly to $[-1,1]$ and expand in orthonormal Legendre polynomials. The evaluation point is $-(a+b)/(b-a)$. The Legendre integral representation bounds the unnormalized degree-$l$ value by $[(\sqrt b+\sqrt a)/(\sqrt b-\sqrt a)]^l$. The strict slack in $D$ absorbs normalization and the sum. Absorb $D^{\deg P_T}$ into $C_T$. This proves (1).
+
+\section{Counting the price}
+Take $C_T\ge1$ and choose $n$ to be the larger of the minimum allowed order and
+\[
+ \left\lceil\frac{\log(2 C_T(1+M))}{\log(T/(Db))}\right\rceil.
+\]
+The second term in (1) is at most $1/2$. Therefore
+\[
+ \epsilon_J^2\ge c_T(1+M)^{-\beta_T},\qquad
+ \beta_T=\frac{2\log D}{\log(T/(Db))}.
+\]
+For each desired $\alpha>0$ first choose one fixed $T$ with $\beta_T\le\alpha$, then sum over spins. This proves the result on page 1. No uniform control as $T\to\infty$ is used. Equivalently the count of spins with $M_{J,k}\le X$ is $o(X^\alpha)$ for every $\alpha>0$, by dominated convergence.
+
+Without item 4 take $n\ge\max(k,N_J,1)$ instead, rounding $N_J$ up to a nonnegative integer. The same argument still gives
+$\sum_J D^{-2N_J}(1+M_{J,k})^{-\alpha}<\infty$ for every $\alpha>0$. Consequently even $N_J=o(\log J)$ cannot coexist with polynomial moments on all even spins.
+\newpage
+\section{From real beam experiments to the hypotheses}
+We specify the additional physics so that the assumptions can be tested separately. At leading order take ordinary positive one-particle poles, with conjugates, in the free limit. For each even $J$ choose the normalized first-level combination $X_J$ coupled to two gravitons. Taking two disjoint pair residues of six gravitons leaves $gg\to X_J\bar X_{J'}$ between two decay vertices. Finite angular projections and division by nonzero decay norms isolate each component. This inversion is not assumed bounded on the full tower.
+
+Use $g(k)X(p)\to g(k')X(p')$, with $s=(k+p)^2<0$ fixed, $t=(k-k')^2$, $u=2-s-t$. The $t$ production region has $t>2-s-1/s$, since $s=1-t/2+\sqrt{t(t-4)}\cos\theta/2$. Negative $t$ gives physical $u$-channel Compton scattering. Take zero spin projection along the scattering normal on both massive legs and the same real plus polarization on both null legs. For even spin the normalized trace-free normal tensors are invariant under normal reversal and momentum crossing. Use canonical real-slice normalizations in both channels and assume finite-component crossing with no leftover kinematic singularities other than the permitted low poles.
+
+Write $\mathcal P_J$ for this amplitude and
+\[
+ f_J(t)=t\,\mathcal P_J(s,t)/C(s),\qquad
+ C(s)\ \propto\ \kappa^2(1-s)^2\ne0.
+\]
+The forward $u$-channel graviton pole gives $f_J(0)=1$ by the stress tensor charge $2p_\mu p_\nu$ and unit polarization overlap. This assumes no cancellation by additional long-range exchange. Take generic $s$ avoiding other forward poles. Assume the common meromorphic pole structure and individual circle bounds of Section 2 on almost every slice of the interval used below. In the positive high tail, pole factorization with the given two-graviton spectrum restricts resonances to $S_H$. A new state invisible to $gg$ cannot have a nonzero transition residue by positivity. Negative high poles can involve additional $g\bar X$ states. Their spectrum need only be locally finite.
+
+\textbf{Real experiment A.} Fix a small compact $s$ interval $K$ strictly below zero. Consider large positive energy-squared windows
+\[
+ W_n=[nH+5/4,nH+7/4].
+\]
+They stay at distance at least $1/4$ from the allowed poles. Enlarge them by $1/8$ on both sides for smooth illumination. Assume finite tree pair-production rates in this region for every nonnegative Schwartz energy density supported away from the resonances, summing over $J$ and integrating over $K$. Summing all final polarizations and averaging the finitely many incident graviton helicities suffices. These are angularly resolved plane-wave rates averaged incoherently in energy, as in B.
+
+The rate in each $W_n$ grows at most polynomially in $n$. Otherwise choose distinct windows with rates exceeding $(1+n_l)^{2l}$ and put smooth unit-height translated bumps covering them, weighted by $(1+n_l)^{-l}$. This gives a normalizable Schwartz beam with infinite rate, a contradiction.
+\newpage
+The differential cross section per $ds$ has a factor proportional to $t^{-2}$ times the squared amplitude. Passing to $|f_J|^2$ costs at most another two powers of $t$ on $K$. Consequently for some integer $B\ge0$,
+\[
+ \sum_{n\ \mathrm{large}}(1+n)^{-B}
+ \int_K ds\int_{W_n}dt\ \sum_J |f_J(s,t)|^2<\infty .
+\]
+Tonelli selects one generic $s$ valid for every $J$. One window supplies $I$ in Section 2. In each large window at least one point for each $J$ obeys $|f_J|\le C_s(1+n)^{B/2}$ by averaging. This gives item 4. Equivalently one may postulate the displayed real integral directly. No uniform order of complex polynomial growth was required.
+
+\textbf{Real experiment B.} For an incoming normalized pair $A$ let $D_A(dm)$ be the positive sum of squared on-shell production couplings to one-particle poles of squared mass $m$. Use invariant state normalization, so that the pole residue is an inner product of production vectors. Incident directions and selected polarizations can be rotated together without changing this norm. At high mass conversion between this measure and the integrated $2\to1$ Born coefficient changes only polynomial flux factors. Take
+\[
+ A=gg,\qquad X_J\bar X_J,\qquad g\bar X_J .
+\]
+Assume finite high-mass Born coefficients under independent nonnegative Schwartz energy densities and rapidly decreasing classical probabilities over $J$ (all polynomial moments finite). The $X_J\bar X_J$ pair can be chosen by a classical common label, or use two independent draws and retain the equal-label events. For $gg$ the first-level family actually gives the required polynomial estimate at all levels directly: at $s=m$, taking the residue before the forward limit gives $\lim_{t\to0}\lim_{s\to m}(m-s)A_H=1/m^2$ for the scalar factor. The helicity numerator contributes at most $m^4$ in the diagonal residue. The Gram trace over incident helicities bounds any unit polarization. There are at most two levels per unit window up to endpoints.
+
+\textbf{Classical mixture lemma.} For the other two pairs the stated hypothesis implies, for some fixed $A_0,C$,
+\[
+ D_{A_J}([n,n+1])\le C(1+J+n)^{A_0}
+\]
+in the high tail. A single bump gives finite weight in each individual window. Work first with the flux-weighted rates, since converting back only shifts the final polynomial exponent. If their polynomial bound fails choose entries with $R_l=1+J_l+n_l\ge 2^l$ and rates exceeding $R_l^{5l}$. Place weight $R_l^{-l}$ at $J_l$ and a translated nonnegative smooth bump of that weight covering $[n_l,n_l+1]$. Sum each list separately and normalize. Repetitions are harmless. All spin moments converge and all energy Schwartz seminorms are finite. Even with two independent spin draws the contribution of each selected entry exceeds a constant times $R_l^{2l}$. Positivity precludes cancellation. This proves the lemma. Polarizations here are prepared pure within each spin. A polynomial cost to select them from unpolarized beams also leaves the conclusion unchanged.
+\newpage
+\section{Positive factorization gives the contradiction}
+Above a fixed cutoff both tails are real physical processes. On the positive tail at $t=m$, Cauchy--Schwarz on the degeneracy space gives
+\[
+ |r_J(m)|\le \frac{m}{|C(s)|}
+ \sqrt{D_{gg}(\{m\})D_{X_J\bar X_J}(\{m\})}.
+\]
+On the negative tail $t=2-s-m$ corresponding to $u=m$, both sides of the cut are Compton states, giving
+\[
+ |r_J(2-s-m)|\le\frac{|2-s-m|}{|C(s)|} D_{g\bar X_J}(\{m\}).
+\]
+Use upper envelopes for the two incident polarizations if necessary. Here $|du/dt|=1$. The angular changes are real unitary rotations. No positivity of the off-forward residue itself is assumed. All poles of these high tails must have the stated physical interpretation. Low unphysical poles need no rate estimate.
+
+Sum the first inequality over a unit window using Cauchy--Schwarz again. Sum the second directly. The window bounds give, after increasing $T_0$ once if needed,
+\[
+ M_{J,k}\le C'(1+J)^{A_1}
+\]
+for some fixed sufficiently large integer $k$ and finite $A_1$. Taking $\alpha=1/(1+A_1)$ contradicts the inverse-moment theorem on all even spins.
+
+\textbf{Conclusion.} Within the stated assumptions $H=2$ is necessary. The ordinary Virasoro--Shapiro point has no infinite tower at its first level. The argument does not classify its higher interactions. It identifies a practical dilemma for $H>2$: with ordinary meromorphic factorization and individually finite dispersion orders, some smooth classical beam as specified in A or B must have a divergent perturbative coefficient. This concerns the Born expansion. Exact finite probabilities alone do not imply termwise finiteness.
+
+\textbf{Minimal use of beams.} One can replace both smooth-beam formulations by the indicated polynomial window bounds on finite-spin experiments. For experiment B a power-law bound joint in $J$ and $n$ is essential to this argument. No speed of decay in $J$ is assumed. For experiment A even a spin-dependent prefactor in the high real growth test suffices if a compact inclusive window is known. None of the steps continues a classical mixture into complex energy.
+
+\textbf{What remains open.} It is logically possible for a consistent exact theory to have a nonuniform high-energy or high-spin perturbation expansion, thresholds accumulating at finite mass, or a non-polynomial entire contribution at fixed spin. To illustrate nonuniformity, $P_g(J)=g^2 e^J/(1+g^2e^J)$ is bounded by one for each coupling $g$, yet the rapidly decreasing classical weights proportional to $e^{-\sqrt J}$ give an infinite order-$g^2$ coefficient. Unstable poles are interpreted as free states only at leading order. No claim about stable asymptotic particles at finite coupling follows.
+\newpage
+\section{Sharp asymptotics with at most linear pole counting}
+This strengthening is optional. It assumes the number of possible poles of $|p|\le T$, counted with their order bounds, is $O(T)$ on both tails. This holds for finitely many shifted copies of $S_H$. It is not needed for the main exclusion. Let $\rho=(\sqrt b+\sqrt a)/(\sqrt b-\sqrt a)$. Along any sequence of distinct spins with finite $M=M_{J,k}$ one has $M\to\infty$ and
+\[
+ \boxed{\displaystyle
+ \limsup\frac{\log(1/\epsilon_J)\log\log M}{\log M}\le\log\rho .}
+\]
+Indeed put $T=n/\log n$. Then $\deg P_T=O(T)$, and $\log\|P_T\|_{\infty,I}\le\sum_{|p|\le T}m_p\log(1+b/|p|)=O(\log T)$ by dyadic grouping. Thus for fixed $D>\rho$ the factors called $C_T$ in (1) can be bounded by $\exp(o(n))$. For $\eta>0$ set $n=\lceil(1+\eta)\log M/\log\log M\rceil$. The logarithm of the error term including $D^n$ is at most $(-\eta+o(1))\log M$, since $\log T\sim\log\log M$. Hence $\log(1/\epsilon_J)\le n\log D+o(n)$. Send $\eta$ to zero and $D$ down to $\rho$. For $N(X)=\#\{J:M_{J,k}\le X\}$ this implies
+\[
+ \limsup_{X\to\infty}\frac{\log(1+N(X))\log\log X}{\log X}
+ \le 2\log\rho .
+\]
+Indeed for any $c>2\log\rho$ the sum of $\exp(-c\log M/\log\log M)$ over $e^e<M<\infty$ converges by comparison with $\epsilon_J^2$ apart from finitely many terms.
+
+\textbf{Saturation in the scalar problem.} Use the degree-$n$ Chebyshev polynomial $T_n^{\rm Ch}$ and
+\[
+ g_n(z)=\frac{T_n^{\rm Ch}((2z-a-b)/(b-a))}
+ {T_n^{\rm Ch}(-(a+b)/(b-a))}
+ \prod_{\ell=1}^n(1+z/\ell)^{-1}.
+\]
+These normalized real rational functions have simple negative integer poles and are bounded at infinity individually. Their interval norms are at most $2\sqrt{b-a}\rho^{-n}$. At $-\ell$ the product has residue of modulus $\ell\binom n\ell$. The polynomial ratio there is bounded by $(C_I n)^n$, and at $-n$ it is at least $(c_I n)^n$ by the Chebyshev formula. Thus $\log M_n=n\log n+O_{I,k}(n)$ for fixed cutoff and large $n$. This saturates the first constant. Repeating each example $\lfloor\rho^{2n}/n^2\rfloor$ times preserves square summability and attains the counting constant along $X_n=\exp(n\log n+C n)$ with $C$ sufficiently large. The critical series at $c=2\log\rho$ can even diverge: $\log M_n/\log\log M_n=n[1-(\log\log n+O(1))/\log n]$, so the repeated terms per block grow without bound. These examples test scalar sharpness only. They do not supply gravitational amplitudes.
+\newpage
+\section{Tests of the assumptions and relation to earlier work}
+\textbf{Dropping individual dispersion.} The functions $e^{-Jt^2}$, $J=1,2,\ldots$, are entire, have no residues, and are uniformly bounded on the real axis with square-summable norms on $I$. They grow exponentially on the imaginary axis. Real rates alone cannot rule out this kind of entire contribution.
+
+\textbf{Dropping the real high-energy test as well as common subtraction order.} The polynomials $(1-t/b)^J$ have no residues and are exponentially small on $I$. Their degrees grow and their high-energy growth defeats experiment A. The off-resonance windows matter even though the estimates only use one point in each.
+
+\textbf{The previous rational escape.} A prior example used $n_j=\lceil j\log j\rceil$ and $p_{jr}=H(j^4+r)$,
+\[
+ f_j(t)=(1-t^2/j)^{n_j}\prod_{r=1}^{2n_j+1}(1-t/p_{jr})^{-1}.
+\]
+It obeys both individual dispersion and the real growth test. The new result detects its defect directly. At the first pole $p=p_{j1}$ each other denominator $1-p/p_{jr}$ lies strictly between zero and one. Therefore
+\[
+ M_{j,k}\ \ge\ p^{1-k}(p^2/j-1)^{n_j},\qquad
+ \log M_{j,k}\ge (7+o(1))j(\log j)^2 .
+\]
+Here $j$ labels successive even spins. Positive factorization of such residues would require exceptionally large production weights. The model cannot meet experiment B with ordinary high-pole factorization.
+
+\textbf{Context.} Banks and O'Loughlin (\ar{hep-th/9206055}, Sec.~4) emphasized that small-transfer charge does not by itself control timelike production. Jin and Martin (\href{https://doi.org/10.1103/PhysRev.135.B1375}{Phys. Rev. 135, B1375}) give classic fixed-transfer dispersion background. De Rham et al. (\ar{1706.02712}, Sec.~4.1) illustrate spin-dependent subtractions for regularized transversity amplitudes. H\"aring and Zhiboedov (\ar{2202.08280}) study gravitational bounds with different dimension, smearing and unitarity hypotheses. None of these is used as a proof of our tree assumptions for unbounded external spin.
+
+The earlier contour argument required analytic continuation for a nonmeagre set of infinite superpositions. Here the additional assumptions concern each finite component and positive real rates. The two criteria need not imply each other. The inverse-moment inequality, sharp scalar exponent and application to this spectrum are candidates for further scrutiny. We have no priority guarantee, external peer review, or experimental validation. Any stronger claim would require a derivation of the dispersion and beam assumptions in the intended theory, or a separate unitarity argument.
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{006D66}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{sea}{SPECTRAL MOMENTS AND RINGDOWN}}\fancyhead[R]{\small Research draft \quad 14 December 2026}\fancyfoot[C]{\thepage}
+\newcommand{\ar}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+
+\newcommand{\res}{\operatorname{Res}}
+\begin{document}
+{\LARGE\bfseries One shifted spectral weight, infinitely many odd zeta values and a black-hole test\par}
+{\color{sea}Four-dimensional tree gravity \quad / \quad Phenomenology note}
+\section*{What changes when the first pole changes?}
+Let $M_*$ denote the first massive pole in energy units. Strip $(\kappa/2)^2\langle12\rangle^4[34]^4$ from the four-graviton tree in the convention $\kappa^2=32\pi G$. Use $x=s/M_*^2$, $y=t/M_*^2$, $z=-x-y$, and $V=\prod_{v=x,y,z}\Gamma(1-v)/\Gamma(1+v)$. Subtract the entire Einstein tree before taking the forward limit. For the known satellite of \ar{2012.15849} and \ar{2311.13631}, the remaining scalar amplitude is $M_*^{-6}F_\lambda(x)$ with
+\[
+ F_\lambda(x)=\lim_{y\to0}\left[\frac{V-1}{xyz}+
+ \frac{\lambda V}{(1+x)(1+y)(1+z)}\right].
+\]
+Since $V(x,0,-x)=1$, logarithmic differentiation gives
+\[
+ F_\lambda(x)=-\frac{\psi(1+x)+\psi(1-x)+2\gamma}{x^2}+\frac{\lambda}{1-x^2}
+ =\boxed{\sum_{n=1}^\infty \frac{2+\lambda\delta_{n1}}{n^3(1-x^2/n^2)}} .
+\]
+The second equality follows from the partial fractions of the digamma function, locally uniformly off the poles. The forward deformation changes just the weight of the first atom. The nonforward deformation can change higher spin distributions at every mass. This distinction is essential.
+
+For $|s|<M_*^2$ write $M_*^{-6}F_\lambda=\sum_{j\ge0} C_j s^{2j}$. Then
+\[
+ C_j=\frac{2\zeta(2j+3)+\lambda}{M_*^{4j+6}} .
+\]
+The dimensionless sequence $A_j=M_*^{4j+6}C_j$ is the moment sequence of the positive measure with atoms at $1/n^2$ and weights $(2+\lambda\delta_{n1})/n^3$ for $\lambda>-2$. The difference $A_j-A_{j+1}$ removes the first atom exactly. Conversely a constant change in all moments of a finite measure on $[0,1]$ can only be an atom at one, by polynomial density. This inference concerns forward spectral weights, without resolving any polarization or multiplicity. Extra local terms or loops can invalidate the model formula.
+\newpage
+\section{A scale-free discriminator}
+The first two coefficients suffice when the Einstein normalization is known. Define
+\[
+ {\cal R}=\frac{C_1}{C_0^{5/3}}=\frac{2\zeta(5)+\lambda}{(2\zeta(3)+\lambda)^{5/3}},
+ \qquad I_j=\frac{C_j C_{j+2}}{C_{j+1}^2}.
+\]
+The second statistic also removes a common normalization. Strict Cauchy--Schwarz for the measure gives $I_j>1$. On $[-1,3/4]$ the derivative of $\mathcal R$ has the sign of $6\zeta(3)-10\zeta(5)-2\lambda<0$. The first hundred terms with an integral tail bound already certify the sign. Thus $\mathcal R$ uniquely identifies $\lambda$ within this family. After fitting $M_*=(A_0/C_0)^{1/6}$, every higher coefficient is a consistency test.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\lambda$ & $A_0$ & $A_1$ & $\mathcal R$ & $I_0$\\
+\midrule
+$-1/2$ & 1.904114 & 1.573856 & 0.538034 & 1.165903\\
+$0$ & 2.404114 & 2.073856 & 0.480677 & 1.127299\\
+\bottomrule
+\end{tabular}
+\end{center}
+At fixed $C_0$ the predicted $C_1$ differs by $11.93\%$. This is a relative difference in a higher-derivative scattering coefficient. It does not imply that a recorded strain differs by that fraction.
+
+\textbf{Where the new mathematics enters.} Assume Theorem 1.1 of the OpenAI preprint \href{https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values}. For any algebraic $\lambda$ in this interval, all the $I_j$ are algebraically independent over $\overline{\mathbb Q}(\pi)$. Indeed the $A_j$ are independent over that field by affine substitution. For every $N$, the change from $(A_0,\ldots,A_{N+2})$ to $(A_0,A_1,I_0,\ldots,I_N)$ is birational since $A_{j+2}=I_j A_{j+1}^2/A_j$. This proves the claim. It rules out generating this infinite list by algebraic operations and algebraic root extraction from finitely many constants over that field. It does not rule out analytic generating functions, as the first page illustrates.
+
+We use the preprint conditionally and have not independently verified its proof. Neither the numerical discrimination nor the spectral representation requires this arithmetic hypothesis. A finite precision experiment cannot certify algebraic independence.
+\newpage
+\section{Why ringdown alone is degenerate at leading order}
+Assume a four-dimensional vacuum, local pure-gravity effective action, no additional light fields, the usual Einstein three-point amplitudes and no competing interactions at the orders kept. In the conventions of \ar{2103.12728}, Eqs.~(3.1), (3.12), (3.18)--(3.19), write the curvature scalars as $C=R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$ and $\widetilde C=R_{\mu\nu\rho\sigma}{}^*R^{\mu\nu\rho\sigma}$ with a factor $1/2$ in the dual. The all-plus contact is proportional to $\beta-\widetilde\beta$ and the MHV contact to $\beta+\widetilde\beta$. Thus
+\[
+ \beta=\widetilde\beta,\qquad
+ \beta+\widetilde\beta=(\kappa/2)^2 C_0,\qquad
+ L^6=\beta/\kappa^2=C_0/8.
+\]
+Here $L^6$ multiplies each of $C^2$ and $\widetilde C^2$ inside the gravitational bracket with overall magnitude $2/\kappa^2$. Use the positive quartic convention of \ar{2409.04517}. Both candidates give the same direction in coupling space. The fully equal leading action at fixed $L$ persists across all sources. More measurements at this order cannot separate $\lambda$ from $M_*$. Bounds on either operator alone, for instance \ar{2411.17893} and \ar{2610.36728}, cannot be imported as joint constraints.
+
+\textbf{Refitting the black hole.} Let $w_n=M_{\rm BH}\omega_{22n}^{\rm Kerr}$ and $d_n$ be the sum of the two dimensionless frequency shifts for the same polarization branch from Cano et al., \ar{2409.04517}, Eqs.~(47),(50). Use real vectors of real and imaginary parts, with $\Im w_n<0$. The shift is $\alpha d_n$ where $\alpha=(L/M_{\rm BH})^6$ in geometric units, with source-frame mass. A Kerr fit to the complex fundamental moves the log detector-frame mass and spin by $\alpha J_0^{-1}d_0$, with $J_n=(-w_n,\partial_\chi w_n)$. The two residuals of the overtone after this fit are
+\[
+ \begin{pmatrix}\delta\log f_{221}\\ \delta\log\gamma_{221}\end{pmatrix}
+ =\alpha\ \mathrm{diag}(w_1)^{-1}
+ \left(d_1-J_1J_0^{-1}d_0\right)+O(\alpha^2).
+\]
+Here $\mathrm{diag}$ uses the two real components. This projection cancels any common first-order mass and spin redefinition. It is conditional on one branch dominating both modes. A superposition requires a new waveform analysis. The remainder denotes nonlinear response in the quartic-only model. Independent higher operators can enter earlier.
+\newpage
+\section{A comparison with published measurements}
+Use the NRSur7dq4 medians in Table I of the LVK analysis \ar{2509.08054} for GW250114. Source and detector remnant masses are $62.7$ and $68.1$ solar masses with spin $0.68$. An additional benchmark uses \href{https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/}{GWOSC GW150914-v3}, with $63.1$ solar masses in the source frame, $z=0.09$ and spin $0.69$. These are GR-based summaries, not independent mass measurements. Use $L=20$ km solely as a sensitivity benchmark. At GW250114 this gives $\alpha=1.0161\times10^{-4}$.
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Event & Branch & $\delta\log f_{221}/\alpha$ & $\delta\log\gamma_{221}/\alpha$ & $\Delta f_{221}$ (Hz)\\
+\midrule
+GW250114 & $+$ & 1.30 & 4.24 & $+0.032$\\
+ & $-$ & $-9.03$ & $-8.44$ & $-0.223$\\
+GW150914 & $+$ & 1.42 & 4.41 & $+0.034$\\
+ & $-$ & $-9.27$ & $-8.62$ & $-0.220$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signs label two separate branch scenarios. Do not average these numbers or interpret them as a credible interval. The shifts are relative to the refitted Kerr prediction. At spin 0.68 the source numerical grid instead of the published fits gives $(1.30,4.25)$ and $(-9.06,-8.85)$ per unit $\alpha$. Differences reflect sensitivity to the numerical representation, not a complete theory uncertainty.
+
+The LVK two-mode test at $6t_{M_f}$ after peak reports $\delta f_{221}=0.1^{+0.3}_{-0.3}$ using a logarithmic deviation and uninformative damping deviation. Our benchmark predicts $+0.00013$ or $-0.00092$ in that frequency coordinate. Both are far smaller than the quoted uncertainty. The separately reported $249^{+8}_{-9}$ Hz is a direct frequency estimate, not the uncertainty on the Kerr consistency residual. We use the latter in this comparison.
+
+\textbf{Conclusion.} There is no detection and no inferred limit on $L$ here. This is a comparison to published summaries, without refitting detector strain. A dedicated inference needs both branches, their excitation amplitudes, correlated source parameters and control of higher operators. A measurement of $C_1$ would further require separating the independent interactions at the same derivative order. The forward prediction alone is insufficient to specify them in a black-hole background. No complete high-point theory or priority claim is implied.
+\end{document}

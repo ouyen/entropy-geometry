@@ -1,0 +1,12 @@
+H 2.0 C_H 0.0
+H 2.001 C_H 0.0009990008218742815
+H 2.5 C_H 0.3249649643641335
+H 3.0 C_H 0.4681168365626895
+H 4.0 C_H 0.581802456817342
+j 100 production ratio to asymptote 3.69963594e-10
+j 1000 production ratio to asymptote 0.06856631224
+j 10000 production ratio to asymptote 0.7031811277
+j 100000 production ratio to asymptote 0.9570837254
+reflected contour 1 1.0
+reflected contour 3 3.0
+reflected contour -1 -1.0

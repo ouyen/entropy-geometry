@@ -1,5 +1,11 @@
 # Entropy geometry · 熵与几何
 
+**New research · 2026-12-14**　[振幅与引力研究索引 / Research index](research/README.md) · [中文证明导读](research/odd-moments/Chinese.pdf) · [English proof](research/odd-moments/paper.pdf)
+
+For a complex split of n-point tree amplitudes with n ≥ 6, the first linear dependence among formal odd-moment products occurs at weight (3n−8)(3n−7)/2. [Proof and reproducibility](research/odd-moments/). This result concerns a restricted kinematic map. The broader gravity proposal remains open.
+
+## GHZ networks · GHZ 网络
+
 **Bilingual working paper · 双语研究预稿 · v0.1**  
 AI-assisted derivations, code and writing. No external peer review or confirmed priority. 由 AI 辅助推导、编程与写作，尚未外审或确认优先权。
 

@@ -1,0 +1,4 @@
+U coefficients: tau2*T and Alt(311) Matrix([[3/16], [5/4]])
+All exact polynomial checks passed
+Gram det, T, dT/de, U, tau2: -8631 0 -36 -567000 1470
+weight 13 factor / Delta -850500

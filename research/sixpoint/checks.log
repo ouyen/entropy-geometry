@@ -1,0 +1,10 @@
+Both field KLT weights per b^2 and common PT factor: -1/6
+Four-leg Gram determinant / b^4 -1/27
+100 odd weights checked
+Selberg times sine kernel vs ray, eight checks passed
+H 2 (2-b) M5/M5Ein 0.286784059982273829 allowed  
+H 2.01 (2-b) M5/M5Ein 0.286182059532955642 forbidden normalized illustration -K^2 -0.0819001711985
+H 2.5 (2-b) M5/M5Ein 0.268111998720739536 forbidden normalized illustration -K^2 -0.071884043858
+H 3 (2-b) M5/M5Ein 0.260452668566247662 forbidden normalized illustration -K^2 -0.0678355925633
+H 3.1415927 (2-b) M5/M5Ein 0.259117774872203987 forbidden normalized illustration -K^2 -0.0671420212547
+H 4 (2-b) M5/M5Ein 0.254498513140651297 forbidden normalized illustration -K^2 -0.0647694931908
